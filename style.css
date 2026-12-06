@@ -1,11 +1,18 @@
 
+    
+
 :root {
-    --background: #ffffff;
-    --surface: #192632;
-    --blue: #19A7E0;
-    --pink: #FF3D9A;
+    --background: #111111;
+    --surface: #1C1C1C;
+    --crimson: #8F1728;
+    --crimson-light: #B3263D;
+    --gold-dark: #9B762E;
+    --gold: #D4AF55;
+    --gold-light: #F3D98A;
     --white: #FFFFFF;
-    --muted: #AAB8C5;
+    --ivory: #F5F0E6;
+    --smokey: #777777;
+    --muted: #B8B8B8;
 }
 
 * {
@@ -29,17 +36,27 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 1px solid #293743;
+    border-bottom: 1px solid #39312A;
 }
 
 .logo {
     font-size: 32px;
     font-weight: 800;
     letter-spacing: -1px;
+    color: var(--ivory);
 }
 
 .logo span {
-    color: var(--blue);
+    background: linear-gradient(
+        135deg,
+        var(--gold-dark),
+        var(--gold-light),
+        var(--gold),
+        var(--gold-dark)
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
 }
 
 .brand-name {
@@ -65,6 +82,7 @@ body {
 .welcome h1 {
     font-size: clamp(36px, 7vw, 54px);
     margin-bottom: 18px;
+    color: var(--ivory);
 }
 
 .welcome > p {
@@ -77,9 +95,10 @@ body {
 #request-form {
     background: var(--surface);
     padding: 18px;
-    border: 1px solid #344554;
+    border: 1px solid var(--gold-dark);
     border-radius: 14px;
     text-align: right;
+    box-shadow: 0 0 18px rgba(0, 0, 0, 0.35);
 }
 
 #user-request {
@@ -96,28 +115,43 @@ body {
 }
 
 #user-request::placeholder {
-    color: var(--muted);
+    color: var(--smokey);
 }
 
 #request-form button {
     padding: 14px 26px;
-    border: none;
+    border: 1px solid var(--gold-light);
     border-radius: 8px;
-    background: var(--blue);
-    color: var(--white);
+    background: linear-gradient(
+        135deg,
+        var(--gold-dark),
+        var(--gold-light),
+        var(--gold),
+        var(--gold-dark)
+    );
+    color: #17120A;
     font-size: 16px;
     font-weight: bold;
     cursor: pointer;
+    transition: filter 0.2s ease, transform 0.2s ease;
 }
 
 #request-form button:hover {
-    background: #128BC0;
+    filter: brightness(1.12);
+    transform: translateY(-1px);
 }
 
 .tagline {
     margin-top: 25px;
     color: var(--muted);
     font-size: 13px;
+}
+
+.homepage-banner {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
 }
 
 .footer {
@@ -127,7 +161,7 @@ body {
     gap: 15px;
     color: var(--muted);
     font-size: 12px;
-    border-top: 1px solid #293743;
+    border-top: 1px solid #39312A;
 }
 
 @media (max-width: 600px) {
@@ -152,10 +186,6 @@ body {
         flex-direction: column;
         align-items: center;
         text-align: center;
-    }.homepage-banner {
-  display: block;
-  width: 100%;
-  height: auto;
-  object-fit: cover;
     }
+}
 
