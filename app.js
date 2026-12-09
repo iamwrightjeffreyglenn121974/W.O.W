@@ -1,10 +1,9 @@
-
 "use strict";
 
-const requestForm = document.getElementById("request-form");
-const requestInput = document.getElementById("user-request");
+const submitButton = document.getElementById("submitRequest");
+const requestInput = document.getElementById("userRequest");
 
-requestForm.addEventListener("submit", function (event) {
+submitButton.addEventListener("click", function (event) {
     event.preventDefault();
 
     const request = requestInput.value.trim();
@@ -26,15 +25,15 @@ requestForm.addEventListener("submit", function (event) {
         ) || "";
     }
 
-    const rightOnRequest = {
+    const wowRequest = {
         request: request,
         additionalDetails: additionalDetails.trim(),
         submittedAt: new Date().toISOString()
     };
 
-    console.log("RightOn request:", rightOnRequest);
+    console.log("W.O.W. request:", wowRequest);
 
     alert(
-        "Your request has been captured. RightOn's research service is not connected yet."
+        "Your request has been captured. W.O.W.'s research service is not connected yet."
     );
 });
