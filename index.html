@@ -3,554 +3,332 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>THE WRIGHT OF WAY | Official Network</title>
+  <title>THE WRIGHT OF WAY</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Montserrat:wght@400;600;700;800&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-dark: #070709;
-      --bg-panel: rgba(14, 14, 18, 0.92);
-      --bg-card: rgba(22, 22, 28, 0.95);
+      --bg: #070709;
+      --panel: #111116;
+      --card: #18181f;
       --red: #d9141e;
       --red-dark: #990c13;
-      --red-glow: rgba(217, 20, 30, 0.55);
-      --gold-grad: linear-gradient(135deg, #8a6209 0%, #f7e186 24%, #b88a1e 48%, #fff3b0 68%, #9e7112 88%, #f5d76e 100%);
-      --gold-shine: linear-gradient(90deg, #b68619, #fff0a6, #d4a328, #fff6c2, #9e7112);
-      --gold-bright: #f5d76e;
+      --gold: #f5d76e;
+      --gold-grad: linear-gradient(135deg, #8a6209 0%, #f7e186 25%, #b88a1e 50%, #fff3b0 75%, #9e7112 100%);
       --white: #ffffff;
       --muted: #b4b4be;
-      --border-gold: rgba(245, 215, 110, 0.36);
+      --border: rgba(245, 215, 110, 0.35);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Montserrat', sans-serif;
-      background-color: var(--bg-dark);
+      background: var(--bg);
       color: var(--white);
       min-height: 100vh;
-      overflow-x: hidden;
-      background-image: 
-        linear-gradient(to bottom, rgba(5, 5, 7, 0.55) 0%, rgba(5, 5, 7, 0.82) 65%, rgba(7, 7, 9, 0.98) 100%),
-        url('hero-bg.png');
-      background-size: cover;
-      background-position: center top;
-      background-attachment: fixed;
     }
 
-    .metallic-gold-text {
-      background: var(--gold-grad);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.9));
-    }
-
-    /* Navigation Bar */
     header {
       position: sticky;
       top: 0;
-      z-index: 1000;
+      z-index: 100;
       background: rgba(7, 7, 9, 0.96);
-      backdrop-filter: blur(12px);
-      border-bottom: 2px solid transparent;
-      border-image: var(--gold-shine) 1;
-      box-shadow: 0 6px 28px rgba(0, 0, 0, 0.9);
+      border-bottom: 2px solid var(--gold);
     }
 
-    .nav-container {
-      max-width: 1440px;
+    .nav-wrap {
+      max-width: 1400px;
       margin: 0 auto;
-      padding: 0.75rem 1rem;
+      padding: 0.7rem 1rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
     }
 
-    .brand-logo {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      text-decoration: none;
-      color: var(--white);
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .crown-icon {
-      font-size: 1.4rem;
-      background: var(--gold-grad);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 0 8px rgba(245, 215, 110, 0.55));
-    }
-
-    .brand-title {
+    .brand {
       font-family: 'Cinzel Decorative', serif;
       font-weight: 900;
-      font-size: 1rem;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-      background: linear-gradient(180deg, #ffffff 15%, #f5d76e 55%, #d9141e 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      font-size: 0.98rem;
+      color: var(--white);
+      cursor: pointer;
       white-space: nowrap;
     }
 
-    .nav-links {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.35rem;
+    .menu-toggle {
+      display: none;
+      background: #14141a;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.65rem;
+      border-radius: 6px;
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
+
+    .menu {
       list-style: none;
-    }
-
-    .nav-btn {
-      background: rgba(15, 15, 19, 0.9);
-      border: 1px solid rgba(245, 215, 110, 0.24);
-      color: var(--white);
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 700;
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      padding: 0.5rem 0.68rem;
-      border-radius: 6px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      white-space: nowrap;
-    }
-
-    .nav-btn:hover {
-      border-color: var(--gold-bright);
-      background: rgba(217, 20, 30, 0.24);
-      box-shadow: 0 0 10px rgba(245, 215, 110, 0.22);
-    }
-
-    .nav-btn.active {
-      background: linear-gradient(180deg, var(--red) 0%, var(--red-dark) 100%);
-      border-color: var(--gold-bright);
-      color: var(--white);
-      box-shadow: 0 0 14px var(--red-glow), inset 0 1px 0 rgba(255, 243, 176, 0.45);
-    }
-
-    .ai-trigger {
-      background: var(--gold-grad);
-      border: 1px solid #fff3b0;
-      color: #09090b;
-      font-weight: 800;
-      font-size: 0.75rem;
-      padding: 0.52rem 0.8rem;
-      border-radius: 6px;
-      cursor: pointer;
       display: flex;
-      align-items: center;
+      flex-wrap: wrap;
       gap: 0.35rem;
-      box-shadow: 0 2px 12px rgba(212, 163, 40, 0.4);
-      white-space: nowrap;
-      flex-shrink: 0;
     }
 
-    .hamburger {
-      display: none;
-      background: #111115;
-      border: 1px solid var(--border-gold);
-      color: var(--gold-bright);
-      font-size: 1.4rem;
-      padding: 0.3rem 0.6rem;
+    .menu-btn {
+      background: #14141a;
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 0.48rem 0.68rem;
       border-radius: 6px;
-      cursor: pointer;
-    }
-
-    /* Hero Section */
-    .hero {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 2.8rem 1.25rem 1.6rem;
-      text-align: center;
-    }
-
-    .motto-pill {
-      display: inline-block;
-      background: linear-gradient(90deg, rgba(10, 10, 13, 0.92), rgba(35, 26, 8, 0.92), rgba(10, 10, 13, 0.92));
-      border: 1px solid var(--gold-bright);
-      font-size: 0.76rem;
-      font-weight: 800;
-      letter-spacing: 2.5px;
-      padding: 0.42rem 1.15rem;
-      border-radius: 999px;
-      margin-bottom: 1rem;
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
       text-transform: uppercase;
-      box-shadow: 0 0 18px rgba(212, 163, 40, 0.28);
+      cursor: pointer;
+      white-space: nowrap;
     }
 
-    .motto-pill span {
+    .menu-btn.active, .menu-btn:hover {
+      background: var(--red);
+      border-color: var(--gold);
+    }
+
+    .whm-btn {
       background: var(--gold-grad);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      color: #070709;
+      border: 1px solid #fff3b0;
+      padding: 0.5rem 0.8rem;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
     }
 
-    .hero h1 {
-      font-family: 'UnifrakturMaguntia', 'Cinzel Decorative', serif;
-      font-size: clamp(2.6rem, 6.5vw, 5rem);
-      line-height: 1.02;
-      color: var(--white);
-      text-shadow: 
-        0 4px 0 #000,
-        0 0 28px rgba(217, 20, 30, 0.85),
-        0 10px 30px rgba(0, 0, 0, 0.95);
-      margin-bottom: 0.8rem;
-    }
-
-    .hero h1 span {
-      color: var(--red);
-      display: block;
-      text-shadow:
-        0 4px 0 #000,
-        0 0 22px rgba(245, 215, 110, 0.4),
-        0 10px 28px rgba(0, 0, 0, 0.95);
-    }
-
-    .hero p {
-      max-width: 680px;
-      margin: 0 auto 1.5rem;
-      font-size: 1rem;
-      line-height: 1.55;
-      color: var(--white);
-      text-shadow: 0 2px 12px #000;
-    }
-
-    /* Active Module Stage */
-    .workspace {
+    .homepage-banner {
       max-width: 1220px;
-      margin: 0 auto 4rem;
-      padding: 0 1.25rem;
+      margin: 1rem auto 1.25rem;
+      padding: 0 1rem;
     }
 
-    .module-panel {
-      display: none;
-      background: var(--bg-panel);
-      backdrop-filter: blur(16px);
-      border: 1px solid var(--border-gold);
-      border-top: 3px solid var(--red);
-      border-radius: 14px;
-      padding: 1.85rem;
-      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 243, 176, 0.14);
-      animation: fadeIn 0.25s ease;
-    }
-
-    .module-panel.active {
+    .homepage-banner img {
       display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      border: 2px solid var(--gold);
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
+    .missing-img-note {
+      display: none;
+      padding: 2rem 1rem;
+      text-align: center;
+      background: var(--panel);
+      border: 1px dashed var(--gold);
+      border-radius: 12px;
+      color: var(--muted);
+      font-size: 0.9rem;
     }
 
-    .panel-header {
+    .stage {
+      max-width: 1220px;
+      margin: 0 auto 3.5rem;
+      padding: 0 1rem;
+    }
+
+    .section {
+      display: none;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--red);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+
+    .section.active { display: block; }
+
+    .section-top {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 1rem;
-      margin-bottom: 1.5rem;
-      padding-bottom: 0.9rem;
-      border-bottom: 1px solid var(--border-gold);
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
     }
 
-    .panel-header h2 {
+    .section-top h2 {
       font-family: 'Cinzel Decorative', serif;
-      font-size: 1.6rem;
-      color: var(--white);
+      font-size: 1.4rem;
     }
 
-    .panel-tag {
-      font-size: 0.74rem;
+    .tag {
+      font-size: 0.72rem;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 1.2px;
-      background: var(--gold-grad);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      border: 1px solid var(--border-gold);
-      padding: 0.36rem 0.78rem;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      padding: 0.3rem 0.65rem;
       border-radius: 6px;
     }
 
-    /* Shared Inputs & Buttons */
-    .input-row {
+    .row {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-bottom: 1.25rem;
+      gap: 0.65rem;
+      margin-bottom: 1rem;
     }
 
-    .dark-input, .dark-select {
-      flex: 1 1 220px;
-      background: #070709;
-      border: 1px solid rgba(245, 215, 110, 0.35);
+    .field, .pick {
+      flex: 1 1 200px;
+      background: #09090c;
       color: var(--white);
-      padding: 0.85rem 1.05rem;
+      border: 1px solid var(--border);
+      padding: 0.8rem 0.95rem;
       border-radius: 8px;
-      font-size: 0.95rem;
       font-family: inherit;
+      font-size: 0.92rem;
     }
 
-    .dark-input:focus, .dark-select:focus {
-      outline: none;
-      border-color: var(--gold-bright);
-      box-shadow: 0 0 0 3px rgba(217, 20, 30, 0.28);
-    }
-
-    .primary-btn {
-      background: linear-gradient(180deg, var(--red) 0%, var(--red-dark) 100%);
+    .btn-red {
+      background: linear-gradient(180deg, var(--red), var(--red-dark));
       color: var(--white);
-      border: 1px solid var(--gold-bright);
-      padding: 0.85rem 1.4rem;
+      border: 1px solid var(--gold);
+      padding: 0.8rem 1.25rem;
       border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.8rem;
       font-weight: 800;
-      font-size: 0.84rem;
       text-transform: uppercase;
-      letter-spacing: 0.7px;
       cursor: pointer;
-      box-shadow: 0 4px 16px rgba(217, 20, 30, 0.35), inset 0 1px 0 rgba(255, 243, 176, 0.35);
-      transition: transform 0.2s, box-shadow 0.2s;
     }
 
-    .primary-btn:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 6px 22px rgba(217, 20, 30, 0.55), 0 0 12px rgba(245, 215, 110, 0.35);
-    }
-
-    .gold-btn {
+    .btn-gold {
       background: var(--gold-grad);
       color: #070709;
       border: 1px solid #fff3b0;
-      padding: 0.85rem 1.4rem;
+      padding: 0.8rem 1.25rem;
       border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.8rem;
       font-weight: 800;
-      font-size: 0.84rem;
       text-transform: uppercase;
-      letter-spacing: 0.7px;
       cursor: pointer;
     }
 
-    .chip-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 1.4rem;
-    }
-
-    .chip {
-      background: #121216;
-      border: 1px solid rgba(245, 215, 110, 0.25);
-      color: var(--white);
-      padding: 0.42rem 0.9rem;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .chip.selected, .chip:hover {
-      background: var(--gold-grad);
-      color: #070709;
-      border-color: #fff3b0;
-    }
-
-    .grid-3 {
+    .cards {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.25rem;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
     }
 
     .card {
-      background: var(--bg-card);
-      border: 1px solid rgba(245, 215, 110, 0.24);
+      background: var(--card);
+      border: 1px solid rgba(245, 215, 110, 0.22);
       border-radius: 10px;
-      padding: 1.3rem;
-      box-shadow: inset 0 1px 0 rgba(255, 243, 176, 0.1);
-      transition: transform 0.2s, border-color 0.2s;
+      padding: 1.15rem;
     }
 
-    .card:hover {
-      transform: translateY(-3px);
-      border-color: var(--gold-bright);
-    }
+    .card h3 { font-size: 1.02rem; margin-bottom: 0.45rem; }
+    .card p { font-size: 0.86rem; color: var(--muted); line-height: 1.45; margin-bottom: 0.8rem; }
 
-    .card h3 {
-      font-size: 1.08rem;
-      margin-bottom: 0.5rem;
-      color: var(--white);
-    }
-
-    .card p {
-      font-size: 0.88rem;
-      color: var(--muted);
-      line-height: 1.5;
-      margin-bottom: 0.95rem;
-    }
-
-    .card-action {
-      display: inline-block;
-      font-weight: 800;
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      cursor: pointer;
-      background: var(--gold-grad);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    .link-action {
+      background: none;
       border: none;
+      color: var(--gold);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      cursor: pointer;
     }
 
-    /* W-Tube Video Player Layout */
-    .wtube-layout {
+    .wtube-grid {
       display: grid;
       grid-template-columns: 2fr 1fr;
-      gap: 1.5rem;
+      gap: 1.25rem;
     }
 
-    .video-stage {
-      background: #050507;
-      border: 1px solid var(--border-gold);
+    .player-box {
+      background: #09090c;
+      border: 1px solid var(--border);
       border-radius: 10px;
       overflow: hidden;
     }
 
-    .video-frame {
+    .player-media {
       width: 100%;
       aspect-ratio: 16 / 9;
       background: #000;
       display: block;
     }
 
-    .video-meta {
-      padding: 1.1rem;
-    }
+    .player-info { padding: 1rem; }
 
-    .video-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-      margin-top: 0.85rem;
-      padding-top: 0.85rem;
-      border-top: 1px solid rgba(245, 215, 110, 0.18);
-    }
-
-    .playlist-box {
-      background: #0b0b0f;
-      border: 1px solid rgba(245, 215, 110, 0.25);
+    .queue-box {
+      background: #09090c;
+      border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 1rem;
+      padding: 0.9rem;
       display: flex;
       flex-direction: column;
-      gap: 0.75rem;
+      gap: 0.6rem;
     }
 
     .queue-item {
-      background: #14141a;
-      border: 1px solid rgba(245, 215, 110, 0.18);
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 8px;
-      padding: 0.75rem;
+      padding: 0.7rem;
       cursor: pointer;
-      transition: 0.2s;
     }
 
-    .queue-item:hover, .queue-item.playing {
-      border-color: var(--gold-bright);
-      background: rgba(217, 20, 30, 0.18);
-    }
+    .queue-item.active { border-color: var(--gold); }
 
-    /* 90° Finance Module */
-    .ticker-bar {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 1rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .stat-box {
-      background: #09090c;
-      border: 1px solid rgba(245, 215, 110, 0.25);
-      border-left: 4px solid var(--gold-bright);
-      padding: 1rem;
-      border-radius: 8px;
-    }
-
-    .stat-label {
-      font-size: 0.74rem;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
-
-    .stat-val {
-      font-size: 1.4rem;
-      font-weight: 800;
-      margin-top: 0.25rem;
-    }
-
-    .gold-num {
-      background: var(--gold-grad);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    /* Wright Writer & Wright On Textareas */
-    .writer-area {
+    .pad {
       width: 100%;
-      min-height: 200px;
-      background: #070709;
-      border: 1px solid rgba(245, 215, 110, 0.35);
-      border-radius: 8px;
+      min-height: 180px;
+      background: #09090c;
       color: var(--white);
-      padding: 1rem;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.96rem;
-      line-height: 1.6;
-      margin-bottom: 1rem;
-      resize: vertical;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.9rem;
+      font-family: inherit;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      margin-bottom: 0.9rem;
     }
 
-    /* Wright Signs Canvas Builder */
-    .sign-builder-grid {
+    .sign-grid {
       display: grid;
-      grid-template-columns: 1fr 1.4fr;
-      gap: 1.5rem;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 1.25rem;
       align-items: start;
     }
 
     .sign-controls {
+      background: #09090c;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
       display: flex;
       flex-direction: column;
-      gap: 0.85rem;
-      background: #0b0b0f;
-      padding: 1.2rem;
-      border-radius: 10px;
-      border: 1px solid rgba(245, 215, 110, 0.25);
+      gap: 0.7rem;
     }
 
     .sign-controls label {
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: var(--gold-bright);
+      color: var(--gold);
     }
 
-    .canvas-preview-wrap {
-      background: #050507;
-      border: 1px solid var(--border-gold);
+    .sign-preview {
+      background: #09090c;
+      border: 1px solid var(--border);
       border-radius: 10px;
       padding: 1rem;
       text-align: center;
@@ -561,1388 +339,797 @@
       max-width: 640px;
       height: auto;
       border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.15);
     }
 
-    /* Topp News Badge */
-    .news-badge {
-      display: inline-block;
-      font-size: 0.68rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      padding: 0.25rem 0.55rem;
-      border-radius: 4px;
-      background: var(--red);
-      color: var(--white);
-      margin-bottom: 0.6rem;
-    }
-
-    /* Wright Hand Man Modal */
-    .assistant-modal {
+    .modal {
       display: none;
       position: fixed;
       inset: 0;
       background: rgba(0, 0, 0, 0.85);
-      z-index: 2000;
+      z-index: 200;
       align-items: center;
       justify-content: center;
       padding: 1rem;
     }
 
-    .assistant-modal.open {
-      display: flex;
-    }
+    .modal.open { display: flex; }
 
-    .assistant-box {
-      background: #0e0e12;
-      border: 2px solid var(--gold-bright);
-      border-radius: 12px;
+    .modal-card {
       width: 100%;
-      max-width: 520px;
-      padding: 1.5rem;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.95);
+      max-width: 480px;
+      background: var(--panel);
+      border: 2px solid var(--gold);
+      border-radius: 12px;
+      padding: 1.25rem;
     }
 
-    .assistant-header {
+    .modal-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 1rem;
-      border-bottom: 1px solid var(--border-gold);
-      padding-bottom: 0.75rem;
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--border);
     }
 
-    .close-modal {
+    .modal-close {
       background: none;
       border: none;
       color: var(--white);
-      font-size: 1.5rem;
+      font-size: 1.4rem;
       cursor: pointer;
     }
 
-    .chat-log {
-      background: #070709;
-      border: 1px solid rgba(245, 215, 110, 0.25);
+    .modal-log {
+      background: #09090c;
+      border: 1px solid var(--border);
       border-radius: 8px;
-      height: 200px;
+      height: 180px;
       overflow-y: auto;
-      padding: 0.9rem;
-      margin-bottom: 0.9rem;
-      font-size: 0.9rem;
-      line-height: 1.5;
+      padding: 0.8rem;
+      margin-bottom: 0.8rem;
+      font-size: 0.86rem;
     }
 
-    footer {
-      text-align: center;
-      padding: 2rem 1rem;
-      border-top: 1px solid var(--border-gold);
-      background: rgba(5, 5, 7, 0.96);
-      color: var(--muted);
-      font-size: 0.85rem;
-    }
-
-    footer strong {
-      background: var(--gold-grad);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    @media (max-width: 1120px) {
-      .hamburger {
-        display: block;
-      }
-
-      .nav-links {
+    @media (max-width: 1050px) {
+      .menu-toggle { display: block; }
+      .menu {
         display: none;
         position: absolute;
         top: 100%;
         left: 0;
         right: 0;
-        background: #08080b;
+        background: #070709;
         flex-direction: column;
-        align-items: stretch;
-        padding: 1rem;
-        border-bottom: 2px solid var(--gold-bright);
-        max-height: 80vh;
-        overflow-y: auto;
+        padding: 0.85rem;
+        border-bottom: 2px solid var(--gold);
       }
-
-      .nav-links.open {
-        display: flex;
-      }
-
-      .nav-btn {
-        text-align: left;
-        padding: 0.8rem 1rem;
-        font-size: 0.82rem;
-      }
-
-      .wtube-layout, .sign-builder-grid {
-        grid-template-columns: 1fr;
-      }
+      .menu.open { display: flex; }
+      .wtube-grid, .sign-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Top Navigation -->
   <header>
-    <div class="nav-container">
-      <div class="brand-logo" onclick="switchTab('search', document.querySelector('[data-tab=search]'))">
-        <span class="crown-icon">♛</span>
-        <span class="brand-title">The Wright of Way</span>
-      </div>
-
-      <button class="hamburger" id="menuToggle" aria-label="Toggle Menu">☰</button>
-
-      <ul class="nav-links" id="navLinks">
-        <li><button class="nav-btn active" data-tab="search" onclick="switchTab('search', this)">Wright Search</button></li>
-        <li><button class="nav-btn" data-tab="wow" onclick="switchTab('wow', this)">The WOW App</button></li>
-        <li><button class="nav-btn" data-tab="wtube" onclick="switchTab('wtube', this)">W-Tube</button></li>
-        <li><button class="nav-btn" data-tab="play" onclick="switchTab('play', this)">Wright of Play Store</button></li>
-        <li><button class="nav-btn" data-tab="finance" onclick="switchTab('finance', this)">90° Finance</button></li>
-        <li><button class="nav-btn" data-tab="writer" onclick="switchTab('writer', this)">Wright Writer</button></li>
-        <li><button class="nav-btn" data-tab="wrighton" onclick="switchTab('wrighton', this)">Wright On</button></li>
-        <li><button class="nav-btn" data-tab="news" onclick="switchTab('news', this)">Topp News</button></li>
-        <li><button class="nav-btn" data-tab="signs" onclick="switchTab('signs', this)">Wright Signs</button></li>
+    <div class="nav-wrap">
+      <div class="brand" onclick="openSection('search', document.querySelector('[data-sec=search]'))">♛ THE WRIGHT OF WAY</div>
+      <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+      <ul class="menu" id="mainMenu">
+        <li><button class="menu-btn active" data-sec="search" onclick="openSection('search', this)">The Wright of Way Search</button></li>
+        <li><button class="menu-btn" data-sec="wow" onclick="openSection('wow', this)">The WOW App</button></li>
+        <li><button class="menu-btn" data-sec="wtube" onclick="openSection('wtube', this)">W-Tube</button></li>
+        <li><button class="menu-btn" data-sec="play" onclick="openSection('play', this)">The Wright of Play Store</button></li>
+        <li><button class="menu-btn" data-sec="finance" onclick="openSection('finance', this)">The 90° Finance</button></li>
+        <li><button class="menu-btn" data-sec="writer" onclick="openSection('writer', this)">The Wright Writer</button></li>
+        <li><button class="menu-btn" data-sec="wrighton" onclick="openSection('wrighton', this)">Wright On</button></li>
+        <li><button class="menu-btn" data-sec="news" onclick="openSection('news', this)">Topp News</button></li>
+        <li><button class="menu-btn" data-sec="signs" onclick="openSection('signs', this)">Wright Signs</button></li>
       </ul>
-
-      <button class="ai-trigger" onclick="toggleAssistant()">♛ Wright Hand Man</button>
+      <button class="whm-btn" onclick="toggleWhm()">♛ Wright Hand Man</button>
     </div>
   </header>
 
-  <!-- Hero Banner -->
-  <section class="hero">
-    <div class="motto-pill"><span>Plan • Create • Build • Grow</span></div>
-    <h1>THE <span>WRIGHT OF WAY</span></h1>
-    <p>One sovereign ecosystem for unfiltered search, video broadcasting, marketing, news, signage, finance, and original creation.</p>
-  </section>
+  <div class="homepage-banner">
+    <img
+      src="hero-bg.png"
+      alt="The Wright of Way Homepage"
+      onerror="this.style.display='none'; document.getElementById('missingImgNote').style.display='block';"
+    />
+    <div id="missingImgNote" class="missing-img-note">
+      Upload your template image into the same repository folder as <strong>index.html</strong> with the exact filename <strong>hero-bg.png</strong>.
+    </div>
+  </div>
 
-  <!-- Interactive Platform Workspace -->
-  <main class="workspace">
+  <main class="stage">
 
-    <!-- 1. THE WRIGHT OF WAY SEARCH ENGINE -->
-    <section id="panel-search" class="module-panel active">
-      <div class="panel-header">
+    <section id="sec-search" class="section active">
+      <div class="section-top">
         <h2>The Wright of Way Search Engine</h2>
-        <span class="panel-tag">Direct Web &amp; Network Index</span>
+        <span class="tag">Search</span>
       </div>
-      <form class="input-row" onsubmit="runSearch(event)">
-        <input type="text" id="searchQuery" class="dark-input" placeholder="Search the web, W-Tube videos, Topp News, markets, or concierge services..." required />
-        <button type="submit" class="primary-btn">Search Now</button>
+      <form class="row" onsubmit="doSearch(event)">
+        <input type="text" id="qInput" class="field" placeholder="Search..." required />
+        <button type="submit" class="btn-red">Search</button>
       </form>
-      <div class="chip-row">
-        <button type="button" class="chip selected" onclick="selectFilter(this, 'All Web')">All Web</button>
-        <button type="button" class="chip" onclick="selectFilter(this, 'W-Tube Video')">W-Tube Video</button>
-        <button type="button" class="chip" onclick="selectFilter(this, 'Topp News')">Topp News</button>
-        <button type="button" class="chip" onclick="selectFilter(this, '90° Markets')">90° Markets</button>
-        <button type="button" class="chip" onclick="selectFilter(this, 'Concierge')">Concierge</button>
-      </div>
-      <div class="grid-3">
+      <div class="cards">
         <div class="card">
-          <h3>Zero-Gatekeeper Discovery</h3>
-          <p>Instant indexing across independent media, creator storefronts, and real-time market feeds.</p>
-          <button class="card-action" onclick="quickSearch('Independent Music & Studio Gear')">Explore Trending →</button>
+          <h3>Web &amp; Media Search</h3>
+          <p>Run direct searches across web results, creators, and topics.</p>
+          <button class="link-action" onclick="quickSearch('The Wright of Way')">Run Search →</button>
         </div>
         <div class="card">
-          <h3>Concierge Middleman</h3>
-          <p>Compare local services, book directly, and connect with verified providers in one click.</p>
-          <button class="card-action" onclick="quickSearch('Local Concierge Services')">Launch Concierge →</button>
-        </div>
-        <div class="card">
-          <h3>Direct Ecosystem Jump</h3>
-          <p>Launch W-Tube video streams, design logos in Wright Signs, or generate ads in Wright On.</p>
-          <button class="card-action" onclick="switchTab('wtube', document.querySelector('[data-tab=wtube]'))">Open W-Tube →</button>
+          <h3>Concierge Lookup</h3>
+          <p>Search local services, vendors, and bookings.</p>
+          <button class="link-action" onclick="quickSearch('Concierge Services')">Search Services →</button>
         </div>
       </div>
     </section>
 
-    <!-- 2. THE WOW APP -->
-    <section id="panel-wow" class="module-panel">
-      <div class="panel-header">
+    <section id="sec-wow" class="section">
+      <div class="section-top">
         <h2>The WOW App</h2>
-        <span class="panel-tag">Social • Audio • Live Community</span>
+        <span class="tag">Social &amp; Audio</span>
       </div>
-      <div class="grid-3">
+      <div class="cards">
         <div class="card">
-          <h3>WOW Studio &amp; Audio</h3>
-          <p>Stream original albums, high-contrast visualizers, and independent tracks with 100% creator control.</p>
-          <button class="card-action" onclick="openNotice('WOW Audio Player ready — link your MP3/WAV stream URL.')">Launch Player →</button>
+          <h3>WOW Audio &amp; Tracks</h3>
+          <p>Play and organize music tracks and releases.</p>
+          <button class="link-action" onclick="openSection('wtube', document.querySelector('[data-sec=wtube]'))">Go to Media →</button>
         </div>
         <div class="card">
-          <h3>WOW Live Rooms</h3>
-          <p>Host live audio lounges, creator Q&amp;As, and real-time community broadcasts.</p>
-          <button class="card-action" onclick="openNotice('WOW Live Rooms initialized.')">Start Room →</button>
-        </div>
-        <div class="card">
-          <h3>WOW Social Feed</h3>
-          <p>Direct community engagement without algorithmic suppression. Own your audience and your reach.</p>
-          <button class="card-action" onclick="openNotice('WOW Community Feed ready.')">Enter Feed →</button>
+          <h3>WOW Community</h3>
+          <p>Connect with members and post updates.</p>
+          <button class="link-action" onclick="openSection('wrighton', document.querySelector('[data-sec=wrighton]'))">Draft a Post →</button>
         </div>
       </div>
     </section>
 
-    <!-- 3. W-TUBE (VIDEO PLAYER) -->
-    <section id="panel-wtube" class="module-panel">
-      <div class="panel-header">
-        <h2>W-Tube Video Network</h2>
-        <span class="panel-tag">Creator Broadcast &amp; Video Player</span>
+    <section id="sec-wtube" class="section">
+      <div class="section-top">
+        <h2>W-Tube</h2>
+        <span class="tag">Video Player</span>
       </div>
-
-      <div class="input-row">
-        <input type="text" id="wtubeTitleInput" class="dark-input" placeholder="Video Title (e.g., Official Album Visualizer)" />
-        <input type="url" id="wtubeUrlInput" class="dark-input" placeholder="Paste MP4 URL or YouTube Link..." />
-        <button type="button" class="primary-btn" onclick="loadVideoUrl()">Load Video</button>
-        <label class="gold-btn" style="cursor:pointer; display:inline-flex; align-items:center;">
-          Upload Local Video
-          <input type="file" id="wtubeFileInput" accept="video/*" style="display:none;" onchange="loadLocalVideo(event)" />
+      <div class="row">
+        <input type="text" id="vidTitle" class="field" placeholder="Video title" />
+        <input type="url" id="vidUrl" class="field" placeholder="Paste MP4 or YouTube URL" />
+        <button type="button" class="btn-red" onclick="loadUrlVideo()">Play Link</button>
+        <label class="btn-gold" style="cursor:pointer;">
+          Upload Video
+          <input type="file" accept="video/*" style="display:none;" onchange="loadFileVideo(event)" />
         </label>
       </div>
-
-      <div class="wtube-layout">
-        <div class="video-stage">
-          <div id="playerContainer">
-            <video id="wtubeVideo" class="video-frame" controls poster="hero-bg.png">
-              Your browser does not support HTML5 video.
-            </video>
+      <div class="wtube-grid">
+        <div class="player-box">
+          <div id="playerHost">
+            <video class="player-media" controls poster="hero-bg.png"></video>
           </div>
-          <div class="video-meta">
-            <h3 id="nowPlayingTitle" style="font-size:1.15rem; margin-bottom:0.35rem;">The Wright of Way — Official Network Broadcast</h3>
-            <p id="nowPlayingSub" style="font-size:0.84rem; color:var(--muted);">Channel: @TheWrightOfWay • 100% Independent Creator Stream</p>
-            <div class="video-actions">
-              <button type="button" class="chip" id="likeBtn" onclick="toggleLike()">▲ Like (<span id="likeCount">142</span>)</button>
-              <button type="button" class="chip" onclick="shareVideo()">Share Stream</button>
-              <button type="button" class="chip" onclick="addCurrentToQueue()">+ Save to Queue</button>
-            </div>
-            <div style="margin-top:1rem;">
-              <form style="display:flex; gap:0.5rem;" onsubmit="postWtubeComment(event)">
-                <input type="text" id="wtubeCommentInput" class="dark-input" placeholder="Add a public comment on W-Tube..." required />
-                <button type="submit" class="primary-btn">Post</button>
-              </form>
-              <div id="wtubeComments" style="margin-top:0.75rem; font-size:0.86rem; color:var(--muted); display:flex; flex-direction:column; gap:0.45rem;">
-                <div><strong style="color:var(--gold-bright);">@WrightHandMan:</strong> Welcome to W-Tube. Load any MP4 file from your phone or paste a stream link above.</div>
-              </div>
-            </div>
+          <div class="player-info">
+            <h3 id="nowPlaying">W-Tube Player Ready</h3>
           </div>
         </div>
-
-        <div class="playlist-box">
-          <strong class="metallic-gold-text" style="letter-spacing:1px; font-size:0.85rem;">UP NEXT ON W-TUBE</strong>
-          <div id="wtubeQueue">
-            <div class="queue-item playing" onclick="playPreset('The Wright of Way — Founder Anthem', 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4', this)">
-              <strong style="font-size:0.9rem; display:block;">The Wright of Way — Founder Anthem</strong>
-              <span style="font-size:0.76rem; color:var(--muted);">Featured Network Stream • HD</span>
-            </div>
-            <div class="queue-item" onclick="playPreset('Studio Session: Beats & Vinyl', 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4', this)">
-              <strong style="font-size:0.9rem; display:block;">Studio Session: Beats &amp; Vinyl</strong>
-              <span style="font-size:0.76rem; color:var(--muted);">WOW Music TV • 10:53</span>
-            </div>
-            <div class="queue-item" onclick="playPreset('90° Market Breakdown', 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4', this)">
-              <strong style="font-size:0.9rem; display:block;">90° Market Breakdown</strong>
-              <span style="font-size:0.76rem; color:var(--muted);">90° Finance Live • 04:15</span>
-            </div>
+        <div class="queue-box">
+          <strong style="color:var(--gold); font-size:0.8rem;">QUEUE</strong>
+          <div class="queue-item active" onclick="playSample('Sample Stream 1', 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4', this)">
+            <strong>Sample Stream 1</strong>
+          </div>
+          <div class="queue-item" onclick="playSample('Sample Stream 2', 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4', this)">
+            <strong>Sample Stream 2</strong>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 4. THE WRIGHT OF PLAY STORE -->
-    <section id="panel-play" class="module-panel">
-      <div class="panel-header">
+    <section id="sec-play" class="section">
+      <div class="section-top">
         <h2>The Wright of Play Store</h2>
-        <span class="panel-tag">Apps • Games • Creator Tools</span>
+        <span class="tag">Apps &amp; Tools</span>
       </div>
-      <div class="grid-3">
+      <div class="cards">
         <div class="card">
-          <h3>WOW &amp; W-Tube Mobile Suite</h3>
-          <p>All-in-one companion app for video streaming, messaging, and Wright Hand Man voice commands.</p>
-          <button class="card-action" onclick="openNotice('Preparing WOW & W-Tube APK/PWA manifest...')">Get App →</button>
+          <h3>WOW App Suite</h3>
+          <p>Access core platform tools and updates.</p>
+          <button class="link-action" onclick="openSection('wow', document.querySelector('[data-sec=wow]'))">Open WOW App →</button>
         </div>
         <div class="card">
-          <h3>Beat &amp; Lyric Studio</h3>
-          <p>Track arrangement, BPM sync, and album mastering utilities built for independent artists.</p>
-          <button class="card-action" onclick="openNotice('Beat & Lyric Studio tool queued.')">Install Tool →</button>
-        </div>
-        <div class="card">
-          <h3>Wright Signs Pro Pack</h3>
-          <p>Vector emblem templates, metallic gold textures, and storefront banner kits.</p>
-          <button class="card-action" onclick="switchTab('signs', document.querySelector('[data-tab=signs]'))">Launch Builder →</button>
+          <h3>Wright Signs Studio</h3>
+          <p>Create custom signs and logos.</p>
+          <button class="link-action" onclick="openSection('signs', document.querySelector('[data-sec=signs]'))">Open Wright Signs →</button>
         </div>
       </div>
     </section>
 
-    <!-- 5. THE 90° FINANCE -->
-    <section id="panel-finance" class="module-panel">
-      <div class="panel-header">
+    <section id="sec-finance" class="section">
+      <div class="section-top">
         <h2>The 90° Finance</h2>
-        <span class="panel-tag">Wealth • Charts • Ownership</span>
+        <span class="tag">Finance</span>
       </div>
-      <div class="ticker-bar">
-        <div class="stat-box">
-          <div class="stat-label">Growth Trajectory</div>
-          <div class="stat-val gold-num">90° Vertical ↑</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">Equity Ownership</div>
-          <div class="stat-val">100.0%</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">Creator Royalty Split</div>
-          <div class="stat-val" style="color:var(--red);">Direct / Full</div>
-        </div>
-      </div>
-      <div class="grid-3">
+      <div class="cards">
         <div class="card">
-          <h3>Market &amp; Portfolio Tracker</h3>
-          <p>Monitor equities, crypto, and business cash flow from a single dark-mode command dashboard.</p>
-          <button class="card-action" onclick="openNotice('90° Finance live chart module loaded.')">View Charts →</button>
+          <h3>Growth &amp; Revenue</h3>
+          <p>Track business numbers, payouts, and targets.</p>
+          <button class="link-action" onclick="openSection('writer', document.querySelector('[data-sec=writer]'))">Log Notes →</button>
         </div>
         <div class="card">
-          <h3>Revenue &amp; Royalty Ledger</h3>
-          <p>Track direct sales, W-Tube payouts, and digital product margins in real time.</p>
-          <button class="card-action" onclick="openNotice('Royalty Ledger ready for CSV/API sync.')">Open Ledger →</button>
-        </div>
-        <div class="card">
-          <h3>Capital Builder Blueprint</h3>
-          <p>Zero-debt bootstrapping calculators and profit-reinvestment planners.</p>
-          <button class="card-action" onclick="openNotice('Capital Builder calculator ready.')">Calculate →</button>
+          <h3>Market Watch</h3>
+          <p>Look up current market tickers and financial news.</p>
+          <button class="link-action" onclick="quickSearch('Stock Market & Finance News')">Check Markets →</button>
         </div>
       </div>
     </section>
 
-    <!-- 6. THE WRIGHT WRITER -->
-    <section id="panel-writer" class="module-panel">
-      <div class="panel-header">
+    <section id="sec-writer" class="section">
+      <div class="section-top">
         <h2>The Wright Writer</h2>
-        <span class="panel-tag">Lyrics • Scripts • Brand Copy</span>
+        <span class="tag">Writing Pad</span>
       </div>
-      <textarea id="writerPad" class="writer-area" placeholder="Plan. Create. Build. Grow. Draft your lyrics, business plans, scripts, or articles right here..."></textarea>
-      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1rem;">
-        <span id="wordCount" style="color: var(--muted); font-size: 0.85rem;">0 words • 0 characters</span>
-        <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
-          <button type="button" class="chip" onclick="copyDraft()">Copy Text</button>
-          <button type="button" class="chip" onclick="downloadDraft()">Download .TXT</button>
-          <button type="button" class="primary-btn" onclick="saveDraft()">Save Draft</button>
-        </div>
+      <textarea id="writerBox" class="pad" placeholder="Write lyrics, notes, scripts, or plans..."></textarea>
+      <div class="row">
+        <button type="button" class="btn-red" onclick="saveWriter()">Save</button>
+        <button type="button" class="btn-gold" onclick="exportWriter()">Download .TXT</button>
       </div>
     </section>
 
-    <!-- 7. WRIGHT ON (MARKETING ENGINE) -->
-    <section id="panel-wrighton" class="module-panel">
-      <div class="panel-header">
-        <h2>Wright On Marketing</h2>
-        <span class="panel-tag">Campaigns • Ad Copy • Launch Strategy</span>
+    <section id="sec-wrighton" class="section">
+      <div class="section-top">
+        <h2>Wright On</h2>
+        <span class="tag">Marketing</span>
       </div>
-      <div class="input-row">
-        <input type="text" id="mktProduct" class="dark-input" placeholder="Product, Album, or Brand Name (e.g., The Wright of Way)" />
-        <select id="mktChannel" class="dark-select">
-          <option value="social">Social Media Launch Post</option>
-          <option value="ad">High-Impact Ad Headline &amp; Hook</option>
-          <option value="email">VIP Customer Email Blast</option>
-          <option value="promo">W-Tube Video Promo Script</option>
+      <div class="row">
+        <input type="text" id="mktTopic" class="field" placeholder="Campaign topic or offer" />
+        <select id="mktType" class="pick">
+          <option value="post">Social Post</option>
+          <option value="promo">Promo Copy</option>
         </select>
-        <button type="button" class="primary-btn" onclick="generateMarketing()">Generate Campaign</button>
+        <button type="button" class="btn-red" onclick="makeCopy()">Generate</button>
       </div>
-      <textarea id="mktOutput" class="writer-area" placeholder="Your ready-to-post marketing copy, hooks, and hashtags will appear here..."></textarea>
-      <div style="display:flex; justify-content:flex-end; gap:0.6rem;">
-        <button type="button" class="chip" onclick="copyMarketing()">Copy Campaign</button>
-      </div>
+      <textarea id="mktResult" class="pad" placeholder="Generated marketing copy appears here..."></textarea>
     </section>
 
-    <!-- 8. TOPP NEWS -->
-    <section id="panel-news" class="module-panel">
-      <div class="panel-header">
-        <h2>Topp News Network</h2>
-        <span class="panel-tag">Unfiltered Headlines • Live Desk</span>
+    <section id="sec-news" class="section">
+      <div class="section-top">
+        <h2>Topp News</h2>
+        <span class="tag">News</span>
       </div>
-      <div class="chip-row">
-        <button type="button" class="chip selected" onclick="filterNews(this, 'all')">All Stories</button>
-        <button type="button" class="chip" onclick="filterNews(this, 'business')">Business &amp; Markets</button>
-        <button type="button" class="chip" onclick="filterNews(this, 'music')">Music &amp; Culture</button>
-        <button type="button" class="chip" onclick="filterNews(this, 'tech')">Tech &amp; AI</button>
-        <button type="button" class="chip" onclick="filterNews(this, 'sports')">Sports Desk</button>
-      </div>
-      <div class="grid-3" id="newsGrid">
-        <article class="card news-item" data-cat="business">
-          <span class="news-badge">Business</span>
-          <h3>Independent Founders Bypass Gatekeepers With Direct-to-Fan Ecosystems</h3>
-          <p>Creators retaining 100% equity and direct distribution channels outperform traditional ad-split platforms.</p>
-          <button class="card-action" onclick="quickSearch('Independent Creator Economy News')">Read Full Coverage →</button>
-        </article>
-        <article class="card news-item" data-cat="music">
-          <span class="news-badge">Music &amp; Culture</span>
-          <h3>Southern Hip-Hop, Rock &amp; Country Crossovers Dominate Streaming Charts</h3>
-          <p>Genre-blending independent albums drive record listener engagement across digital and vinyl releases.</p>
-          <button class="card-action" onclick="quickSearch('Latest Music Industry Headlines')">Read Full Coverage →</button>
-        </article>
-        <article class="card news-item" data-cat="tech">
-          <span class="news-badge">Tech &amp; AI</span>
-          <h3>Mobile-First Development Empowers Solo Builders to Launch Full Networks</h3>
-          <p>Cloud repositories and lightweight web stacks allow founders to ship complete platforms straight from mobile devices.</p>
-          <button class="card-action" onclick="quickSearch('Latest AI and Web Tech News')">Read Full Coverage →</button>
-        </article>
-        <article class="card news-item" data-cat="sports">
-          <span class="news-badge">Sports Desk</span>
-          <h3>College Football &amp; Basketball Championship Races Heat Up</h3>
-          <p>Updated rankings, postseason brackets, and defensive efficiency leaders across top collegiate programs.</p>
-          <button class="card-action" onclick="quickSearch('College Football and Basketball News')">Read Full Coverage →</button>
-        </article>
-      </div>
-    </section>
-
-    <!-- 9. WRIGHT SIGNS (LOGO & SIGN BUILDER) -->
-    <section id="panel-signs" class="module-panel">
-      <div class="panel-header">
-        <h2>Wright Signs — Logo &amp; Sign Builder</h2>
-        <span class="panel-tag">Custom Emblems • Banners • Signage</span>
-      </div>
-      <div class="sign-builder-grid">
-        <div class="sign-controls">
-          <label for="signMainText">Main Brand / Sign Text</label>
-          <input type="text" id="signMainText" class="dark-input" value="THE WRIGHT OF WAY" oninput="drawSign()" />
-
-          <label for="signSubText">Tagline / Established Subtitle</label>
-          <input type="text" id="signSubText" class="dark-input" value="PLAN • CREATE • BUILD • GROW" oninput="drawSign()" />
-
-          <label for="signFont">Typography Style</label>
-          <select id="signFont" class="dark-select" onchange="drawSign()">
-            <option value="'UnifrakturMaguntia', serif">Old English Display</option>
-            <option value="'Cinzel Decorative', serif">Royal Crest Serif</option>
-            <option value="'Montserrat', sans-serif">Bold Modern Block</option>
-          </select>
-
-          <label for="signTheme">Colorway &amp; Finish</label>
-          <select id="signTheme" class="dark-select" onchange="drawSign()">
-            <option value="crimson-gold">Black, Red &amp; Metallic Gold</option>
-            <option value="gold-black">Obsidian Black &amp; Solid Metallic Gold</option>
-            <option value="white-red">Clean White, Red &amp; Black</option>
-          </select>
-
-          <label for="signShape">Sign / Emblem Frame</label>
-          <select id="signShape" class="dark-select" onchange="drawSign()">
-            <option value="banner">Double-Bordered Executive Banner</option>
-            <option value="crest">Royal Shield / Crest Emblem</option>
-            <option value="minimal">Clean Transparent-Style Stamp</option>
-          </select>
-
-          <button type="button" class="gold-btn" onclick="downloadSign()">Download High-Res .PNG</button>
+      <div class="cards">
+        <div class="card">
+          <h3>Topp News Headlines</h3>
+          <p>Search breaking stories across business, music, tech, and sports.</p>
+          <button class="link-action" onclick="quickSearch('Top Headlines Today')">View Headlines →</button>
         </div>
+      </div>
+    </section>
 
-        <div class="canvas-preview-wrap">
-          <canvas id="signCanvas" width="800" height="450"></canvas>
-          <p style="margin-top:0.75rem; font-size:0.8rem; color:var(--muted);">Live 800×450 HD Sign &amp; Logo Preview — Ready for storefronts, merch, or social banners.</p>
+    <section id="sec-signs" class="section">
+      <div class="section-top">
+        <h2>Wright Signs</h2>
+        <span class="tag">Logo &amp; Sign Builder</span>
+      </div>
+      <div class="sign-grid">
+        <div class="sign-controls">
+          <label for="sText">Sign Text</label>
+          <input type="text" id="sText" class="field" value="THE WRIGHT OF WAY" oninput="renderSign()" />
+          <label for="sSub">Subtext</label>
+          <input type="text" id="sSub" class="field" value="PLAN • CREATE • BUILD • GROW" oninput="renderSign()" />
+          <label for="sColors">Colors</label>
+          <select id="sColors" class="pick" onchange="renderSign()">
+            <option value="rgw">Red, Gold &amp; White on Black</option>
+            <option value="gb">Metallic Gold on Black</option>
+            <option value="wrb">White &amp; Red on Black</option>
+          </select>
+          <button type="button" class="btn-gold" onclick="saveSignPng()">Download .PNG</button>
+        </div>
+        <div class="sign-preview">
+          <canvas id="signCanvas" width="800" height="420"></canvas>
         </div>
       </div>
     </section>
 
   </main>
 
-  <!-- Wright Hand Man Assistant Modal -->
-  <div class="assistant-modal" id="assistantModal">
-    <div class="assistant-box">
-      <div class="assistant-header">
-        <strong class="metallic-gold-text" style="letter-spacing: 1px;">♛ WRIGHT HAND MAN</strong>
-        <button class="close-modal" onclick="toggleAssistant()">×</button>
+  <div class="modal" id="whmModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <strong style="color:var(--gold);">♛ WRIGHT HAND MAN</strong>
+        <button class="modal-close" onclick="toggleWhm()">×</button>
       </div>
-      <div class="chat-log" id="chatLog">
-        <p><strong style="color:var(--red);">Wright Hand Man:</strong> Ready to execute. Tell me to open W-Tube, Wright On, Topp News, Wright Signs, 90° Finance, or Wright Writer.</p>
+      <div class="modal-log" id="whmLog">
+        <div><strong>Wright Hand Man:</strong> Tell me which section to open.</div>
       </div>
-      <form style="display:flex; gap:0.5rem;" onsubmit="askAssistant(event)">
-        <input type="text" id="assistantInput" class="dark-input" placeholder="Command Wright Hand Man..." required />
-        <button type="submit" class="primary-btn">Send</button>
+      <form class="row" onsubmit="runWhm(event)">
+        <input type="text" id="whmCmd" class="field" placeholder="e.g. open w-tube, write, signs, news" required />
+        <button type="submit" class="btn-red">Go</button>
       </form>
     </div>
   </div>
 
-  <footer>
-    <p>&copy; <span id="year"></span> <strong>THE WRIGHT OF WAY</strong> (thewrightofway.com) • Plan. Create. Build. Grow.</p>
-  </footer>
-
   <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
-
-    // Mobile Menu Toggle
-    const menuToggle = document.getElementById('menuToggle');
-    const navLinks = document.getElementById('navLinks');
-    menuToggle.addEventListener('click', () => {
-      navLinks.classList.toggle('open');
-    });
-
-    // Tab Navigation
-    function switchTab(tabId, btnElement) {
-      document.querySelectorAll('.module-panel').forEach(panel => panel.classList.remove('active'));
-      document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
-
-      const targetPanel = document.getElementById('panel-' + tabId);
-      if (targetPanel) targetPanel.classList.add('active');
-      if (btnElement) btnElement.classList.add('active');
-
-      if (tabId === 'signs') drawSign();
-      navLinks.classList.remove('open');
+    function toggleMenu() {
+      document.getElementById('mainMenu').classList.toggle('open');
     }
 
-    // 1. Search Engine
-    let activeSearchCategory = 'All Web';
-    function selectFilter(chipEl, category) {
-      document.querySelectorAll('#panel-search .chip').forEach(c => c.classList.remove('selected'));
-      chipEl.classList.add('selected');
-      activeSearchCategory = category;
+    function openSection(id, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.menu-btn').forEach(b => b.classList.remove('active'));
+      const sec = document.getElementById('sec-' + id);
+      if (sec) sec.classList.add('active');
+      if (btn) btn.classList.add('active');
+      if (id === 'signs') renderSign();
+      document.getElementById('mainMenu').classList.remove('open');
     }
 
-    function runSearch(e) {
+    function doSearch(e) {
       e.preventDefault();
-      const q = document.getElementById('searchQuery').value.trim();
-      if (!q) return;
-      const encoded = encodeURIComponent(q + (activeSearchCategory !== 'All Web' ? ' ' + activeSearchCategory : ''));
-      window.open('https://www.google.com/search?q=' + encoded, '_blank', 'noopener');
+      quickSearch(document.getElementById('qInput').value.trim());
     }
 
     function quickSearch(term) {
-      document.getElementById('searchQuery').value = term;
+      if (!term) return;
       window.open('https://www.google.com/search?q=' + encodeURIComponent(term), '_blank', 'noopener');
     }
 
-    // 3. W-Tube Video Player Functions
-    let liked = false;
-    function toggleLike() {
-      const countEl = document.getElementById('likeCount');
-      let count = parseInt(countEl.textContent, 10);
-      liked = !liked;
-      countEl.textContent = liked ? count + 1 : count - 1;
-      document.getElementById('likeBtn').classList.toggle('selected', liked);
+    function playSample(title, url, el) {
+      document.querySelectorAll('.queue-item').forEach(q => q.classList.remove('active'));
+      if (el) el.classList.add('active');
+      document.getElementById('playerHost').innerHTML = `<video class="player-media" controls autoplay src="${url}"></video>`;
+      document.getElementById('nowPlaying').textContent = title;
     }
 
-    function playPreset(title, url, el) {
-      document.querySelectorAll('.queue-item').forEach(item => item.classList.remove('playing'));
-      if (el) el.classList.add('playing');
-      setHtml5Video(title, url);
-    }
-
-    function setHtml5Video(title, src) {
-      const container = document.getElementById('playerContainer');
-      container.innerHTML = `<video id="wtubeVideo" class="video-frame" controls autoplay src="${src}"></video>`;
-      document.getElementById('nowPlayingTitle').textContent = title;
-    }
-
-    function loadVideoUrl() {
-      const url = document.getElementById('wtubeUrlInput').value.trim();
-      const title = document.getElementById('wtubeTitleInput').value.trim() || 'Custom W-Tube Stream';
-      if (!url) return alert('Paste a video URL first.');
-
-      const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
-      const container = document.getElementById('playerContainer');
-
-      if (ytMatch && ytMatch[1]) {
-        container.innerHTML = `<iframe class="video-frame" src="https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+    function loadUrlVideo() {
+      const url = document.getElementById('vidUrl').value.trim();
+      const title = document.getElementById('vidTitle').value.trim() || 'W-Tube Video';
+      if (!url) return;
+      const yt = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      if (yt && yt[1]) {
+        document.getElementById('playerHost').innerHTML = `<iframe class="player-media" src="https://www.youtube.com/embed/${yt[1]}?autoplay=1" frameborder="0" allowfullscreen></iframe>`;
       } else {
-        setHtml5Video(title, url);
+        document.getElementById('playerHost').innerHTML = `<video class="player-media" controls autoplay src="${url}"></video>`;
       }
-      document.getElementById('nowPlayingTitle').textContent = title;
+      document.getElementById('nowPlaying').textContent = title;
     }
 
-    function loadLocalVideo(event) {
-      const file = event.target.files[0];
+    function loadFileVideo(e) {
+      const file = e.target.files[0];
       if (!file) return;
-      const objectUrl = URL.createObjectURL(file);
-      const title = document.getElementById('wtubeTitleInput').value.trim() || file.name;
-      setHtml5Video(title, objectUrl);
+      const title = document.getElementById('vidTitle').value.trim() || file.name;
+      document.getElementById('playerHost').innerHTML = `<video class="player-media" controls autoplay src="${URL.createObjectURL(file)}"></video>`;
+      document.getElementById('nowPlaying').textContent = title;
     }
 
-    function addCurrentToQueue() {
-      const title = document.getElementById('nowPlayingTitle').textContent;
-      const queue = document.getElementById('wtubeQueue');
-      const item = document.createElement('div');
-      item.className = 'queue-item';
-      item.innerHTML = `<strong style="font-size:0.9rem; display:block;">${title}</strong><span style="font-size:0.76rem; color:var(--gold-bright);">Saved to Queue</span>`;
-      queue.prepend(item);
+    const writerBox = document.getElementById('writerBox');
+    const savedDraft = localStorage.getItem('wow_writer_v1');
+    if (savedDraft) writerBox.value = savedDraft;
+
+    function saveWriter() {
+      localStorage.setItem('wow_writer_v1', writerBox.value);
+      alert('Saved.');
     }
 
-    function shareVideo() {
-      navigator.clipboard.writeText(window.location.href);
-      alert('W-Tube broadcast link copied to clipboard.');
+    function exportWriter() {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([writerBox.value], { type: 'text/plain' }));
+      a.download = 'wright-writer.txt';
+      a.click();
     }
 
-    function postWtubeComment(e) {
-      e.preventDefault();
-      const input = document.getElementById('wtubeCommentInput');
-      const list = document.getElementById('wtubeComments');
-      if (!input.value.trim()) return;
-      const div = document.createElement('div');
-      div.innerHTML = `<strong style="color:var(--white);">@Member:</strong> ${input.value.trim()}`;
-      list.prepend(div);
-      input.value = '';
+    function makeCopy() {
+      const topic = document.getElementById('mktTopic').value.trim() || 'The Wright of Way';
+      const type = document.getElementById('mktType').value;
+      document.getElementById('mktResult').value = type === 'post'
+        ? `${topic} — Plan. Create. Build. Grow. #TheWrightOfWay`
+        : `Check out ${topic} now on The Wright of Way.`;
     }
 
-    // 6. Wright Writer
-    const writerPad = document.getElementById('writerPad');
-    const wordCount = document.getElementById('wordCount');
-    const savedText = localStorage.getItem('wright_writer_draft');
-    if (savedText) {
-      writerPad.value = savedText;
-      updateCounts();
-    }
-    writerPad.addEventListener('input', updateCounts);
-
-    function updateCounts() {
-      const text = writerPad.value.trim();
-      const words = text ? text.split(/\s+/).length : 0;
-      wordCount.textContent = `${words} words • ${writerPad.value.length} characters`;
-    }
-
-    function saveDraft() {
-      localStorage.setItem('wright_writer_draft', writerPad.value);
-      alert('Draft saved locally.');
-    }
-
-    function copyDraft() {
-      navigator.clipboard.writeText(writerPad.value);
-      alert('Draft copied to clipboard.');
-    }
-
-    function downloadDraft() {
-      const blob = new Blob([writerPad.value], { type: 'text/plain' });
-      const link = document.createElement('a');
-      link.href = URL.createObjectURL(blob);
-      link.download = 'wright-writer-draft.txt';
-      link.click();
-    }
-
-    // 7. Wright On Marketing Generator
-    function generateMarketing() {
-      const name = document.getElementById('mktProduct').value.trim() || 'The Wright of Way';
-      const channel = document.getElementById('mktChannel').value;
-      const out = document.getElementById('mktOutput');
-
-      const templates = {
-        social: `👑 PLAN. CREATE. BUILD. GROW.\n\nNo middlemen. No gatekeepers. Experience ${name}—built from the ground up for total ownership and next-level execution.\n\nTap in today and see how we move different. 🔥\n\n#TheWrightOfWay #WrightOn #OwnYourLane #PlanCreateBuildGrow`,
-        ad: `HEADLINE: Stop Playing By Their Rules — Build It ${name.toUpperCase()}.\n\nBODY COPY: Ready for real control over your brand, your content, and your revenue? ${name} puts every tool in one command center. Start now.`,
-        email: `SUBJECT: Inside ${name}: Your Direct Access Starts Now\n\nWelcome to the inner circle,\n\nWe built ${name} with one mission: Plan, Create, Build, and Grow on your own terms. Log in today to explore new releases, exclusive tools, and direct updates.\n\n— The Wright of Way Team`,
-        promo: `[0:00 - HOOK] "You don't need permission to build an empire."\n[0:05 - VALUE] "Welcome to ${name}—where creators, entrepreneurs, and visionaries own 100% of the outcome."\n[0:15 - CALL TO ACTION] "Hit the link, subscribe on W-Tube, and move The Wright of Way."`
-      };
-
-      out.value = templates[channel];
-    }
-
-    function copyMarketing() {
-      navigator.clipboard.writeText(document.getElementById('mktOutput').value);
-      alert('Marketing copy copied to clipboard.');
-    }
-
-    // 8. Topp News Filter
-    function filterNews(chipEl, category) {
-      document.querySelectorAll('#panel-news .chip').forEach(c => c.classList.remove('selected'));
-      chipEl.classList.add('selected');
-      document.querySelectorAll('.news-item').forEach(card => {
-        card.style.display = (category === 'all' || card.dataset.cat === category) ? 'block' : 'none';
-      });
-    }
-
-    // 9. Wright Signs Canvas Logo & Sign Builder
-    function drawSign() {
+    function renderSign() {
       const canvas = document.getElementById('signCanvas');
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
-      const mainText = (document.getElementById('signMainText').value || 'THE WRIGHT OF WAY').toUpperCase();
-      const subText = (document.getElementById('signSubText').value || '').toUpperCase();
-      const fontChoice = document.getElementById('signFont').value;
-      const theme = document.getElementById('signTheme').value;
-      const shape = document.getElementById('signShape').value;
+      const main = (document.getElementById('sText').value || 'THE WRIGHT OF WAY').toUpperCase();
+      const sub = (document.getElementById('sSub').value || '').toUpperCase();
+      const colors = document.getElementById('sColors').value;
 
-      const w = canvas.width;
-      const h = canvas.height;
-      ctx.clearRect(0, 0, w, h);
+      const gold = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      gold.addColorStop(0, '#8a6209');
+      gold.addColorStop(0.5, '#f7e186');
+      gold.addColorStop(1, '#9e7112');
 
-      // Metallic Gold Gradient
-      const goldGrad = ctx.createLinearGradient(0, 0, w, h);
-      goldGrad.addColorStop(0, '#8a6209');
-      goldGrad.addColorStop(0.28, '#f7e186');
-      goldGrad.addColorStop(0.5, '#b88a1e');
-      goldGrad.addColorStop(0.75, '#fff3b0');
-      goldGrad.addColorStop(1, '#9e7112');
+      ctx.fillStyle = '#070709';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      // Background Fill
-      if (theme === 'white-red') {
-        ctx.fillStyle = '#ffffff';
-      } else {
-        ctx.fillStyle = '#08080a';
-      }
-      ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = gold;
+      ctx.lineWidth = 8;
+      ctx.strokeRect(20, 20, canvas.width - 40, canvas.height - 40);
 
-      // Frame Shape
-      if (shape === 'banner') {
-        ctx.strokeStyle = goldGrad;
-        ctx.lineWidth = 10;
-        ctx.strokeRect(24, 24, w - 48, h - 48);
-
-        ctx.strokeStyle = '#d9141e';
-        ctx.lineWidth = 4;
-        ctx.strokeRect(40, 40, w - 80, h - 80);
-      } else if (shape === 'crest') {
-        ctx.beginPath();
-        ctx.moveTo(140, 45);
-        ctx.lineTo(w - 140, 45);
-        ctx.lineTo(w - 140, 250);
-        ctx.quadraticCurveTo(w - 140, 365, w / 2, 415);
-        ctx.quadraticCurveTo(140, 365, 140, 250);
-        ctx.closePath();
-        ctx.fillStyle = theme === 'white-red' ? '#f4f4f5' : '#101014';
-        ctx.fill();
-        ctx.lineWidth = 8;
-        ctx.strokeStyle = goldGrad;
-        ctx.stroke();
-      }
-
-      // Crown Icon
-      ctx.font = '38px serif';
-      ctx.fillStyle = goldGrad;
       ctx.textAlign = 'center';
-      ctx.fillText('♛', w / 2, 125);
+      ctx.fillStyle = gold;
+      ctx.font = '34px serif';
+      ctx.fillText('♛', canvas.width / 2, 110);
 
-      // Main Title Text
-      let fontSize = mainText.length > 20 ? 44 : 58;
-      ctx.font = `900 ${fontSize}px ${fontChoice}`;
-      if (theme === 'crimson-gold') {
-        ctx.fillStyle = '#d9141e';
-        ctx.strokeStyle = '#ffffff';
-        ctx.lineWidth = 3;
-        ctx.strokeText(mainText, w / 2, 235);
-      } else if (theme === 'gold-black') {
-        ctx.fillStyle = goldGrad;
-      } else {
-        ctx.fillStyle = '#09090b';
-      }
-      ctx.fillText(mainText, w / 2, 235);
+      ctx.font = '900 48px "Cinzel Decorative", serif';
+      ctx.fillStyle = colors === 'gb' ? gold : colors === 'wrb' ? '#ffffff' : '#d9141e';
+      ctx.fillText(main, canvas.width / 2, 215);
 
-      // Divider Bar
-      ctx.fillStyle = goldGrad;
-      ctx.fillRect(w / 2 - 160, 268, 320, 4);
-
-      // Subtitle Text
       ctx.font = '700 20px Montserrat, sans-serif';
-      ctx.fillStyle = theme === 'white-red' ? '#d9141e' : '#ffffff';
-      ctx.fillText(subText, w / 2, 315);
+      ctx.fillStyle = colors === 'wrb' ? '#d9141e' : '#ffffff';
+      ctx.fillText(sub, canvas.width / 2, 285);
     }
 
-    function downloadSign() {
-      const canvas = document.getElementById('signCanvas');
-      const link = document.createElement('a');
-      link.download = 'wright-sign-logo.png';
-      link.href = canvas.toDataURL('image/png');
-      link.click();
+    function saveSignPng() {
+      const a = document.createElement('a');
+      a.download = 'wright-sign.png';
+      a.href = document.getElementById('signCanvas').toDataURL('image/png');
+      a.click();
     }
 
-    function openNotice(msg) {
-      alert(msg);
+    function toggleWhm() {
+      document.getElementById('whmModal').classList.toggle('open');
     }
 
-    // Wright Hand Man Assistant
-    function toggleAssistant() {
-      document.getElementById('assistantModal').classList.toggle('open');
-    }
-
-    function askAssistant(e) {
+    function runWhm(e) {
       e.preventDefault();
-      const input = document.getElementById('assistantInput');
-      const log = document.getElementById('chatLog');
-      const cmd = input.value.trim();
+      const input = document.getElementById('whmCmd');
+      const log = document.getElementById('whmLog');
+      const cmd = input.value.trim().toLowerCase();
       if (!cmd) return;
 
-      log.innerHTML += `<p style="margin-top:0.5rem;"><strong>You:</strong> ${cmd}</p>`;
-      const lower = cmd.toLowerCase();
-      let reply = 'Routing your request through The Wright of Way network.';
+      const map = [
+        ['w-tube', 'wtube'], ['tube', 'wtube'], ['video', 'wtube'],
+        ['wright on', 'wrighton'], ['market', 'wrighton'],
+        ['news', 'news'], ['topp', 'news'],
+        ['sign', 'signs'], ['logo', 'signs'],
+        ['finance', 'finance'], ['90', 'finance'],
+        ['write', 'writer'], ['writer', 'writer'],
+        ['play', 'play'], ['store', 'play'],
+        ['wow', 'wow'],
+        ['search', 'search']
+      ];
 
-      if (lower.includes('tube') || lower.includes('video')) {
-        switchTab('wtube', document.querySelector('[data-tab=wtube]'));
-        reply = 'Opened W-Tube Video Network.';
-      } else if (lower.includes('wright on') || lower.includes('market') || lower.includes('ad')) {
-        switchTab('wrighton', document.querySelector('[data-tab=wrighton]'));
-        reply = 'Opened Wright On Marketing.';
-      } else if (lower.includes('news') || lower.includes('topp')) {
-        switchTab('news', document.querySelector('[data-tab=news]'));
-        reply = 'Opened Topp News Network.';
-      } else if (lower.includes('sign') || lower.includes('logo')) {
-        switchTab('signs', document.querySelector('[data-tab=signs]'));
-        reply = 'Opened Wright Signs Logo & Sign Builder.';
-      } else if (lower.includes('finance') || lower.includes('90')) {
-        switchTab('finance', document.querySelector('[data-tab=finance]'));
-        reply = 'Switched to The 90° Finance dashboard.';
-      } else if (lower.includes('write') || lower.includes('lyric') || lower.includes('draft')) {
-        switchTab('writer', document.querySelector('[data-tab=writer]'));
-        reply = 'Opened The Wright Writer studio.';
-      } else if (lower.includes('play') || lower.includes('store') || lower.includes('app')) {
-        switchTab('play', document.querySelector('[data-tab=play]'));
-        reply = 'Opened The Wright of Play Store.';
-      } else if (lower.includes('wow') || lower.includes('music')) {
-        switchTab('wow', document.querySelector('[data-tab=wow]'));
-        reply = 'Opened The WOW App hub.';
-      } else if (lower.includes('search')) {
-        switchTab('search', document.querySelector('[data-tab=search]'));
-        reply = 'Switched to The Wright of Way Search Engine.';
+      let target = 'search';
+      for (const [key, sec] of map) {
+        if (cmd.includes(key)) { target = sec; break; }
       }
 
-      log.innerHTML += `<p style="margin-top:0.4rem;"><strong style="color:var(--red);">Wright Hand Man:</strong> ${reply}</p>`;
-      log.scrollTop = log.scrollHeight;
+      openSection(target, document.querySelector(`[data-sec=${target}]`));
+      log.innerHTML += `<div style="margin-top:0.4rem;"><strong>You:</strong> ${input.value}</div>`;
+      log.innerHTML += `<div><strong style="color:var(--red);">Wright Hand Man:</strong> Opened ${target}.</div>`;
       input.value = '';
     }
 
-    // Initialize Sign Canvas on load
-    window.addEventListener('load', drawSign);
+    window.addEventListener('load', renderSign);
   </script>
 </body>
-  </html><!DOCTYPE html>
+</html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>THE WRIGHT OF WAY | Official Network</title>
+  <title>THE WRIGHT OF WAY</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Montserrat:wght@400;600;700;800&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-dark: #070709;
-      --bg-panel: rgba(14, 14, 18, 0.92);
-      --bg-card: rgba(22, 22, 28, 0.95);
+      --bg: #070709;
+      --panel: #111116;
+      --card: #18181f;
       --red: #d9141e;
       --red-dark: #990c13;
-      --red-glow: rgba(217, 20, 30, 0.55);
-      --gold-grad: linear-gradient(135deg, #8a6209 0%, #f7e186 24%, #b88a1e 48%, #fff3b0 68%, #9e7112 88%, #f5d76e 100%);
-      --gold-shine: linear-gradient(90deg, #b68619, #fff0a6, #d4a328, #fff6c2, #9e7112);
-      --gold-bright: #f5d76e;
+      --gold: #f5d76e;
+      --gold-grad: linear-gradient(135deg, #8a6209 0%, #f7e186 25%, #b88a1e 50%, #fff3b0 75%, #9e7112 100%);
       --white: #ffffff;
       --muted: #b4b4be;
-      --border-gold: rgba(245, 215, 110, 0.36);
+      --border: rgba(245, 215, 110, 0.35);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Montserrat', sans-serif;
-      background-color: var(--bg-dark);
+      background: var(--bg);
       color: var(--white);
       min-height: 100vh;
-      overflow-x: hidden;
-      background-image: 
-        linear-gradient(to bottom, rgba(5, 5, 7, 0.55) 0%, rgba(5, 5, 7, 0.82) 65%, rgba(7, 7, 9, 0.98) 100%),
-        url('hero-bg.png');
-      background-size: cover;
-      background-position: center top;
-      background-attachment: fixed;
     }
 
-    .metallic-gold-text {
-      background: var(--gold-grad);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.9));
-    }
-
-    /* Navigation Bar */
     header {
       position: sticky;
       top: 0;
-      z-index: 1000;
+      z-index: 100;
       background: rgba(7, 7, 9, 0.96);
-      backdrop-filter: blur(12px);
-      border-bottom: 2px solid transparent;
-      border-image: var(--gold-shine) 1;
-      box-shadow: 0 6px 28px rgba(0, 0, 0, 0.9);
+      border-bottom: 2px solid var(--gold);
     }
 
-    .nav-container {
-      max-width: 1440px;
+    .nav-wrap {
+      max-width: 1400px;
       margin: 0 auto;
-      padding: 0.75rem 1rem;
+      padding: 0.7rem 1rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
     }
 
-    .brand-logo {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      text-decoration: none;
-      color: var(--white);
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .crown-icon {
-      font-size: 1.4rem;
-      background: var(--gold-grad);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 0 8px rgba(245, 215, 110, 0.55));
-    }
-
-    .brand-title {
+    .brand {
       font-family: 'Cinzel Decorative', serif;
       font-weight: 900;
-      font-size: 1rem;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-      background: linear-gradient(180deg, #ffffff 15%, #f5d76e 55%, #d9141e 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      font-size: 0.98rem;
+      color: var(--white);
+      cursor: pointer;
       white-space: nowrap;
     }
 
-    .nav-links {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.35rem;
+    .menu-toggle {
+      display: none;
+      background: #14141a;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.65rem;
+      border-radius: 6px;
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
+
+    .menu {
       list-style: none;
-    }
-
-    .nav-btn {
-      background: rgba(15, 15, 19, 0.9);
-      border: 1px solid rgba(245, 215, 110, 0.24);
-      color: var(--white);
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 700;
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      padding: 0.5rem 0.68rem;
-      border-radius: 6px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      white-space: nowrap;
-    }
-
-    .nav-btn:hover {
-      border-color: var(--gold-bright);
-      background: rgba(217, 20, 30, 0.24);
-      box-shadow: 0 0 10px rgba(245, 215, 110, 0.22);
-    }
-
-    .nav-btn.active {
-      background: linear-gradient(180deg, var(--red) 0%, var(--red-dark) 100%);
-      border-color: var(--gold-bright);
-      color: var(--white);
-      box-shadow: 0 0 14px var(--red-glow), inset 0 1px 0 rgba(255, 243, 176, 0.45);
-    }
-
-    .ai-trigger {
-      background: var(--gold-grad);
-      border: 1px solid #fff3b0;
-      color: #09090b;
-      font-weight: 800;
-      font-size: 0.75rem;
-      padding: 0.52rem 0.8rem;
-      border-radius: 6px;
-      cursor: pointer;
       display: flex;
-      align-items: center;
+      flex-wrap: wrap;
       gap: 0.35rem;
-      box-shadow: 0 2px 12px rgba(212, 163, 40, 0.4);
-      white-space: nowrap;
-      flex-shrink: 0;
     }
 
-    .hamburger {
-      display: none;
-      background: #111115;
-      border: 1px solid var(--border-gold);
-      color: var(--gold-bright);
-      font-size: 1.4rem;
-      padding: 0.3rem 0.6rem;
+    .menu-btn {
+      background: #14141a;
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 0.48rem 0.68rem;
       border-radius: 6px;
-      cursor: pointer;
-    }
-
-    /* Hero Section */
-    .hero {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 2.8rem 1.25rem 1.6rem;
-      text-align: center;
-    }
-
-    .motto-pill {
-      display: inline-block;
-      background: linear-gradient(90deg, rgba(10, 10, 13, 0.92), rgba(35, 26, 8, 0.92), rgba(10, 10, 13, 0.92));
-      border: 1px solid var(--gold-bright);
-      font-size: 0.76rem;
-      font-weight: 800;
-      letter-spacing: 2.5px;
-      padding: 0.42rem 1.15rem;
-      border-radius: 999px;
-      margin-bottom: 1rem;
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
       text-transform: uppercase;
-      box-shadow: 0 0 18px rgba(212, 163, 40, 0.28);
+      cursor: pointer;
+      white-space: nowrap;
     }
 
-    .motto-pill span {
+    .menu-btn.active, .menu-btn:hover {
+      background: var(--red);
+      border-color: var(--gold);
+    }
+
+    .whm-btn {
       background: var(--gold-grad);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      color: #070709;
+      border: 1px solid #fff3b0;
+      padding: 0.5rem 0.8rem;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
     }
 
-    .hero h1 {
-      font-family: 'UnifrakturMaguntia', 'Cinzel Decorative', serif;
-      font-size: clamp(2.6rem, 6.5vw, 5rem);
-      line-height: 1.02;
-      color: var(--white);
-      text-shadow: 
-        0 4px 0 #000,
-        0 0 28px rgba(217, 20, 30, 0.85),
-        0 10px 30px rgba(0, 0, 0, 0.95);
-      margin-bottom: 0.8rem;
-    }
-
-    .hero h1 span {
-      color: var(--red);
-      display: block;
-      text-shadow:
-        0 4px 0 #000,
-        0 0 22px rgba(245, 215, 110, 0.4),
-        0 10px 28px rgba(0, 0, 0, 0.95);
-    }
-
-    .hero p {
-      max-width: 680px;
-      margin: 0 auto 1.5rem;
-      font-size: 1rem;
-      line-height: 1.55;
-      color: var(--white);
-      text-shadow: 0 2px 12px #000;
-    }
-
-    /* Active Module Stage */
-    .workspace {
+    .homepage-banner {
       max-width: 1220px;
-      margin: 0 auto 4rem;
-      padding: 0 1.25rem;
+      margin: 1rem auto 1.25rem;
+      padding: 0 1rem;
     }
 
-    .module-panel {
-      display: none;
-      background: var(--bg-panel);
-      backdrop-filter: blur(16px);
-      border: 1px solid var(--border-gold);
-      border-top: 3px solid var(--red);
-      border-radius: 14px;
-      padding: 1.85rem;
-      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 243, 176, 0.14);
-      animation: fadeIn 0.25s ease;
-    }
-
-    .module-panel.active {
+    .homepage-banner img {
       display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      border: 2px solid var(--gold);
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
+    .missing-img-note {
+      display: none;
+      padding: 2rem 1rem;
+      text-align: center;
+      background: var(--panel);
+      border: 1px dashed var(--gold);
+      border-radius: 12px;
+      color: var(--muted);
+      font-size: 0.9rem;
     }
 
-    .panel-header {
+    .stage {
+      max-width: 1220px;
+      margin: 0 auto 3.5rem;
+      padding: 0 1rem;
+    }
+
+    .section {
+      display: none;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--red);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+
+    .section.active { display: block; }
+
+    .section-top {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 1rem;
-      margin-bottom: 1.5rem;
-      padding-bottom: 0.9rem;
-      border-bottom: 1px solid var(--border-gold);
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
     }
 
-    .panel-header h2 {
+    .section-top h2 {
       font-family: 'Cinzel Decorative', serif;
-      font-size: 1.6rem;
-      color: var(--white);
+      font-size: 1.4rem;
     }
 
-    .panel-tag {
-      font-size: 0.74rem;
+    .tag {
+      font-size: 0.72rem;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 1.2px;
-      background: var(--gold-grad);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      border: 1px solid var(--border-gold);
-      padding: 0.36rem 0.78rem;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      padding: 0.3rem 0.65rem;
       border-radius: 6px;
     }
 
-    /* Shared Inputs & Buttons */
-    .input-row {
+    .row {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-bottom: 1.25rem;
+      gap: 0.65rem;
+      margin-bottom: 1rem;
     }
 
-    .dark-input, .dark-select {
-      flex: 1 1 220px;
-      background: #070709;
-      border: 1px solid rgba(245, 215, 110, 0.35);
+    .field, .pick {
+      flex: 1 1 200px;
+      background: #09090c;
       color: var(--white);
-      padding: 0.85rem 1.05rem;
+      border: 1px solid var(--border);
+      padding: 0.8rem 0.95rem;
       border-radius: 8px;
-      font-size: 0.95rem;
       font-family: inherit;
+      font-size: 0.92rem;
     }
 
-    .dark-input:focus, .dark-select:focus {
-      outline: none;
-      border-color: var(--gold-bright);
-      box-shadow: 0 0 0 3px rgba(217, 20, 30, 0.28);
-    }
-
-    .primary-btn {
-      background: linear-gradient(180deg, var(--red) 0%, var(--red-dark) 100%);
+    .btn-red {
+      background: linear-gradient(180deg, var(--red), var(--red-dark));
       color: var(--white);
-      border: 1px solid var(--gold-bright);
-      padding: 0.85rem 1.4rem;
+      border: 1px solid var(--gold);
+      padding: 0.8rem 1.25rem;
       border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.8rem;
       font-weight: 800;
-      font-size: 0.84rem;
       text-transform: uppercase;
-      letter-spacing: 0.7px;
       cursor: pointer;
-      box-shadow: 0 4px 16px rgba(217, 20, 30, 0.35), inset 0 1px 0 rgba(255, 243, 176, 0.35);
-      transition: transform 0.2s, box-shadow 0.2s;
     }
 
-    .primary-btn:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 6px 22px rgba(217, 20, 30, 0.55), 0 0 12px rgba(245, 215, 110, 0.35);
-    }
-
-    .gold-btn {
+    .btn-gold {
       background: var(--gold-grad);
       color: #070709;
       border: 1px solid #fff3b0;
-      padding: 0.85rem 1.4rem;
+      padding: 0.8rem 1.25rem;
       border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.8rem;
       font-weight: 800;
-      font-size: 0.84rem;
       text-transform: uppercase;
-      letter-spacing: 0.7px;
       cursor: pointer;
     }
 
-    .chip-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 1.4rem;
-    }
-
-    .chip {
-      background: #121216;
-      border: 1px solid rgba(245, 215, 110, 0.25);
-      color: var(--white);
-      padding: 0.42rem 0.9rem;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .chip.selected, .chip:hover {
-      background: var(--gold-grad);
-      color: #070709;
-      border-color: #fff3b0;
-    }
-
-    .grid-3 {
+    .cards {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.25rem;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
     }
 
     .card {
-      background: var(--bg-card);
-      border: 1px solid rgba(245, 215, 110, 0.24);
+      background: var(--card);
+      border: 1px solid rgba(245, 215, 110, 0.22);
       border-radius: 10px;
-      padding: 1.3rem;
-      box-shadow: inset 0 1px 0 rgba(255, 243, 176, 0.1);
-      transition: transform 0.2s, border-color 0.2s;
+      padding: 1.15rem;
     }
 
-    .card:hover {
-      transform: translateY(-3px);
-      border-color: var(--gold-bright);
-    }
+    .card h3 { font-size: 1.02rem; margin-bottom: 0.45rem; }
+    .card p { font-size: 0.86rem; color: var(--muted); line-height: 1.45; margin-bottom: 0.8rem; }
 
-    .card h3 {
-      font-size: 1.08rem;
-      margin-bottom: 0.5rem;
-      color: var(--white);
-    }
-
-    .card p {
-      font-size: 0.88rem;
-      color: var(--muted);
-      line-height: 1.5;
-      margin-bottom: 0.95rem;
-    }
-
-    .card-action {
-      display: inline-block;
-      font-weight: 800;
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      cursor: pointer;
-      background: var(--gold-grad);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    .link-action {
+      background: none;
       border: none;
+      color: var(--gold);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      cursor: pointer;
     }
 
-    /* W-Tube Video Player Layout */
-    .wtube-layout {
+    .wtube-grid {
       display: grid;
       grid-template-columns: 2fr 1fr;
-      gap: 1.5rem;
+      gap: 1.25rem;
     }
 
-    .video-stage {
-      background: #050507;
-      border: 1px solid var(--border-gold);
+    .player-box {
+      background: #09090c;
+      border: 1px solid var(--border);
       border-radius: 10px;
       overflow: hidden;
     }
 
-    .video-frame {
+    .player-media {
       width: 100%;
       aspect-ratio: 16 / 9;
       background: #000;
       display: block;
     }
 
-    .video-meta {
-      padding: 1.1rem;
-    }
+    .player-info { padding: 1rem; }
 
-    .video-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-      margin-top: 0.85rem;
-      padding-top: 0.85rem;
-      border-top: 1px solid rgba(245, 215, 110, 0.18);
-    }
-
-    .playlist-box {
-      background: #0b0b0f;
-      border: 1px solid rgba(245, 215, 110, 0.25);
+    .queue-box {
+      background: #09090c;
+      border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 1rem;
+      padding: 0.9rem;
       display: flex;
       flex-direction: column;
-      gap: 0.75rem;
+      gap: 0.6rem;
     }
 
     .queue-item {
-      background: #14141a;
-      border: 1px solid rgba(245, 215, 110, 0.18);
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 8px;
-      padding: 0.75rem;
+      padding: 0.7rem;
       cursor: pointer;
-      transition: 0.2s;
     }
 
-    .queue-item:hover, .queue-item.playing {
-      border-color: var(--gold-bright);
-      background: rgba(217, 20, 30, 0.18);
-    }
+    .queue-item.active { border-color: var(--gold); }
 
-    /* 90° Finance Module */
-    .ticker-bar {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 1rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .stat-box {
-      background: #09090c;
-      border: 1px solid rgba(245, 215, 110, 0.25);
-      border-left: 4px solid var(--gold-bright);
-      padding: 1rem;
-      border-radius: 8px;
-    }
-
-    .stat-label {
-      font-size: 0.74rem;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
-
-    .stat-val {
-      font-size: 1.4rem;
-      font-weight: 800;
-      margin-top: 0.25rem;
-    }
-
-    .gold-num {
-      background: var(--gold-grad);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    /* Wright Writer & Wright On Textareas */
-    .writer-area {
+    .pad {
       width: 100%;
-      min-height: 200px;
-      background: #070709;
-      border: 1px solid rgba(245, 215, 110, 0.35);
-      border-radius: 8px;
+      min-height: 180px;
+      background: #09090c;
       color: var(--white);
-      padding: 1rem;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.96rem;
-      line-height: 1.6;
-      margin-bottom: 1rem;
-      resize: vertical;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.9rem;
+      font-family: inherit;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      margin-bottom: 0.9rem;
     }
 
-    /* Wright Signs Canvas Builder */
-    .sign-builder-grid {
+    .sign-grid {
       display: grid;
-      grid-template-columns: 1fr 1.4fr;
-      gap: 1.5rem;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 1.25rem;
       align-items: start;
     }
 
     .sign-controls {
+      background: #09090c;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
       display: flex;
       flex-direction: column;
-      gap: 0.85rem;
-      background: #0b0b0f;
-      padding: 1.2rem;
-      border-radius: 10px;
-      border: 1px solid rgba(245, 215, 110, 0.25);
+      gap: 0.7rem;
     }
 
     .sign-controls label {
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: var(--gold-bright);
+      color: var(--gold);
     }
 
-    .canvas-preview-wrap {
-      background: #050507;
-      border: 1px solid var(--border-gold);
+    .sign-preview {
+      background: #09090c;
+      border: 1px solid var(--border);
       border-radius: 10px;
       padding: 1rem;
       text-align: center;
@@ -1953,833 +1140,463 @@
       max-width: 640px;
       height: auto;
       border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.15);
     }
 
-    /* Topp News Badge */
-    .news-badge {
-      display: inline-block;
-      font-size: 0.68rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      padding: 0.25rem 0.55rem;
-      border-radius: 4px;
-      background: var(--red);
-      color: var(--white);
-      margin-bottom: 0.6rem;
-    }
-
-    /* Wright Hand Man Modal */
-    .assistant-modal {
+    .modal {
       display: none;
       position: fixed;
       inset: 0;
       background: rgba(0, 0, 0, 0.85);
-      z-index: 2000;
+      z-index: 200;
       align-items: center;
       justify-content: center;
       padding: 1rem;
     }
 
-    .assistant-modal.open {
-      display: flex;
-    }
+    .modal.open { display: flex; }
 
-    .assistant-box {
-      background: #0e0e12;
-      border: 2px solid var(--gold-bright);
-      border-radius: 12px;
+    .modal-card {
       width: 100%;
-      max-width: 520px;
-      padding: 1.5rem;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.95);
+      max-width: 480px;
+      background: var(--panel);
+      border: 2px solid var(--gold);
+      border-radius: 12px;
+      padding: 1.25rem;
     }
 
-    .assistant-header {
+    .modal-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 1rem;
-      border-bottom: 1px solid var(--border-gold);
-      padding-bottom: 0.75rem;
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--border);
     }
 
-    .close-modal {
+    .modal-close {
       background: none;
       border: none;
       color: var(--white);
-      font-size: 1.5rem;
+      font-size: 1.4rem;
       cursor: pointer;
     }
 
-    .chat-log {
-      background: #070709;
-      border: 1px solid rgba(245, 215, 110, 0.25);
+    .modal-log {
+      background: #09090c;
+      border: 1px solid var(--border);
       border-radius: 8px;
-      height: 200px;
+      height: 180px;
       overflow-y: auto;
-      padding: 0.9rem;
-      margin-bottom: 0.9rem;
-      font-size: 0.9rem;
-      line-height: 1.5;
+      padding: 0.8rem;
+      margin-bottom: 0.8rem;
+      font-size: 0.86rem;
     }
 
-    footer {
-      text-align: center;
-      padding: 2rem 1rem;
-      border-top: 1px solid var(--border-gold);
-      background: rgba(5, 5, 7, 0.96);
-      color: var(--muted);
-      font-size: 0.85rem;
-    }
-
-    footer strong {
-      background: var(--gold-grad);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    @media (max-width: 1120px) {
-      .hamburger {
-        display: block;
-      }
-
-      .nav-links {
+    @media (max-width: 1050px) {
+      .menu-toggle { display: block; }
+      .menu {
         display: none;
         position: absolute;
         top: 100%;
         left: 0;
         right: 0;
-        background: #08080b;
+        background: #070709;
         flex-direction: column;
-        align-items: stretch;
-        padding: 1rem;
-        border-bottom: 2px solid var(--gold-bright);
-        max-height: 80vh;
-        overflow-y: auto;
+        padding: 0.85rem;
+        border-bottom: 2px solid var(--gold);
       }
-
-      .nav-links.open {
-        display: flex;
-      }
-
-      .nav-btn {
-        text-align: left;
-        padding: 0.8rem 1rem;
-        font-size: 0.82rem;
-      }
-
-      .wtube-layout, .sign-builder-grid {
-        grid-template-columns: 1fr;
-      }
+      .menu.open { display: flex; }
+      .wtube-grid, .sign-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Top Navigation -->
   <header>
-    <div class="nav-container">
-      <div class="brand-logo" onclick="switchTab('search', document.querySelector('[data-tab=search]'))">
-        <span class="crown-icon">♛</span>
-        <span class="brand-title">The Wright of Way</span>
-      </div>
-
-      <button class="hamburger" id="menuToggle" aria-label="Toggle Menu">☰</button>
-
-      <ul class="nav-links" id="navLinks">
-        <li><button class="nav-btn active" data-tab="search" onclick="switchTab('search', this)">Wright Search</button></li>
-        <li><button class="nav-btn" data-tab="wow" onclick="switchTab('wow', this)">The WOW App</button></li>
-        <li><button class="nav-btn" data-tab="wtube" onclick="switchTab('wtube', this)">W-Tube</button></li>
-        <li><button class="nav-btn" data-tab="play" onclick="switchTab('play', this)">Wright of Play Store</button></li>
-        <li><button class="nav-btn" data-tab="finance" onclick="switchTab('finance', this)">90° Finance</button></li>
-        <li><button class="nav-btn" data-tab="writer" onclick="switchTab('writer', this)">Wright Writer</button></li>
-        <li><button class="nav-btn" data-tab="wrighton" onclick="switchTab('wrighton', this)">Wright On</button></li>
-        <li><button class="nav-btn" data-tab="news" onclick="switchTab('news', this)">Topp News</button></li>
-        <li><button class="nav-btn" data-tab="signs" onclick="switchTab('signs', this)">Wright Signs</button></li>
+    <div class="nav-wrap">
+      <div class="brand" onclick="openSection('search', document.querySelector('[data-sec=search]'))">♛ THE WRIGHT OF WAY</div>
+      <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+      <ul class="menu" id="mainMenu">
+        <li><button class="menu-btn active" data-sec="search" onclick="openSection('search', this)">The Wright of Way Search</button></li>
+        <li><button class="menu-btn" data-sec="wow" onclick="openSection('wow', this)">The WOW App</button></li>
+        <li><button class="menu-btn" data-sec="wtube" onclick="openSection('wtube', this)">W-Tube</button></li>
+        <li><button class="menu-btn" data-sec="play" onclick="openSection('play', this)">The Wright of Play Store</button></li>
+        <li><button class="menu-btn" data-sec="finance" onclick="openSection('finance', this)">The 90° Finance</button></li>
+        <li><button class="menu-btn" data-sec="writer" onclick="openSection('writer', this)">The Wright Writer</button></li>
+        <li><button class="menu-btn" data-sec="wrighton" onclick="openSection('wrighton', this)">Wright On</button></li>
+        <li><button class="menu-btn" data-sec="news" onclick="openSection('news', this)">Topp News</button></li>
+        <li><button class="menu-btn" data-sec="signs" onclick="openSection('signs', this)">Wright Signs</button></li>
       </ul>
-
-      <button class="ai-trigger" onclick="toggleAssistant()">♛ Wright Hand Man</button>
+      <button class="whm-btn" onclick="toggleWhm()">♛ Wright Hand Man</button>
     </div>
   </header>
 
-  <!-- Hero Banner -->
-  <section class="hero">
-    <div class="motto-pill"><span>Plan • Create • Build • Grow</span></div>
-    <h1>THE <span>WRIGHT OF WAY</span></h1>
-    <p>One sovereign ecosystem for unfiltered search, video broadcasting, marketing, news, signage, finance, and original creation.</p>
-  </section>
+  <div class="homepage-banner">
+    <img
+      src="hero-bg.png"
+      alt="The Wright of Way Homepage"
+      onerror="this.style.display='none'; document.getElementById('missingImgNote').style.display='block';"
+    />
+    <div id="missingImgNote" class="missing-img-note">
+      Upload your template image into the same repository folder as <strong>index.html</strong> with the exact filename <strong>hero-bg.png</strong>.
+    </div>
+  </div>
 
-  <!-- Interactive Platform Workspace -->
-  <main class="workspace">
+  <main class="stage">
 
-    <!-- 1. THE WRIGHT OF WAY SEARCH ENGINE -->
-    <section id="panel-search" class="module-panel active">
-      <div class="panel-header">
+    <section id="sec-search" class="section active">
+      <div class="section-top">
         <h2>The Wright of Way Search Engine</h2>
-        <span class="panel-tag">Direct Web &amp; Network Index</span>
+        <span class="tag">Search</span>
       </div>
-      <form class="input-row" onsubmit="runSearch(event)">
-        <input type="text" id="searchQuery" class="dark-input" placeholder="Search the web, W-Tube videos, Topp News, markets, or concierge services..." required />
-        <button type="submit" class="primary-btn">Search Now</button>
+      <form class="row" onsubmit="doSearch(event)">
+        <input type="text" id="qInput" class="field" placeholder="Search..." required />
+        <button type="submit" class="btn-red">Search</button>
       </form>
-      <div class="chip-row">
-        <button type="button" class="chip selected" onclick="selectFilter(this, 'All Web')">All Web</button>
-        <button type="button" class="chip" onclick="selectFilter(this, 'W-Tube Video')">W-Tube Video</button>
-        <button type="button" class="chip" onclick="selectFilter(this, 'Topp News')">Topp News</button>
-        <button type="button" class="chip" onclick="selectFilter(this, '90° Markets')">90° Markets</button>
-        <button type="button" class="chip" onclick="selectFilter(this, 'Concierge')">Concierge</button>
-      </div>
-      <div class="grid-3">
+      <div class="cards">
         <div class="card">
-          <h3>Zero-Gatekeeper Discovery</h3>
-          <p>Instant indexing across independent media, creator storefronts, and real-time market feeds.</p>
-          <button class="card-action" onclick="quickSearch('Independent Music & Studio Gear')">Explore Trending →</button>
+          <h3>Web &amp; Media Search</h3>
+          <p>Run direct searches across web results, creators, and topics.</p>
+          <button class="link-action" onclick="quickSearch('The Wright of Way')">Run Search →</button>
         </div>
         <div class="card">
-          <h3>Concierge Middleman</h3>
-          <p>Compare local services, book directly, and connect with verified providers in one click.</p>
-          <button class="card-action" onclick="quickSearch('Local Concierge Services')">Launch Concierge →</button>
-        </div>
-        <div class="card">
-          <h3>Direct Ecosystem Jump</h3>
-          <p>Launch W-Tube video streams, design logos in Wright Signs, or generate ads in Wright On.</p>
-          <button class="card-action" onclick="switchTab('wtube', document.querySelector('[data-tab=wtube]'))">Open W-Tube →</button>
+          <h3>Concierge Lookup</h3>
+          <p>Search local services, vendors, and bookings.</p>
+          <button class="link-action" onclick="quickSearch('Concierge Services')">Search Services →</button>
         </div>
       </div>
     </section>
 
-    <!-- 2. THE WOW APP -->
-    <section id="panel-wow" class="module-panel">
-      <div class="panel-header">
+    <section id="sec-wow" class="section">
+      <div class="section-top">
         <h2>The WOW App</h2>
-        <span class="panel-tag">Social • Audio • Live Community</span>
+        <span class="tag">Social &amp; Audio</span>
       </div>
-      <div class="grid-3">
+      <div class="cards">
         <div class="card">
-          <h3>WOW Studio &amp; Audio</h3>
-          <p>Stream original albums, high-contrast visualizers, and independent tracks with 100% creator control.</p>
-          <button class="card-action" onclick="openNotice('WOW Audio Player ready — link your MP3/WAV stream URL.')">Launch Player →</button>
+          <h3>WOW Audio &amp; Tracks</h3>
+          <p>Play and organize music tracks and releases.</p>
+          <button class="link-action" onclick="openSection('wtube', document.querySelector('[data-sec=wtube]'))">Go to Media →</button>
         </div>
         <div class="card">
-          <h3>WOW Live Rooms</h3>
-          <p>Host live audio lounges, creator Q&amp;As, and real-time community broadcasts.</p>
-          <button class="card-action" onclick="openNotice('WOW Live Rooms initialized.')">Start Room →</button>
-        </div>
-        <div class="card">
-          <h3>WOW Social Feed</h3>
-          <p>Direct community engagement without algorithmic suppression. Own your audience and your reach.</p>
-          <button class="card-action" onclick="openNotice('WOW Community Feed ready.')">Enter Feed →</button>
+          <h3>WOW Community</h3>
+          <p>Connect with members and post updates.</p>
+          <button class="link-action" onclick="openSection('wrighton', document.querySelector('[data-sec=wrighton]'))">Draft a Post →</button>
         </div>
       </div>
     </section>
 
-    <!-- 3. W-TUBE (VIDEO PLAYER) -->
-    <section id="panel-wtube" class="module-panel">
-      <div class="panel-header">
-        <h2>W-Tube Video Network</h2>
-        <span class="panel-tag">Creator Broadcast &amp; Video Player</span>
+    <section id="sec-wtube" class="section">
+      <div class="section-top">
+        <h2>W-Tube</h2>
+        <span class="tag">Video Player</span>
       </div>
-
-      <div class="input-row">
-        <input type="text" id="wtubeTitleInput" class="dark-input" placeholder="Video Title (e.g., Official Album Visualizer)" />
-        <input type="url" id="wtubeUrlInput" class="dark-input" placeholder="Paste MP4 URL or YouTube Link..." />
-        <button type="button" class="primary-btn" onclick="loadVideoUrl()">Load Video</button>
-        <label class="gold-btn" style="cursor:pointer; display:inline-flex; align-items:center;">
-          Upload Local Video
-          <input type="file" id="wtubeFileInput" accept="video/*" style="display:none;" onchange="loadLocalVideo(event)" />
+      <div class="row">
+        <input type="text" id="vidTitle" class="field" placeholder="Video title" />
+        <input type="url" id="vidUrl" class="field" placeholder="Paste MP4 or YouTube URL" />
+        <button type="button" class="btn-red" onclick="loadUrlVideo()">Play Link</button>
+        <label class="btn-gold" style="cursor:pointer;">
+          Upload Video
+          <input type="file" accept="video/*" style="display:none;" onchange="loadFileVideo(event)" />
         </label>
       </div>
-
-      <div class="wtube-layout">
-        <div class="video-stage">
-          <div id="playerContainer">
-            <video id="wtubeVideo" class="video-frame" controls poster="hero-bg.png">
-              Your browser does not support HTML5 video.
-            </video>
+      <div class="wtube-grid">
+        <div class="player-box">
+          <div id="playerHost">
+            <video class="player-media" controls poster="hero-bg.png"></video>
           </div>
-          <div class="video-meta">
-            <h3 id="nowPlayingTitle" style="font-size:1.15rem; margin-bottom:0.35rem;">The Wright of Way — Official Network Broadcast</h3>
-            <p id="nowPlayingSub" style="font-size:0.84rem; color:var(--muted);">Channel: @TheWrightOfWay • 100% Independent Creator Stream</p>
-            <div class="video-actions">
-              <button type="button" class="chip" id="likeBtn" onclick="toggleLike()">▲ Like (<span id="likeCount">142</span>)</button>
-              <button type="button" class="chip" onclick="shareVideo()">Share Stream</button>
-              <button type="button" class="chip" onclick="addCurrentToQueue()">+ Save to Queue</button>
-            </div>
-            <div style="margin-top:1rem;">
-              <form style="display:flex; gap:0.5rem;" onsubmit="postWtubeComment(event)">
-                <input type="text" id="wtubeCommentInput" class="dark-input" placeholder="Add a public comment on W-Tube..." required />
-                <button type="submit" class="primary-btn">Post</button>
-              </form>
-              <div id="wtubeComments" style="margin-top:0.75rem; font-size:0.86rem; color:var(--muted); display:flex; flex-direction:column; gap:0.45rem;">
-                <div><strong style="color:var(--gold-bright);">@WrightHandMan:</strong> Welcome to W-Tube. Load any MP4 file from your phone or paste a stream link above.</div>
-              </div>
-            </div>
+          <div class="player-info">
+            <h3 id="nowPlaying">W-Tube Player Ready</h3>
           </div>
         </div>
-
-        <div class="playlist-box">
-          <strong class="metallic-gold-text" style="letter-spacing:1px; font-size:0.85rem;">UP NEXT ON W-TUBE</strong>
-          <div id="wtubeQueue">
-            <div class="queue-item playing" onclick="playPreset('The Wright of Way — Founder Anthem', 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4', this)">
-              <strong style="font-size:0.9rem; display:block;">The Wright of Way — Founder Anthem</strong>
-              <span style="font-size:0.76rem; color:var(--muted);">Featured Network Stream • HD</span>
-            </div>
-            <div class="queue-item" onclick="playPreset('Studio Session: Beats & Vinyl', 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4', this)">
-              <strong style="font-size:0.9rem; display:block;">Studio Session: Beats &amp; Vinyl</strong>
-              <span style="font-size:0.76rem; color:var(--muted);">WOW Music TV • 10:53</span>
-            </div>
-            <div class="queue-item" onclick="playPreset('90° Market Breakdown', 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4', this)">
-              <strong style="font-size:0.9rem; display:block;">90° Market Breakdown</strong>
-              <span style="font-size:0.76rem; color:var(--muted);">90° Finance Live • 04:15</span>
-            </div>
+        <div class="queue-box">
+          <strong style="color:var(--gold); font-size:0.8rem;">QUEUE</strong>
+          <div class="queue-item active" onclick="playSample('Sample Stream 1', 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4', this)">
+            <strong>Sample Stream 1</strong>
+          </div>
+          <div class="queue-item" onclick="playSample('Sample Stream 2', 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4', this)">
+            <strong>Sample Stream 2</strong>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 4. THE WRIGHT OF PLAY STORE -->
-    <section id="panel-play" class="module-panel">
-      <div class="panel-header">
+    <section id="sec-play" class="section">
+      <div class="section-top">
         <h2>The Wright of Play Store</h2>
-        <span class="panel-tag">Apps • Games • Creator Tools</span>
+        <span class="tag">Apps &amp; Tools</span>
       </div>
-      <div class="grid-3">
+      <div class="cards">
         <div class="card">
-          <h3>WOW &amp; W-Tube Mobile Suite</h3>
-          <p>All-in-one companion app for video streaming, messaging, and Wright Hand Man voice commands.</p>
-          <button class="card-action" onclick="openNotice('Preparing WOW & W-Tube APK/PWA manifest...')">Get App →</button>
+          <h3>WOW App Suite</h3>
+          <p>Access core platform tools and updates.</p>
+          <button class="link-action" onclick="openSection('wow', document.querySelector('[data-sec=wow]'))">Open WOW App →</button>
         </div>
         <div class="card">
-          <h3>Beat &amp; Lyric Studio</h3>
-          <p>Track arrangement, BPM sync, and album mastering utilities built for independent artists.</p>
-          <button class="card-action" onclick="openNotice('Beat & Lyric Studio tool queued.')">Install Tool →</button>
-        </div>
-        <div class="card">
-          <h3>Wright Signs Pro Pack</h3>
-          <p>Vector emblem templates, metallic gold textures, and storefront banner kits.</p>
-          <button class="card-action" onclick="switchTab('signs', document.querySelector('[data-tab=signs]'))">Launch Builder →</button>
+          <h3>Wright Signs Studio</h3>
+          <p>Create custom signs and logos.</p>
+          <button class="link-action" onclick="openSection('signs', document.querySelector('[data-sec=signs]'))">Open Wright Signs →</button>
         </div>
       </div>
     </section>
 
-    <!-- 5. THE 90° FINANCE -->
-    <section id="panel-finance" class="module-panel">
-      <div class="panel-header">
+    <section id="sec-finance" class="section">
+      <div class="section-top">
         <h2>The 90° Finance</h2>
-        <span class="panel-tag">Wealth • Charts • Ownership</span>
+        <span class="tag">Finance</span>
       </div>
-      <div class="ticker-bar">
-        <div class="stat-box">
-          <div class="stat-label">Growth Trajectory</div>
-          <div class="stat-val gold-num">90° Vertical ↑</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">Equity Ownership</div>
-          <div class="stat-val">100.0%</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">Creator Royalty Split</div>
-          <div class="stat-val" style="color:var(--red);">Direct / Full</div>
-        </div>
-      </div>
-      <div class="grid-3">
+      <div class="cards">
         <div class="card">
-          <h3>Market &amp; Portfolio Tracker</h3>
-          <p>Monitor equities, crypto, and business cash flow from a single dark-mode command dashboard.</p>
-          <button class="card-action" onclick="openNotice('90° Finance live chart module loaded.')">View Charts →</button>
+          <h3>Growth &amp; Revenue</h3>
+          <p>Track business numbers, payouts, and targets.</p>
+          <button class="link-action" onclick="openSection('writer', document.querySelector('[data-sec=writer]'))">Log Notes →</button>
         </div>
         <div class="card">
-          <h3>Revenue &amp; Royalty Ledger</h3>
-          <p>Track direct sales, W-Tube payouts, and digital product margins in real time.</p>
-          <button class="card-action" onclick="openNotice('Royalty Ledger ready for CSV/API sync.')">Open Ledger →</button>
-        </div>
-        <div class="card">
-          <h3>Capital Builder Blueprint</h3>
-          <p>Zero-debt bootstrapping calculators and profit-reinvestment planners.</p>
-          <button class="card-action" onclick="openNotice('Capital Builder calculator ready.')">Calculate →</button>
+          <h3>Market Watch</h3>
+          <p>Look up current market tickers and financial news.</p>
+          <button class="link-action" onclick="quickSearch('Stock Market & Finance News')">Check Markets →</button>
         </div>
       </div>
     </section>
 
-    <!-- 6. THE WRIGHT WRITER -->
-    <section id="panel-writer" class="module-panel">
-      <div class="panel-header">
+    <section id="sec-writer" class="section">
+      <div class="section-top">
         <h2>The Wright Writer</h2>
-        <span class="panel-tag">Lyrics • Scripts • Brand Copy</span>
+        <span class="tag">Writing Pad</span>
       </div>
-      <textarea id="writerPad" class="writer-area" placeholder="Plan. Create. Build. Grow. Draft your lyrics, business plans, scripts, or articles right here..."></textarea>
-      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1rem;">
-        <span id="wordCount" style="color: var(--muted); font-size: 0.85rem;">0 words • 0 characters</span>
-        <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
-          <button type="button" class="chip" onclick="copyDraft()">Copy Text</button>
-          <button type="button" class="chip" onclick="downloadDraft()">Download .TXT</button>
-          <button type="button" class="primary-btn" onclick="saveDraft()">Save Draft</button>
-        </div>
+      <textarea id="writerBox" class="pad" placeholder="Write lyrics, notes, scripts, or plans..."></textarea>
+      <div class="row">
+        <button type="button" class="btn-red" onclick="saveWriter()">Save</button>
+        <button type="button" class="btn-gold" onclick="exportWriter()">Download .TXT</button>
       </div>
     </section>
 
-    <!-- 7. WRIGHT ON (MARKETING ENGINE) -->
-    <section id="panel-wrighton" class="module-panel">
-      <div class="panel-header">
-        <h2>Wright On Marketing</h2>
-        <span class="panel-tag">Campaigns • Ad Copy • Launch Strategy</span>
+    <section id="sec-wrighton" class="section">
+      <div class="section-top">
+        <h2>Wright On</h2>
+        <span class="tag">Marketing</span>
       </div>
-      <div class="input-row">
-        <input type="text" id="mktProduct" class="dark-input" placeholder="Product, Album, or Brand Name (e.g., The Wright of Way)" />
-        <select id="mktChannel" class="dark-select">
-          <option value="social">Social Media Launch Post</option>
-          <option value="ad">High-Impact Ad Headline &amp; Hook</option>
-          <option value="email">VIP Customer Email Blast</option>
-          <option value="promo">W-Tube Video Promo Script</option>
+      <div class="row">
+        <input type="text" id="mktTopic" class="field" placeholder="Campaign topic or offer" />
+        <select id="mktType" class="pick">
+          <option value="post">Social Post</option>
+          <option value="promo">Promo Copy</option>
         </select>
-        <button type="button" class="primary-btn" onclick="generateMarketing()">Generate Campaign</button>
+        <button type="button" class="btn-red" onclick="makeCopy()">Generate</button>
       </div>
-      <textarea id="mktOutput" class="writer-area" placeholder="Your ready-to-post marketing copy, hooks, and hashtags will appear here..."></textarea>
-      <div style="display:flex; justify-content:flex-end; gap:0.6rem;">
-        <button type="button" class="chip" onclick="copyMarketing()">Copy Campaign</button>
-      </div>
+      <textarea id="mktResult" class="pad" placeholder="Generated marketing copy appears here..."></textarea>
     </section>
 
-    <!-- 8. TOPP NEWS -->
-    <section id="panel-news" class="module-panel">
-      <div class="panel-header">
-        <h2>Topp News Network</h2>
-        <span class="panel-tag">Unfiltered Headlines • Live Desk</span>
+    <section id="sec-news" class="section">
+      <div class="section-top">
+        <h2>Topp News</h2>
+        <span class="tag">News</span>
       </div>
-      <div class="chip-row">
-        <button type="button" class="chip selected" onclick="filterNews(this, 'all')">All Stories</button>
-        <button type="button" class="chip" onclick="filterNews(this, 'business')">Business &amp; Markets</button>
-        <button type="button" class="chip" onclick="filterNews(this, 'music')">Music &amp; Culture</button>
-        <button type="button" class="chip" onclick="filterNews(this, 'tech')">Tech &amp; AI</button>
-        <button type="button" class="chip" onclick="filterNews(this, 'sports')">Sports Desk</button>
-      </div>
-      <div class="grid-3" id="newsGrid">
-        <article class="card news-item" data-cat="business">
-          <span class="news-badge">Business</span>
-          <h3>Independent Founders Bypass Gatekeepers With Direct-to-Fan Ecosystems</h3>
-          <p>Creators retaining 100% equity and direct distribution channels outperform traditional ad-split platforms.</p>
-          <button class="card-action" onclick="quickSearch('Independent Creator Economy News')">Read Full Coverage →</button>
-        </article>
-        <article class="card news-item" data-cat="music">
-          <span class="news-badge">Music &amp; Culture</span>
-          <h3>Southern Hip-Hop, Rock &amp; Country Crossovers Dominate Streaming Charts</h3>
-          <p>Genre-blending independent albums drive record listener engagement across digital and vinyl releases.</p>
-          <button class="card-action" onclick="quickSearch('Latest Music Industry Headlines')">Read Full Coverage →</button>
-        </article>
-        <article class="card news-item" data-cat="tech">
-          <span class="news-badge">Tech &amp; AI</span>
-          <h3>Mobile-First Development Empowers Solo Builders to Launch Full Networks</h3>
-          <p>Cloud repositories and lightweight web stacks allow founders to ship complete platforms straight from mobile devices.</p>
-          <button class="card-action" onclick="quickSearch('Latest AI and Web Tech News')">Read Full Coverage →</button>
-        </article>
-        <article class="card news-item" data-cat="sports">
-          <span class="news-badge">Sports Desk</span>
-          <h3>College Football &amp; Basketball Championship Races Heat Up</h3>
-          <p>Updated rankings, postseason brackets, and defensive efficiency leaders across top collegiate programs.</p>
-          <button class="card-action" onclick="quickSearch('College Football and Basketball News')">Read Full Coverage →</button>
-        </article>
-      </div>
-    </section>
-
-    <!-- 9. WRIGHT SIGNS (LOGO & SIGN BUILDER) -->
-    <section id="panel-signs" class="module-panel">
-      <div class="panel-header">
-        <h2>Wright Signs — Logo &amp; Sign Builder</h2>
-        <span class="panel-tag">Custom Emblems • Banners • Signage</span>
-      </div>
-      <div class="sign-builder-grid">
-        <div class="sign-controls">
-          <label for="signMainText">Main Brand / Sign Text</label>
-          <input type="text" id="signMainText" class="dark-input" value="THE WRIGHT OF WAY" oninput="drawSign()" />
-
-          <label for="signSubText">Tagline / Established Subtitle</label>
-          <input type="text" id="signSubText" class="dark-input" value="PLAN • CREATE • BUILD • GROW" oninput="drawSign()" />
-
-          <label for="signFont">Typography Style</label>
-          <select id="signFont" class="dark-select" onchange="drawSign()">
-            <option value="'UnifrakturMaguntia', serif">Old English Display</option>
-            <option value="'Cinzel Decorative', serif">Royal Crest Serif</option>
-            <option value="'Montserrat', sans-serif">Bold Modern Block</option>
-          </select>
-
-          <label for="signTheme">Colorway &amp; Finish</label>
-          <select id="signTheme" class="dark-select" onchange="drawSign()">
-            <option value="crimson-gold">Black, Red &amp; Metallic Gold</option>
-            <option value="gold-black">Obsidian Black &amp; Solid Metallic Gold</option>
-            <option value="white-red">Clean White, Red &amp; Black</option>
-          </select>
-
-          <label for="signShape">Sign / Emblem Frame</label>
-          <select id="signShape" class="dark-select" onchange="drawSign()">
-            <option value="banner">Double-Bordered Executive Banner</option>
-            <option value="crest">Royal Shield / Crest Emblem</option>
-            <option value="minimal">Clean Transparent-Style Stamp</option>
-          </select>
-
-          <button type="button" class="gold-btn" onclick="downloadSign()">Download High-Res .PNG</button>
+      <div class="cards">
+        <div class="card">
+          <h3>Topp News Headlines</h3>
+          <p>Search breaking stories across business, music, tech, and sports.</p>
+          <button class="link-action" onclick="quickSearch('Top Headlines Today')">View Headlines →</button>
         </div>
+      </div>
+    </section>
 
-        <div class="canvas-preview-wrap">
-          <canvas id="signCanvas" width="800" height="450"></canvas>
-          <p style="margin-top:0.75rem; font-size:0.8rem; color:var(--muted);">Live 800×450 HD Sign &amp; Logo Preview — Ready for storefronts, merch, or social banners.</p>
+    <section id="sec-signs" class="section">
+      <div class="section-top">
+        <h2>Wright Signs</h2>
+        <span class="tag">Logo &amp; Sign Builder</span>
+      </div>
+      <div class="sign-grid">
+        <div class="sign-controls">
+          <label for="sText">Sign Text</label>
+          <input type="text" id="sText" class="field" value="THE WRIGHT OF WAY" oninput="renderSign()" />
+          <label for="sSub">Subtext</label>
+          <input type="text" id="sSub" class="field" value="PLAN • CREATE • BUILD • GROW" oninput="renderSign()" />
+          <label for="sColors">Colors</label>
+          <select id="sColors" class="pick" onchange="renderSign()">
+            <option value="rgw">Red, Gold &amp; White on Black</option>
+            <option value="gb">Metallic Gold on Black</option>
+            <option value="wrb">White &amp; Red on Black</option>
+          </select>
+          <button type="button" class="btn-gold" onclick="saveSignPng()">Download .PNG</button>
+        </div>
+        <div class="sign-preview">
+          <canvas id="signCanvas" width="800" height="420"></canvas>
         </div>
       </div>
     </section>
 
   </main>
 
-  <!-- Wright Hand Man Assistant Modal -->
-  <div class="assistant-modal" id="assistantModal">
-    <div class="assistant-box">
-      <div class="assistant-header">
-        <strong class="metallic-gold-text" style="letter-spacing: 1px;">♛ WRIGHT HAND MAN</strong>
-        <button class="close-modal" onclick="toggleAssistant()">×</button>
+  <div class="modal" id="whmModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <strong style="color:var(--gold);">♛ WRIGHT HAND MAN</strong>
+        <button class="modal-close" onclick="toggleWhm()">×</button>
       </div>
-      <div class="chat-log" id="chatLog">
-        <p><strong style="color:var(--red);">Wright Hand Man:</strong> Ready to execute. Tell me to open W-Tube, Wright On, Topp News, Wright Signs, 90° Finance, or Wright Writer.</p>
+      <div class="modal-log" id="whmLog">
+        <div><strong>Wright Hand Man:</strong> Tell me which section to open.</div>
       </div>
-      <form style="display:flex; gap:0.5rem;" onsubmit="askAssistant(event)">
-        <input type="text" id="assistantInput" class="dark-input" placeholder="Command Wright Hand Man..." required />
-        <button type="submit" class="primary-btn">Send</button>
+      <form class="row" onsubmit="runWhm(event)">
+        <input type="text" id="whmCmd" class="field" placeholder="e.g. open w-tube, write, signs, news" required />
+        <button type="submit" class="btn-red">Go</button>
       </form>
     </div>
   </div>
 
-  <footer>
-    <p>&copy; <span id="year"></span> <strong>THE WRIGHT OF WAY</strong> (thewrightofway.com) • Plan. Create. Build. Grow.</p>
-  </footer>
-
   <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
-
-    // Mobile Menu Toggle
-    const menuToggle = document.getElementById('menuToggle');
-    const navLinks = document.getElementById('navLinks');
-    menuToggle.addEventListener('click', () => {
-      navLinks.classList.toggle('open');
-    });
-
-    // Tab Navigation
-    function switchTab(tabId, btnElement) {
-      document.querySelectorAll('.module-panel').forEach(panel => panel.classList.remove('active'));
-      document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
-
-      const targetPanel = document.getElementById('panel-' + tabId);
-      if (targetPanel) targetPanel.classList.add('active');
-      if (btnElement) btnElement.classList.add('active');
-
-      if (tabId === 'signs') drawSign();
-      navLinks.classList.remove('open');
+    function toggleMenu() {
+      document.getElementById('mainMenu').classList.toggle('open');
     }
 
-    // 1. Search Engine
-    let activeSearchCategory = 'All Web';
-    function selectFilter(chipEl, category) {
-      document.querySelectorAll('#panel-search .chip').forEach(c => c.classList.remove('selected'));
-      chipEl.classList.add('selected');
-      activeSearchCategory = category;
+    function openSection(id, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.menu-btn').forEach(b => b.classList.remove('active'));
+      const sec = document.getElementById('sec-' + id);
+      if (sec) sec.classList.add('active');
+      if (btn) btn.classList.add('active');
+      if (id === 'signs') renderSign();
+      document.getElementById('mainMenu').classList.remove('open');
     }
 
-    function runSearch(e) {
+    function doSearch(e) {
       e.preventDefault();
-      const q = document.getElementById('searchQuery').value.trim();
-      if (!q) return;
-      const encoded = encodeURIComponent(q + (activeSearchCategory !== 'All Web' ? ' ' + activeSearchCategory : ''));
-      window.open('https://www.google.com/search?q=' + encoded, '_blank', 'noopener');
+      quickSearch(document.getElementById('qInput').value.trim());
     }
 
     function quickSearch(term) {
-      document.getElementById('searchQuery').value = term;
+      if (!term) return;
       window.open('https://www.google.com/search?q=' + encodeURIComponent(term), '_blank', 'noopener');
     }
 
-    // 3. W-Tube Video Player Functions
-    let liked = false;
-    function toggleLike() {
-      const countEl = document.getElementById('likeCount');
-      let count = parseInt(countEl.textContent, 10);
-      liked = !liked;
-      countEl.textContent = liked ? count + 1 : count - 1;
-      document.getElementById('likeBtn').classList.toggle('selected', liked);
+    function playSample(title, url, el) {
+      document.querySelectorAll('.queue-item').forEach(q => q.classList.remove('active'));
+      if (el) el.classList.add('active');
+      document.getElementById('playerHost').innerHTML = `<video class="player-media" controls autoplay src="${url}"></video>`;
+      document.getElementById('nowPlaying').textContent = title;
     }
 
-    function playPreset(title, url, el) {
-      document.querySelectorAll('.queue-item').forEach(item => item.classList.remove('playing'));
-      if (el) el.classList.add('playing');
-      setHtml5Video(title, url);
-    }
-
-    function setHtml5Video(title, src) {
-      const container = document.getElementById('playerContainer');
-      container.innerHTML = `<video id="wtubeVideo" class="video-frame" controls autoplay src="${src}"></video>`;
-      document.getElementById('nowPlayingTitle').textContent = title;
-    }
-
-    function loadVideoUrl() {
-      const url = document.getElementById('wtubeUrlInput').value.trim();
-      const title = document.getElementById('wtubeTitleInput').value.trim() || 'Custom W-Tube Stream';
-      if (!url) return alert('Paste a video URL first.');
-
-      const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
-      const container = document.getElementById('playerContainer');
-
-      if (ytMatch && ytMatch[1]) {
-        container.innerHTML = `<iframe class="video-frame" src="https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+    function loadUrlVideo() {
+      const url = document.getElementById('vidUrl').value.trim();
+      const title = document.getElementById('vidTitle').value.trim() || 'W-Tube Video';
+      if (!url) return;
+      const yt = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      if (yt && yt[1]) {
+        document.getElementById('playerHost').innerHTML = `<iframe class="player-media" src="https://www.youtube.com/embed/${yt[1]}?autoplay=1" frameborder="0" allowfullscreen></iframe>`;
       } else {
-        setHtml5Video(title, url);
+        document.getElementById('playerHost').innerHTML = `<video class="player-media" controls autoplay src="${url}"></video>`;
       }
-      document.getElementById('nowPlayingTitle').textContent = title;
+      document.getElementById('nowPlaying').textContent = title;
     }
 
-    function loadLocalVideo(event) {
-      const file = event.target.files[0];
+    function loadFileVideo(e) {
+      const file = e.target.files[0];
       if (!file) return;
-      const objectUrl = URL.createObjectURL(file);
-      const title = document.getElementById('wtubeTitleInput').value.trim() || file.name;
-      setHtml5Video(title, objectUrl);
+      const title = document.getElementById('vidTitle').value.trim() || file.name;
+      document.getElementById('playerHost').innerHTML = `<video class="player-media" controls autoplay src="${URL.createObjectURL(file)}"></video>`;
+      document.getElementById('nowPlaying').textContent = title;
     }
 
-    function addCurrentToQueue() {
-      const title = document.getElementById('nowPlayingTitle').textContent;
-      const queue = document.getElementById('wtubeQueue');
-      const item = document.createElement('div');
-      item.className = 'queue-item';
-      item.innerHTML = `<strong style="font-size:0.9rem; display:block;">${title}</strong><span style="font-size:0.76rem; color:var(--gold-bright);">Saved to Queue</span>`;
-      queue.prepend(item);
+    const writerBox = document.getElementById('writerBox');
+    const savedDraft = localStorage.getItem('wow_writer_v1');
+    if (savedDraft) writerBox.value = savedDraft;
+
+    function saveWriter() {
+      localStorage.setItem('wow_writer_v1', writerBox.value);
+      alert('Saved.');
     }
 
-    function shareVideo() {
-      navigator.clipboard.writeText(window.location.href);
-      alert('W-Tube broadcast link copied to clipboard.');
+    function exportWriter() {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([writerBox.value], { type: 'text/plain' }));
+      a.download = 'wright-writer.txt';
+      a.click();
     }
 
-    function postWtubeComment(e) {
-      e.preventDefault();
-      const input = document.getElementById('wtubeCommentInput');
-      const list = document.getElementById('wtubeComments');
-      if (!input.value.trim()) return;
-      const div = document.createElement('div');
-      div.innerHTML = `<strong style="color:var(--white);">@Member:</strong> ${input.value.trim()}`;
-      list.prepend(div);
-      input.value = '';
+    function makeCopy() {
+      const topic = document.getElementById('mktTopic').value.trim() || 'The Wright of Way';
+      const type = document.getElementById('mktType').value;
+      document.getElementById('mktResult').value = type === 'post'
+        ? `${topic} — Plan. Create. Build. Grow. #TheWrightOfWay`
+        : `Check out ${topic} now on The Wright of Way.`;
     }
 
-    // 6. Wright Writer
-    const writerPad = document.getElementById('writerPad');
-    const wordCount = document.getElementById('wordCount');
-    const savedText = localStorage.getItem('wright_writer_draft');
-    if (savedText) {
-      writerPad.value = savedText;
-      updateCounts();
-    }
-    writerPad.addEventListener('input', updateCounts);
-
-    function updateCounts() {
-      const text = writerPad.value.trim();
-      const words = text ? text.split(/\s+/).length : 0;
-      wordCount.textContent = `${words} words • ${writerPad.value.length} characters`;
-    }
-
-    function saveDraft() {
-      localStorage.setItem('wright_writer_draft', writerPad.value);
-      alert('Draft saved locally.');
-    }
-
-    function copyDraft() {
-      navigator.clipboard.writeText(writerPad.value);
-      alert('Draft copied to clipboard.');
-    }
-
-    function downloadDraft() {
-      const blob = new Blob([writerPad.value], { type: 'text/plain' });
-      const link = document.createElement('a');
-      link.href = URL.createObjectURL(blob);
-      link.download = 'wright-writer-draft.txt';
-      link.click();
-    }
-
-    // 7. Wright On Marketing Generator
-    function generateMarketing() {
-      const name = document.getElementById('mktProduct').value.trim() || 'The Wright of Way';
-      const channel = document.getElementById('mktChannel').value;
-      const out = document.getElementById('mktOutput');
-
-      const templates = {
-        social: `👑 PLAN. CREATE. BUILD. GROW.\n\nNo middlemen. No gatekeepers. Experience ${name}—built from the ground up for total ownership and next-level execution.\n\nTap in today and see how we move different. 🔥\n\n#TheWrightOfWay #WrightOn #OwnYourLane #PlanCreateBuildGrow`,
-        ad: `HEADLINE: Stop Playing By Their Rules — Build It ${name.toUpperCase()}.\n\nBODY COPY: Ready for real control over your brand, your content, and your revenue? ${name} puts every tool in one command center. Start now.`,
-        email: `SUBJECT: Inside ${name}: Your Direct Access Starts Now\n\nWelcome to the inner circle,\n\nWe built ${name} with one mission: Plan, Create, Build, and Grow on your own terms. Log in today to explore new releases, exclusive tools, and direct updates.\n\n— The Wright of Way Team`,
-        promo: `[0:00 - HOOK] "You don't need permission to build an empire."\n[0:05 - VALUE] "Welcome to ${name}—where creators, entrepreneurs, and visionaries own 100% of the outcome."\n[0:15 - CALL TO ACTION] "Hit the link, subscribe on W-Tube, and move The Wright of Way."`
-      };
-
-      out.value = templates[channel];
-    }
-
-    function copyMarketing() {
-      navigator.clipboard.writeText(document.getElementById('mktOutput').value);
-      alert('Marketing copy copied to clipboard.');
-    }
-
-    // 8. Topp News Filter
-    function filterNews(chipEl, category) {
-      document.querySelectorAll('#panel-news .chip').forEach(c => c.classList.remove('selected'));
-      chipEl.classList.add('selected');
-      document.querySelectorAll('.news-item').forEach(card => {
-        card.style.display = (category === 'all' || card.dataset.cat === category) ? 'block' : 'none';
-      });
-    }
-
-    // 9. Wright Signs Canvas Logo & Sign Builder
-    function drawSign() {
+    function renderSign() {
       const canvas = document.getElementById('signCanvas');
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
-      const mainText = (document.getElementById('signMainText').value || 'THE WRIGHT OF WAY').toUpperCase();
-      const subText = (document.getElementById('signSubText').value || '').toUpperCase();
-      const fontChoice = document.getElementById('signFont').value;
-      const theme = document.getElementById('signTheme').value;
-      const shape = document.getElementById('signShape').value;
+      const main = (document.getElementById('sText').value || 'THE WRIGHT OF WAY').toUpperCase();
+      const sub = (document.getElementById('sSub').value || '').toUpperCase();
+      const colors = document.getElementById('sColors').value;
 
-      const w = canvas.width;
-      const h = canvas.height;
-      ctx.clearRect(0, 0, w, h);
+      const gold = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      gold.addColorStop(0, '#8a6209');
+      gold.addColorStop(0.5, '#f7e186');
+      gold.addColorStop(1, '#9e7112');
 
-      // Metallic Gold Gradient
-      const goldGrad = ctx.createLinearGradient(0, 0, w, h);
-      goldGrad.addColorStop(0, '#8a6209');
-      goldGrad.addColorStop(0.28, '#f7e186');
-      goldGrad.addColorStop(0.5, '#b88a1e');
-      goldGrad.addColorStop(0.75, '#fff3b0');
-      goldGrad.addColorStop(1, '#9e7112');
+      ctx.fillStyle = '#070709';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      // Background Fill
-      if (theme === 'white-red') {
-        ctx.fillStyle = '#ffffff';
-      } else {
-        ctx.fillStyle = '#08080a';
-      }
-      ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = gold;
+      ctx.lineWidth = 8;
+      ctx.strokeRect(20, 20, canvas.width - 40, canvas.height - 40);
 
-      // Frame Shape
-      if (shape === 'banner') {
-        ctx.strokeStyle = goldGrad;
-        ctx.lineWidth = 10;
-        ctx.strokeRect(24, 24, w - 48, h - 48);
-
-        ctx.strokeStyle = '#d9141e';
-        ctx.lineWidth = 4;
-        ctx.strokeRect(40, 40, w - 80, h - 80);
-      } else if (shape === 'crest') {
-        ctx.beginPath();
-        ctx.moveTo(140, 45);
-        ctx.lineTo(w - 140, 45);
-        ctx.lineTo(w - 140, 250);
-        ctx.quadraticCurveTo(w - 140, 365, w / 2, 415);
-        ctx.quadraticCurveTo(140, 365, 140, 250);
-        ctx.closePath();
-        ctx.fillStyle = theme === 'white-red' ? '#f4f4f5' : '#101014';
-        ctx.fill();
-        ctx.lineWidth = 8;
-        ctx.strokeStyle = goldGrad;
-        ctx.stroke();
-      }
-
-      // Crown Icon
-      ctx.font = '38px serif';
-      ctx.fillStyle = goldGrad;
       ctx.textAlign = 'center';
-      ctx.fillText('♛', w / 2, 125);
+      ctx.fillStyle = gold;
+      ctx.font = '34px serif';
+      ctx.fillText('♛', canvas.width / 2, 110);
 
-      // Main Title Text
-      let fontSize = mainText.length > 20 ? 44 : 58;
-      ctx.font = `900 ${fontSize}px ${fontChoice}`;
-      if (theme === 'crimson-gold') {
-        ctx.fillStyle = '#d9141e';
-        ctx.strokeStyle = '#ffffff';
-        ctx.lineWidth = 3;
-        ctx.strokeText(mainText, w / 2, 235);
-      } else if (theme === 'gold-black') {
-        ctx.fillStyle = goldGrad;
-      } else {
-        ctx.fillStyle = '#09090b';
-      }
-      ctx.fillText(mainText, w / 2, 235);
+      ctx.font = '900 48px "Cinzel Decorative", serif';
+      ctx.fillStyle = colors === 'gb' ? gold : colors === 'wrb' ? '#ffffff' : '#d9141e';
+      ctx.fillText(main, canvas.width / 2, 215);
 
-      // Divider Bar
-      ctx.fillStyle = goldGrad;
-      ctx.fillRect(w / 2 - 160, 268, 320, 4);
-
-      // Subtitle Text
       ctx.font = '700 20px Montserrat, sans-serif';
-      ctx.fillStyle = theme === 'white-red' ? '#d9141e' : '#ffffff';
-      ctx.fillText(subText, w / 2, 315);
+      ctx.fillStyle = colors === 'wrb' ? '#d9141e' : '#ffffff';
+      ctx.fillText(sub, canvas.width / 2, 285);
     }
 
-    function downloadSign() {
-      const canvas = document.getElementById('signCanvas');
-      const link = document.createElement('a');
-      link.download = 'wright-sign-logo.png';
-      link.href = canvas.toDataURL('image/png');
-      link.click();
+    function saveSignPng() {
+      const a = document.createElement('a');
+      a.download = 'wright-sign.png';
+      a.href = document.getElementById('signCanvas').toDataURL('image/png');
+      a.click();
     }
 
-    function openNotice(msg) {
-      alert(msg);
+    function toggleWhm() {
+      document.getElementById('whmModal').classList.toggle('open');
     }
 
-    // Wright Hand Man Assistant
-    function toggleAssistant() {
-      document.getElementById('assistantModal').classList.toggle('open');
-    }
-
-    function askAssistant(e) {
+    function runWhm(e) {
       e.preventDefault();
-      const input = document.getElementById('assistantInput');
-      const log = document.getElementById('chatLog');
-      const cmd = input.value.trim();
+      const input = document.getElementById('whmCmd');
+      const log = document.getElementById('whmLog');
+      const cmd = input.value.trim().toLowerCase();
       if (!cmd) return;
 
-      log.innerHTML += `<p style="margin-top:0.5rem;"><strong>You:</strong> ${cmd}</p>`;
-      const lower = cmd.toLowerCase();
-      let reply = 'Routing your request through The Wright of Way network.';
+      const map = [
+        ['w-tube', 'wtube'], ['tube', 'wtube'], ['video', 'wtube'],
+        ['wright on', 'wrighton'], ['market', 'wrighton'],
+        ['news', 'news'], ['topp', 'news'],
+        ['sign', 'signs'], ['logo', 'signs'],
+        ['finance', 'finance'], ['90', 'finance'],
+        ['write', 'writer'], ['writer', 'writer'],
+        ['play', 'play'], ['store', 'play'],
+        ['wow', 'wow'],
+        ['search', 'search']
+      ];
 
-      if (lower.includes('tube') || lower.includes('video')) {
-        switchTab('wtube', document.querySelector('[data-tab=wtube]'));
-        reply = 'Opened W-Tube Video Network.';
-      } else if (lower.includes('wright on') || lower.includes('market') || lower.includes('ad')) {
-        switchTab('wrighton', document.querySelector('[data-tab=wrighton]'));
-        reply = 'Opened Wright On Marketing.';
-      } else if (lower.includes('news') || lower.includes('topp')) {
-        switchTab('news', document.querySelector('[data-tab=news]'));
-        reply = 'Opened Topp News Network.';
-      } else if (lower.includes('sign') || lower.includes('logo')) {
-        switchTab('signs', document.querySelector('[data-tab=signs]'));
-        reply = 'Opened Wright Signs Logo & Sign Builder.';
-      } else if (lower.includes('finance') || lower.includes('90')) {
-        switchTab('finance', document.querySelector('[data-tab=finance]'));
-        reply = 'Switched to The 90° Finance dashboard.';
-      } else if (lower.includes('write') || lower.includes('lyric') || lower.includes('draft')) {
-        switchTab('writer', document.querySelector('[data-tab=writer]'));
-        reply = 'Opened The Wright Writer studio.';
-      } else if (lower.includes('play') || lower.includes('store') || lower.includes('app')) {
-        switchTab('play', document.querySelector('[data-tab=play]'));
-        reply = 'Opened The Wright of Play Store.';
-      } else if (lower.includes('wow') || lower.includes('music')) {
-        switchTab('wow', document.querySelector('[data-tab=wow]'));
-        reply = 'Opened The WOW App hub.';
-      } else if (lower.includes('search')) {
-        switchTab('search', document.querySelector('[data-tab=search]'));
-        reply = 'Switched to The Wright of Way Search Engine.';
+      let target = 'search';
+      for (const [key, sec] of map) {
+        if (cmd.includes(key)) { target = sec; break; }
       }
 
-      log.innerHTML += `<p style="margin-top:0.4rem;"><strong style="color:var(--red);">Wright Hand Man:</strong> ${reply}</p>`;
-      log.scrollTop = log.scrollHeight;
+      openSection(target, document.querySelector(`[data-sec=${target}]`));
+      log.innerHTML += `<div style="margin-top:0.4rem;"><strong>You:</strong> ${input.value}</div>`;
+      log.innerHTML += `<div><strong style="color:var(--red);">Wright Hand Man:</strong> Opened ${target}.</div>`;
       input.value = '';
     }
 
-    // Initialize Sign Canvas on load
-    window.addEventListener('load', drawSign);
+    window.addEventListener('load', renderSign);
   </script>
 </body>
-  </html>
+</html>
