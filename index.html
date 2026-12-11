@@ -1,93 +1,328 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#101510">
-    <meta name="description" content="W.O.W. — Wright of Way. Your personal middleman for research, comparisons, and getting things done.">
-    <title>W.O.W. | Wright of Way</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101010">
+<meta name="description" content="The Wright of Way — search, create, connect, shop and get things done with W.O.W.">
+<title>W.O.W. | The Wright of Way</title>
+<style>
+:root{
+  --black:#101010;--panel:#1c1919;--panel2:#242020;--red:#971b2e;
+  --ivory:#f5f0e6;--gold:#d5b66b;--muted:#bdb5aa;--line:#80602b88;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--black);color:var(--ivory);font:16px/1.55 Arial,Helvetica,sans-serif}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+.wrap{width:min(1160px,92%);margin:auto}
+.gold{
+  background:linear-gradient(110deg,#80602b 0%,#d5b66b 28%,#fff0b8 48%,#b58b42 72%,#f0d58b 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent
+}
+header{position:sticky;top:0;z-index:50;background:#101010f5;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.header{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:inline-flex;flex-direction:column;font-size:27px;font-weight:900;letter-spacing:-2px;line-height:1}
+.brand span{color:#c52a40}
+.brand small{font-size:9px;letter-spacing:2px;color:#c6bcae;font-weight:400;margin-top:7px}
+nav{display:flex;gap:3px;align-items:center}
+.nav-group{position:relative}
+.nav-button{background:none;border:0;color:var(--ivory);padding:12px 9px;cursor:pointer;font-size:13px}
+.nav-button:hover,.nav-group.open>.nav-button{color:var(--gold)}
+.dropdown{
+  display:none;position:absolute;top:100%;left:0;width:440px;padding:20px;
+  background:#201d1c;border:1px solid #80602b;border-radius:6px;
+  grid-template-columns:1fr 1fr;gap:18px;box-shadow:0 15px 30px #0009
+}
+.nav-group.open .dropdown{display:grid}
+.dropdown h3{font-size:11px;color:var(--gold);text-transform:uppercase;letter-spacing:1.5px;margin:0 0 8px}
+.dropdown a{display:block;padding:5px 0;color:#ddd4c7;font-size:13px}
+.dropdown a:hover{color:var(--gold)}
+.header-link{font-size:12px;color:var(--muted);white-space:nowrap}
+.mobile-toggle{display:none;background:none;color:white;border:1px solid #80602b;padding:9px 12px;border-radius:4px}
+.hero{
+  padding:100px 0 90px;position:relative;overflow:hidden;
+  background:radial-gradient(ellipse at 82% 42%,#80172b55,transparent 43%),
+  radial-gradient(ellipse at 12% 5%,#b18b3c20,transparent 34%),
+  linear-gradient(140deg,#201919,#101010 65%);
+  border-bottom:1px solid #80602b55
+}
+.hero:after{content:"W.O.W.";position:absolute;right:-15px;bottom:-75px;font-size:clamp(150px,25vw,330px);font-weight:900;letter-spacing:-18px;color:#ffffff06;pointer-events:none}
+.hero-content{position:relative;z-index:1}
+.eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:bold}
+.hero h1{font-size:clamp(43px,7vw,78px);line-height:1.03;letter-spacing:-3px;max-width:800px;margin:18px 0}
+.hero p{font-size:18px;color:#c9c0b5;max-width:630px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.gold-button,.outline-button{display:inline-block;padding:13px 22px;border-radius:5px;cursor:pointer;font-weight:bold;text-align:center}
+.gold-button{color:#17130c;background:linear-gradient(110deg,#80602b,#d5b66b,#fff0b8,#b58b42);border:1px solid #e1c57d;box-shadow:0 3px 15px #d5b66b20}
+.gold-button:hover{filter:brightness(1.1)}
+.outline-button{color:var(--ivory);border:1px solid #a98749;background:transparent}
+.outline-button:hover{border-color:var(--gold);color:var(--gold)}
+.search-area{margin-top:-25px;position:relative;z-index:2}
+.search-box{padding:20px;background:#201d1c;border:1px solid #a98749;border-radius:7px;box-shadow:0 12px 30px #0006}
+.search-form{display:flex;gap:10px}
+.search-form input{flex:1;min-width:0;padding:14px;background:#111;color:white;border:1px solid #574c3d;border-radius:4px;outline:none}
+input:focus,textarea:focus{border-color:var(--gold)!important}
+.status{font-size:12px;color:var(--gold);min-height:18px;margin:8px 0 0}
+section{padding:72px 0}
+.section-title{font-size:clamp(30px,4vw,43px);line-height:1.12;margin:8px 0 12px}
+.section-intro{color:var(--muted);max-width:720px;margin:0 0 30px}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.service{display:block;padding:22px;min-height:178px;background:linear-gradient(145deg,#25201e,#171515);border:1px solid #5c482b;border-radius:6px;transition:transform .2s,border-color .2s}
+.service:hover{border-color:var(--gold);transform:translateY(-3px)}
+.service-icon{font-size:25px;color:var(--gold)}
+.service h3{font-size:18px;margin:9px 0 5px}
+.service p{font-size:13px;color:#bdb5aa;margin:0}
+.service .learn{display:inline-block;margin-top:13px;color:var(--gold);font-size:12px}
+.dark{background:#181515;border-top:1px solid #ffffff10;border-bottom:1px solid #ffffff10}
+.two-column{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
+.two-column p{color:var(--muted)}
+.concierge-form{padding:24px;background:#211e1c;border:1px solid #80602b;border-radius:7px}
+.concierge-form label{display:block;margin-bottom:10px;font-weight:bold}
+.concierge-form textarea{width:100%;min-height:140px;padding:13px;color:white;background:#111;border:1px solid #574c3d;border-radius:4px;resize:vertical;outline:none}
+.concierge-form button{margin-top:12px}
+.note{font-size:11px;color:#9e968c}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.feature{padding:22px;background:#211e1c;border-left:2px solid var(--gold)}
+.feature h3{margin:0 0 8px}
+.feature p{margin:0;color:var(--muted);font-size:13px}
+.signup{padding:35px;background:linear-gradient(120deg,#35151b,#211b18);border:1px solid #80602b;border-radius:7px;text-align:center}
+.signup .section-intro{margin:0 auto 20px}
+.signup-form{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
+.signup input{width:min(400px,100%);padding:13px;background:#111;color:white;border:1px solid #80602b;border-radius:4px}
+footer{padding:38px 0;border-top:1px solid #80602b55;color:var(--muted);font-size:12px}
+.footer-inner{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px}
+footer a{margin-left:14px}
+footer a:hover{color:var(--gold)}
+@media(max-width:1000px){
+  nav{display:none;position:absolute;top:76px;left:0;right:0;padding:14px 4%;background:#151313;flex-direction:column;align-items:stretch;border-bottom:1px solid #80602b}
+  nav.mobile-open{display:flex}
+  .nav-button{width:100%;text-align:left}
+  .dropdown{position:static;width:100%;box-shadow:none;margin-bottom:10px}
+  .mobile-toggle{display:block}
+  .header-link{display:none}
+}
+@media(max-width:700px){
+  .services,.features,.two-column{grid-template-columns:1fr}
+  .hero{padding:75px 0}
+  .hero h1{letter-spacing:-1.5px}
+  .search-form{flex-direction:column}
+  .signup{padding:25px 15px}
+}
+</style>
 </head>
 <body>
+<header>
+  <div class="wrap header">
+    <a class="brand" href="#home" aria-label="The Wright of Way home">W.<span>O.</span>W.<small>THE WRIGHT OF WAY</small></a>
+    <nav id="mainNav" aria-label="Main navigation">
+      <div class="nav-group">
+        <button class="nav-button" aria-expanded="false">Discover ▾</button>
+        <div class="dropdown">
+          <div><h3>Explore</h3><a href="#search">W.O.W. Search</a><a href="#news">News & Information</a><a href="#shopping">Shopping</a><a href="#sports">Sports</a></div>
+          <div><h3>Find</h3><a href="#concierge">Local Services</a><a href="#concierge">Travel Planning</a><a href="#business">Business Resources</a><a href="#entertainment">Entertainment</a></div>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-button" aria-expanded="false">Create ▾</button>
+        <div class="dropdown">
+          <div><h3>Creative Studio</h3><a href="#create">Music Maker</a><a href="#create">Beat Maker</a><a href="#create">Songwriting</a><a href="#create">Photo Editor</a></div>
+          <div><h3>Design Studio</h3><a href="#create">Logo Design</a><a href="#create">Graphic Arts</a><a href="#create">Video Maker</a><a href="#create">Website & App Design</a></div>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-button" aria-expanded="false">Business ▾</button>
+        <div class="dropdown">
+          <div><h3>Services</h3><a href="#concierge">Middleman Concierge</a><a href="#business">Marketing Tools</a><a href="#business">Website Design</a><a href="#business">Web Hosting</a></div>
+          <div><h3>Resources</h3><a href="#business">Online Storefront</a><a href="#mail">W.O.W. Mail</a><a href="#business">Business Resources</a><a href="#business">Professional Services</a></div>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-button" aria-expanded="false">Markets ▾</button>
+        <div class="dropdown">
+          <div><h3>Finance</h3><a href="#finance">Financial Center</a><a href="#finance">Wall Street</a><a href="#finance">Market News</a></div>
+          <div><h3>Sports</h3><a href="#sports">Sports Analysis</a><a href="#sports">Wagering Information</a><a href="#sports">Game Center</a></div>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-button" aria-expanded="false">Entertainment ▾</button>
+        <div class="dropdown">
+          <div><h3>Watch & Listen</h3><a href="#entertainment">Video Center</a><a href="#entertainment">Music</a><a href="#entertainment">Streaming</a></div>
+          <div><h3>Play</h3><a href="#entertainment">Gaming Center</a><a href="#entertainment">Events</a><a href="#apps">W.O.W. Play Store</a></div>
+        </div>
+      </div>
+      <a class="nav-button" href="#apps">Apps</a>
+    </nav>
+    <span class="header-link">One destination. More possibilities.</span>
+    <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+  </div>
+</header>
 
-    <header class="header">
-        <div class="logo">W.O.W.</div>
-        <button class="menu-button" id="menuButton">☰</button>
-    </header>
+<main>
+<section class="hero" id="home">
+  <div class="wrap hero-content">
+    <div class="eyebrow">Introducing W.O.W. — The Wright of Way</div>
+    <h1>Everything You Need.<br><span class="gold">All in One Place.</span></h1>
+    <p>Search smarter. Create more. Get things done. W.O.W. brings digital services, creative tools, business resources and personal assistance together in one destination.</p>
+    <div class="actions"><a class="gold-button" href="#services">Explore W.O.W.</a><a class="outline-button" href="#concierge">Get Personal Assistance</a></div>
+  </div>
+</section>
 
-    <img src="wow-homepage.png" alt="The Wright of Way" class="homepage-banner">
+<div class="wrap search-area" id="search">
+  <div class="search-box">
+    <form class="search-form" id="searchForm">
+      <input id="searchInput" type="search" placeholder="What are you looking for?" aria-label="Search W.O.W.">
+      <button class="gold-button" type="submit">Search W.O.W.</button>
+    </form>
+    <p class="status" id="searchStatus">W.O.W. Search is planned. Search is not connected yet.</p>
+  </div>
+</div>
 
-    <main class="main-container">
+<section id="services">
+  <div class="wrap">
+    <div class="eyebrow">The W.O.W. Network</div>
+    <h2 class="section-title">A world of services.<br><span class="gold">One place to find them.</span></h2>
+    <p class="section-intro">Explore the growing W.O.W. network. Each department is designed to make everyday tasks, business activities and creative projects easier to manage.</p>
+    <div class="services">
+      <a class="service" href="#search"><div class="service-icon">⌕</div><h3>W.O.W. Search</h3><p>Find information, products, services, answers and resources.</p><span class="learn">Explore Search →</span></a>
+      <a class="service" href="#concierge"><div class="service-icon">✦</div><h3>Middleman Concierge</h3><p>Research options, compare choices and help handle the legwork.</p><span class="learn">Get assistance →</span></a>
+      <a class="service" id="create" href="#development"><div class="service-icon">♫</div><h3>Creative Studio</h3><p>Music creation, beat making, songwriting, photo editing and video production.</p><span class="learn">Explore creative tools →</span></a>
+      <a class="service" id="business" href="#development"><div class="service-icon">▣</div><h3>Business Center</h3><p>Website design, marketing tools, web hosting, storefronts and business resources.</p><span class="learn">Explore business services →</span></a>
+      <a class="service" id="finance" href="#development"><div class="service-icon">$</div><h3>Financial Center</h3><p>Financial information, market coverage, business news and a future Wall Street ticker.</p><span class="learn">Explore finance →</span></a>
+      <a class="service" id="sports" href="#development"><div class="service-icon">◆</div><h3>Sports Center</h3><p>Sports news, statistics, analysis and information about regulated wagering.</p><span class="learn">Explore sports →</span></a>
+      <a class="service" id="shopping" href="#development"><div class="service-icon">◇</div><h3>Shopping & Storefront</h3><p>Discover products, compare prices and explore online shopping.</p><span class="learn">Explore shopping →</span></a>
+      <a class="service" id="entertainment" href="#development"><div class="service-icon">▶</div><h3>Entertainment</h3><p>Video, music, streaming, gaming and entertainment experiences.</p><span class="learn">Explore entertainment →</span></a>
+      <a class="service" id="apps" href="#development"><div class="service-icon">▦</div><h3>W.O.W. Apps & Play Store</h3><p>A destination for W.O.W. applications and approved third-party apps.</p><span class="learn">Explore applications →</span></a>
+      <a class="service" id="news" href="#development"><div class="service-icon">▤</div><h3>News & Information</h3><p>Current events, useful information, research and topics that matter.</p><span class="learn">Explore news →</span></a>
+      <a class="service" id="mail" href="#development"><div class="service-icon">✉</div><h3>W.O.W. Mail</h3><p>A planned email service, with a future @wowmail.com address.</p><span class="learn">Explore email →</span></a>
+      <a class="service" href="#development"><div class="service-icon">◈</div><h3>Design & Graphics</h3><p>Logo creation, graphic design, branding and visual content services.</p><span class="learn">Explore design →</span></a>
+    </div>
+  </div>
+</section>
 
-        <section class="hero">
-            <p class="eyebrow">WRIGHT OF WAY</p>
-            <h1>Tell us what<br>you need.</h1>
-            <p class="hero-text">
-                We'll handle the research, comparisons and legwork.
-                You make the decision.
-            </p>
-        </section>
+<section class="dark" id="concierge">
+  <div class="wrap two-column">
+    <div>
+      <div class="eyebrow">Personal assistance</div>
+      <h2 class="section-title">Tell us what you need.<br><span class="gold">We'll help with the legwork.</span></h2>
+      <p>Explain what you need in everyday language. The W.O.W. concierge is intended to research possibilities, compare options and organize information so you can make the decision.</p>
+      <p>No complicated process. No unnecessary runaround.</p>
+    </div>
+    <form class="concierge-form" id="conciergeForm">
+      <label for="request">What can W.O.W. help you with?</label>
+      <textarea id="request" placeholder="Describe what you're looking for, what you need done, or what problem you want to solve..." required></textarea>
+      <button class="gold-button" type="submit">Submit Request</button>
+      <p class="status" id="requestStatus" aria-live="polite"></p>
+      <p class="note">Demonstration only: this form does not transmit or store your information yet.</p>
+    </form>
+  </div>
+</section>
 
-        <section class="request-section">
-            <label for="userRequest">WHAT CAN WE HELP YOU WITH?</label>
+<section id="development">
+  <div class="wrap">
+    <div class="eyebrow">Built to grow</div>
+    <h2 class="section-title">More than a homepage.<br><span class="gold">A complete digital destination.</span></h2>
+    <p class="section-intro">W.O.W. is planned as a connected network of services. Departments can be developed and launched in stages while keeping the experience consistent.</p>
+    <div class="features">
+      <div class="feature"><h3>One W.O.W. Experience</h3><p>A consistent identity, navigation system and user experience across the network.</p></div>
+      <div class="feature"><h3>Useful by Design</h3><p>Simple entry points, clear information and practical services without unnecessary clutter.</p></div>
+      <div class="feature"><h3>Room to Expand</h3><p>A flexible foundation for new tools, departments, applications and business services.</p></div>
+    </div>
+  </div>
+</section>
 
-            <textarea
-                id="userRequest"
-                placeholder="Describe what you're looking for. Be as specific or as simple as you like..."
-                rows="5"
-            ></textarea>
+<section class="dark">
+  <div class="wrap">
+    <div class="signup">
+      <div class="eyebrow">Stay connected</div>
+      <h2 class="section-title">The Wright of Way is just getting started.</h2>
+      <p class="section-intro">Follow the development of W.O.W. and its growing collection of services.</p>
+      <form class="signup-form" id="emailForm">
+        <input type="email" id="emailInput" placeholder="Enter your email address" aria-label="Email address" required>
+        <button class="gold-button" type="submit">Join the List</button>
+      </form>
+      <p class="status" id="emailStatus" aria-live="polite"></p>
+      <p class="note">Email registration is not connected yet. This form does not save or send your address.</p>
+    </div>
+  </div>
+</section>
+</main>
 
-            <button id="submitRequest" class="submit-button">
-                LET'S GET IT DONE →
-            </button>
-        </section>
+<footer>
+  <div class="wrap footer-inner">
+    <div><strong class="gold">W.O.W. — The Wright of Way</strong><br>One destination. More possibilities.</div>
+    <div><a href="#home">Home</a><a href="#services">Services</a><a href="#concierge">Concierge</a><a href="mailto:info@thewrightofway.com">Contact</a></div>
+    <div>© <span id="year"></span> The Wright of Way. All rights reserved.</div>
+  </div>
+</footer>
 
-        <section class="examples">
-            <h2>WHAT CAN W.O.W. DO?</h2>
+<script>
+const nav = document.getElementById('mainNav');
+const mobileToggle = document.getElementById('mobileToggle');
 
-            <div class="example-card">
-                <span>✈️</span>
-                <div>
-                    <h3>Plan a trip</h3>
-                    <p>Compare hotels, flights, transportation and activities.</p>
-                </div>
-            </div>
+mobileToggle.addEventListener('click', () => {
+  const open = nav.classList.toggle('mobile-open');
+  mobileToggle.setAttribute('aria-expanded', String(open));
+});
 
-            <div class="example-card">
-                <span>🏠</span>
-                <div>
-                    <h3>Find a product or service</h3>
-                    <p>Research options, compare prices and find the best fit.</p>
-                </div>
-            </div>
+document.querySelectorAll('.nav-button').forEach(button => {
+  button.addEventListener('click', () => {
+    const group = button.closest('.nav-group');
+    const wasOpen = group.classList.contains('open');
+    document.querySelectorAll('.nav-group').forEach(item => {
+      item.classList.remove('open');
+      const trigger = item.querySelector('.nav-button');
+      if (trigger) trigger.setAttribute('aria-expanded', 'false');
+    });
+    if (!wasOpen) {
+      group.classList.add('open');
+      button.setAttribute('aria-expanded', 'true');
+    }
+  });
+});
 
-            <div class="example-card">
-                <span>🔎</span>
-                <div>
-                    <h3>Research anything</h3>
-                    <p>Let us do the searching and organize the information.</p>
-                </div>
-            </div>
+document.addEventListener('click', event => {
+  if (!event.target.closest('.nav-group')) {
+    document.querySelectorAll('.nav-group').forEach(group => {
+      group.classList.remove('open');
+      const button = group.querySelector('.nav-button');
+      if (button) button.setAttribute('aria-expanded', 'false');
+    });
+  }
+});
 
-            <div class="example-card">
-                <span>📋</span>
-                <div>
-                    <h3>Solve a problem</h3>
-                    <p>Turn complicated tasks into manageable steps.</p>
-                </div>
-            </div>
-        </section>
+document.querySelectorAll('#mainNav a').forEach(link => {
+  link.addEventListener('click', () => {
+    nav.classList.remove('mobile-open');
+    mobileToggle.setAttribute('aria-expanded', 'false');
+  });
+});
 
-        <section id="responseArea" class="response-area"></section>
+document.getElementById('searchForm').addEventListener('submit', event => {
+  event.preventDefault();
+  const query = document.getElementById('searchInput').value.trim();
+  document.getElementById('searchStatus').textContent = query
+    ? 'W.O.W. Search is not connected yet. Your search was not sent: "' + query + '".'
+    : 'Enter something to search for.';
+});
 
-    </main>
+document.getElementById('conciergeForm').addEventListener('submit', event => {
+  event.preventDefault();
+  const request = document.getElementById('request').value.trim();
+  document.getElementById('requestStatus').textContent = request
+    ? 'The request form is a preview and is not connected. Your request was not sent or saved.'
+    : 'Please describe what you need.';
+});
 
-    <footer class="footer">
-        <p>W.O.W. — WRIGHT OF WAY</p>
-        <p>Your request. Our legwork. Your decision.</p>
-        <p>© 2026 The Wright of Way</p>
-    </footer>
+document.getElementById('emailForm').addEventListener('submit', event => {
+  event.preventDefault();
+  document.getElementById('emailStatus').textContent =
+    'Email signup is not connected yet. Your address was not sent or saved.';
+});
 
-    <script src="app.js"></script>
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
 </body>
 </html>
