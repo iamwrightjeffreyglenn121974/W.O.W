@@ -1208,8 +1208,52 @@
       .menu.open { display: flex; }
       .wtube-grid, .sign-grid { grid-template-columns: 1fr; }
     }
+/* W.O.W. HOMEPAGE TEMPLATE */
+
+.wow-home-template {
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    background-color: #101010;
+    overflow: hidden;
+}
+
+.wow-home-template img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    margin: 0 auto;
+    object-fit: contain;
+}
+
+/* Mobile compatibility */
+
+@media screen and (max-width: 768px) {
+    .wow-home-template {
+        min-height: auto;
+    }
+
+    .wow-home-template img {
+        width: 100%;
+        height: auto;
+    }
+}
+
   </style>
 </head>
+
+<!-- W.O.W. HOMEPAGE TEMPLATE -->
+
+<section class="wow-home-template">
+    <img
+        src="images/wow-homepage.png"
+        alt="The Wright of Way - Plan, Create, Build, Grow"
+    >
+</section>
+
+<!-- END W.O.W. HOMEPAGE TEMPLATE -->
 <body>
 
   <header>
