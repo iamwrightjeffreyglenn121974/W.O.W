@@ -1,1646 +1,694 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>THE WRIGHT OF WAY</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101010">
+  <meta name="description" content="The Wright of Way — practical tools, creative services, and a personal middleman concierge designed to help you get things done.">
+  <title>W.O.W. | The Wright of Way</title>
   <style>
     :root {
-      --bg: #070709;
-      --panel: #111116;
-      --card: #18181f;
-      --red: #d9141e;
-      --red-dark: #990c13;
-      --gold: #f5d76e;
-      --gold-grad: linear-gradient(135deg, #8a6209 0%, #f7e186 25%, #b88a1e 50%, #fff3b0 75%, #9e7112 100%);
-      --white: #ffffff;
-      --muted: #b4b4be;
-      --border: rgba(245, 215, 110, 0.35);
+      --black: #101010;
+      --black-2: #171515;
+      --panel: #201c1c;
+      --panel-2: #292323;
+      --red: #971b2e;
+      --red-bright: #b5263d;
+      --ivory: #f5f0e6;
+      --muted: #c5bdb1;
+      --gold: #d5b66b;
+      --gold-light: #f2df9d;
+      --line: rgba(213,182,107,.28);
+      --shadow: 0 18px 50px rgba(0,0,0,.34);
+      --max: 1180px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
     body {
-      font-family: 'Montserrat', sans-serif;
-      background: var(--bg);
-      color: var(--white);
-      min-height: 100vh;
+      margin: 0;
+      background: var(--black);
+      color: var(--ivory);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.55;
     }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    img { max-width: 100%; }
 
-    header {
+    .topline {
+      height: 4px;
+      background: linear-gradient(90deg, var(--red), var(--gold-light), var(--red));
+    }
+    .site-header {
       position: sticky;
       top: 0;
-      z-index: 100;
-      background: rgba(7, 7, 9, 0.96);
-      border-bottom: 2px solid var(--gold);
+      z-index: 50;
+      background: rgba(16,16,16,.96);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
     }
-
-    .nav-wrap {
-      max-width: 1400px;
-      margin: 0 auto;
-      padding: 0.7rem 1rem;
+    .header-inner {
+      width: min(var(--max), calc(100% - 36px));
+      min-height: 76px;
+      margin: auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.75rem;
+      gap: 22px;
     }
-
     .brand {
-      font-family: 'Cinzel Decorative', serif;
-      font-weight: 900;
-      font-size: 0.98rem;
-      color: var(--white);
-      cursor: pointer;
-      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      min-width: max-content;
     }
-
+    .brand-mark {
+      width: 43px;
+      height: 43px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--gold);
+      border-radius: 10px;
+      color: var(--gold-light);
+      font-weight: 900;
+      letter-spacing: -2px;
+      font-size: 19px;
+      background: linear-gradient(145deg, #30251b, #111);
+      box-shadow: inset 0 0 15px rgba(213,182,107,.12);
+    }
+    .brand-name { display: block; font-size: 15px; font-weight: 800; letter-spacing: 1.4px; }
+    .brand-tag { display: block; color: var(--gold); font-size: 10px; letter-spacing: 2px; margin-top: 2px; }
+    .main-nav {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .main-nav a {
+      padding: 9px 11px;
+      color: #e7dfd3;
+      font-size: 13px;
+      border-radius: 6px;
+      transition: .2s ease;
+    }
+    .main-nav a:hover, .main-nav a:focus-visible {
+      color: var(--gold-light);
+      background: rgba(213,182,107,.10);
+      outline: none;
+    }
     .menu-toggle {
       display: none;
-      background: #14141a;
-      color: var(--gold);
-      border: 1px solid var(--border);
-      padding: 0.35rem 0.65rem;
-      border-radius: 6px;
-      font-size: 1.3rem;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--ivory);
+      border-radius: 7px;
+      padding: 9px 12px;
       cursor: pointer;
     }
 
-    .menu {
-      list-style: none;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.35rem;
+    .hero {
+      position: relative;
+      min-height: 410px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(151,27,46,.30), transparent 58%),
+        linear-gradient(135deg, #211a19, #101010 62%);
+      text-align: center;
+      padding: 74px 20px 78px;
     }
-
-    .menu-btn {
-      background: #14141a;
-      color: var(--white);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      padding: 0.48rem 0.68rem;
-      border-radius: 6px;
-      font-family: inherit;
-      font-size: 0.72rem;
-      font-weight: 700;
+    .hero::before, .hero::after {
+      content: "";
+      position: absolute;
+      width: 360px;
+      height: 360px;
+      border: 1px solid rgba(213,182,107,.12);
+      transform: rotate(45deg);
+      pointer-events: none;
+    }
+    .hero::before { left: -250px; top: 10px; }
+    .hero::after { right: -250px; bottom: -190px; }
+    .hero-content { position: relative; z-index: 1; max-width: 850px; }
+    .eyebrow {
+      color: var(--gold-light);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 4px;
       text-transform: uppercase;
-      cursor: pointer;
-      white-space: nowrap;
     }
-
-    .menu-btn.active, .menu-btn:hover {
-      background: var(--red);
-      border-color: var(--gold);
+    h1 {
+      margin: 14px 0 12px;
+      font-size: clamp(38px, 7vw, 76px);
+      line-height: 1.02;
+      letter-spacing: -2.5px;
     }
-
-    .whm-btn {
-      background: var(--gold-grad);
-      color: #070709;
-      border: 1px solid #fff3b0;
-      padding: 0.5rem 0.8rem;
+    .gold-text {
+      background: linear-gradient(100deg, #a9853f, #f6e4a5 45%, #c29b4d 75%, #f0d98d);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero p {
+      max-width: 690px;
+      margin: 0 auto;
+      color: #d8d0c5;
+      font-size: clamp(16px, 2vw, 19px);
+    }
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+    .button {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 45px;
+      padding: 11px 19px;
       border-radius: 6px;
-      font-family: inherit;
-      font-size: 0.75rem;
+      border: 1px solid var(--gold);
+      color: #17130c;
+      background: linear-gradient(110deg, #b58c43, #f0d991 52%, #b58c43);
+      font-size: 13px;
       font-weight: 800;
       cursor: pointer;
-      white-space: nowrap;
+      transition: transform .18s ease, filter .18s ease;
+    }
+    .button:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .button.secondary {
+      color: var(--ivory);
+      background: transparent;
+      border-color: rgba(245,240,230,.42);
+    }
+    .button.red {
+      color: white;
+      border-color: var(--red-bright);
+      background: linear-gradient(110deg, #761426, #b5263d);
     }
 
-    .homepage-banner {
-      max-width: 1220px;
-      margin: 1rem auto 1.25rem;
-      padding: 0 1rem;
+    .template-wrap {
+      width: min(var(--max), calc(100% - 36px));
+      margin: 28px auto 0;
     }
-
-    .homepage-banner img {
+    .template-image {
       display: block;
       width: 100%;
       height: auto;
-      border-radius: 12px;
-      border: 2px solid var(--gold);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      background: #171515;
     }
-
-    .missing-img-note {
+    .template-fallback {
       display: none;
-      padding: 2rem 1rem;
-      text-align: center;
-      background: var(--panel);
+      padding: 22px;
       border: 1px dashed var(--gold);
-      border-radius: 12px;
+      border-radius: 8px;
       color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .stage {
-      max-width: 1220px;
-      margin: 0 auto 3.5rem;
-      padding: 0 1rem;
+      text-align: center;
     }
 
     .section {
-      display: none;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-top: 3px solid var(--red);
-      border-radius: 12px;
-      padding: 1.5rem;
+      width: min(var(--max), calc(100% - 36px));
+      margin: auto;
+      padding: 76px 0;
     }
-
-    .section.active { display: block; }
-
-    .section-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
+    .section-heading { max-width: 760px; margin-bottom: 30px; }
+    .section-heading .eyebrow { letter-spacing: 3px; }
+    h2 {
+      margin: 8px 0 10px;
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.12;
+    }
+    .section-heading p, .muted { color: var(--muted); }
+    .intro-band {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(90deg, rgba(151,27,46,.13), rgba(213,182,107,.06), rgba(151,27,46,.13));
+    }
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 38px;
       align-items: center;
-      gap: 0.75rem;
-      margin-bottom: 1.25rem;
-      padding-bottom: 0.75rem;
-      border-bottom: 1px solid var(--border);
     }
-
-    .section-top h2 {
-      font-family: 'Cinzel Decorative', serif;
-      font-size: 1.4rem;
+    .principle {
+      border-left: 3px solid var(--gold);
+      padding: 10px 0 10px 22px;
+      color: #e8dfd1;
+      font-size: 18px;
     }
+    .principle strong { color: var(--gold-light); }
 
-    .tag {
-      font-size: 0.72rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      color: var(--gold);
-      border: 1px solid var(--border);
-      padding: 0.3rem 0.65rem;
-      border-radius: 6px;
-    }
-
-    .row {
+    .search-panel {
       display: flex;
-      flex-wrap: wrap;
-      gap: 0.65rem;
-      margin-bottom: 1rem;
+      gap: 10px;
+      padding: 9px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--panel);
+      box-shadow: var(--shadow);
     }
-
-    .field, .pick {
-      flex: 1 1 200px;
-      background: #09090c;
-      color: var(--white);
-      border: 1px solid var(--border);
-      padding: 0.8rem 0.95rem;
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 0.92rem;
+    .search-panel input {
+      flex: 1;
+      min-width: 0;
+      border: 0;
+      outline: 0;
+      color: var(--ivory);
+      background: transparent;
+      padding: 9px 11px;
     }
-
-    .btn-red {
-      background: linear-gradient(180deg, var(--red), var(--red-dark));
-      color: var(--white);
-      border: 1px solid var(--gold);
-      padding: 0.8rem 1.25rem;
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 0.8rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      cursor: pointer;
-    }
-
-    .btn-gold {
-      background: var(--gold-grad);
-      color: #070709;
-      border: 1px solid #fff3b0;
-      padding: 0.8rem 1.25rem;
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 0.8rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      cursor: pointer;
-    }
-
-    .cards {
+    .search-panel input::placeholder { color: #9c9286; }
+    .search-results { margin-top: 16px; color: var(--muted); min-height: 24px; }
+    .card-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1rem;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 17px;
     }
-
-    .card {
-      background: var(--card);
-      border: 1px solid rgba(245, 215, 110, 0.22);
-      border-radius: 10px;
-      padding: 1.15rem;
+    .service-card {
+      min-height: 190px;
+      padding: 23px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: linear-gradient(145deg, rgba(41,35,35,.96), rgba(24,21,21,.96));
+      box-shadow: 0 12px 28px rgba(0,0,0,.16);
+      transition: border-color .2s ease, transform .2s ease;
     }
-
-    .card h3 { font-size: 1.02rem; margin-bottom: 0.45rem; }
-    .card p { font-size: 0.86rem; color: var(--muted); line-height: 1.45; margin-bottom: 0.8rem; }
-
-    .link-action {
-      background: none;
-      border: none;
-      color: var(--gold);
-      font-family: inherit;
-      font-size: 0.78rem;
+    .service-card:hover { transform: translateY(-3px); border-color: rgba(242,223,157,.7); }
+    .card-icon {
+      display: inline-grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      color: var(--gold-light);
+      border: 1px solid rgba(213,182,107,.45);
+      background: rgba(151,27,46,.22);
+      font-weight: 900;
+    }
+    .service-card h3 { margin: 0 0 7px; font-size: 18px; }
+    .service-card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .service-card .card-link {
+      display: inline-block;
+      margin-top: 14px;
+      color: var(--gold-light);
+      font-size: 12px;
       font-weight: 800;
-      text-transform: uppercase;
-      cursor: pointer;
+      letter-spacing: .5px;
     }
 
-    .wtube-grid {
+    .concierge {
       display: grid;
-      grid-template-columns: 2fr 1fr;
-      gap: 1.25rem;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: stretch;
     }
-
-    .player-box {
-      background: #09090c;
-      border: 1px solid var(--border);
+    .concierge-copy, .concierge-form {
+      border: 1px solid var(--line);
       border-radius: 10px;
-      overflow: hidden;
+      background: var(--panel);
+      padding: 27px;
     }
-
-    .player-media {
+    .concierge-copy { background: linear-gradient(145deg, #281b1d, #191616); }
+    .concierge-copy ul { padding-left: 19px; color: var(--muted); }
+    .concierge-copy li { margin: 8px 0; }
+    label { display: block; margin: 0 0 7px; color: #e8dfd1; font-size: 13px; font-weight: 700; }
+    .field { margin-bottom: 15px; }
+    .field input, .field textarea {
       width: 100%;
-      aspect-ratio: 16 / 9;
-      background: #000;
-      display: block;
+      padding: 12px 13px;
+      color: var(--ivory);
+      background: #121111;
+      border: 1px solid rgba(213,182,107,.3);
+      border-radius: 6px;
+      outline: none;
     }
+    .field input:focus, .field textarea:focus { border-color: var(--gold); }
+    .field textarea { min-height: 118px; resize: vertical; }
+    .notice { font-size: 12px; color: #a99f93; margin: 12px 0 0; }
+    .status-message { min-height: 22px; color: var(--gold-light); font-size: 13px; margin-top: 10px; }
 
-    .player-info { padding: 1rem; }
-
-    .queue-box {
-      background: #09090c;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.9rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.6rem;
+    .tool-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
     }
-
-    .queue-item {
-      background: var(--card);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 8px;
-      padding: 0.7rem;
-      cursor: pointer;
+    .tool-box {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--panel);
     }
-
-    .queue-item.active { border-color: var(--gold); }
-
-    .pad {
+    .tool-box h3 { margin-top: 0; }
+    .tool-box textarea {
       width: 100%;
       min-height: 180px;
-      background: #09090c;
-      color: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.9rem;
-      font-family: inherit;
-      font-size: 0.92rem;
-      line-height: 1.5;
-      margin-bottom: 0.9rem;
+      resize: vertical;
+      padding: 13px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      color: var(--ivory);
+      background: #111;
     }
+    .tool-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 10px; }
 
-    .sign-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.3fr;
-      gap: 1.25rem;
-      align-items: start;
-    }
-
-    .sign-controls {
-      background: #09090c;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.7rem;
-    }
-
-    .sign-controls label {
-      font-size: 0.74rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--gold);
-    }
-
-    .sign-preview {
-      background: #09090c;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1rem;
+    .ticker {
+      overflow: hidden;
+      white-space: nowrap;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: #171313;
+      color: var(--gold-light);
+      padding: 13px 0;
+      font-size: 12px;
+      letter-spacing: 1.5px;
       text-align: center;
     }
-
-    #signCanvas {
-      width: 100%;
-      max-width: 640px;
-      height: auto;
-      border-radius: 8px;
+    .footer {
+      padding: 38px 18px;
+      border-top: 1px solid var(--line);
+      background: #0b0b0b;
+      text-align: center;
     }
+    .footer .brand { justify-content: center; }
+    .footer p { color: #9f968b; font-size: 12px; margin: 14px 0 0; }
+    .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 18px; margin-top: 17px; }
+    .footer-links a { color: #c9bfae; font-size: 12px; }
+    .footer-links a:hover { color: var(--gold-light); }
 
-    .modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.85);
-      z-index: 200;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
+    @media (max-width: 900px) {
+      .header-inner { flex-wrap: wrap; padding: 13px 0; }
+      .menu-toggle { display: inline-block; }
+      .main-nav { display: none; width: 100%; justify-content: flex-start; padding: 6px 0 4px; }
+      .main-nav.open { display: flex; }
+      .main-nav a { padding: 9px 10px; }
+      .card-grid { grid-template-columns: repeat(2, 1fr); }
     }
-
-    .modal.open { display: flex; }
-
-    .modal-card {
-      width: 100%;
-      max-width: 480px;
-      background: var(--panel);
-      border: 2px solid var(--gold);
-      border-radius: 12px;
-      padding: 1.25rem;
-    }
-
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 0.85rem;
-      padding-bottom: 0.6rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .modal-close {
-      background: none;
-      border: none;
-      color: var(--white);
-      font-size: 1.4rem;
-      cursor: pointer;
-    }
-
-    .modal-log {
-      background: #09090c;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      height: 180px;
-      overflow-y: auto;
-      padding: 0.8rem;
-      margin-bottom: 0.8rem;
-      font-size: 0.86rem;
-    }
-
-    @media (max-width: 1050px) {
-      .menu-toggle { display: block; }
-      .menu {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        background: #070709;
-        flex-direction: column;
-        padding: 0.85rem;
-        border-bottom: 2px solid var(--gold);
-      }
-      .menu.open { display: flex; }
-      .wtube-grid, .sign-grid { grid-template-columns: 1fr; }
+    @media (max-width: 650px) {
+      .hero { min-height: 360px; padding: 60px 18px; }
+      .hero h1 { letter-spacing: -1.5px; }
+      .section { padding: 55px 0; }
+      .intro-grid, .concierge, .tool-layout { grid-template-columns: 1fr; }
+      .card-grid { grid-template-columns: 1fr; }
+      .search-panel { flex-direction: column; }
+      .search-panel .button { width: 100%; }
+      .template-wrap { width: calc(100% - 24px); margin-top: 18px; }
+      .service-card { min-height: auto; }
     }
   </style>
 </head>
 <body>
+  <div class="topline"></div>
 
-  <header>
-    <div class="nav-wrap">
-      <div class="brand" onclick="openSection('search', document.querySelector('[data-sec=search]'))">♛ THE WRIGHT OF WAY</div>
-      <button class="menu-toggle" onclick="toggleMenu()">☰</button>
-      <ul class="menu" id="mainMenu">
-        <li><button class="menu-btn active" data-sec="search" onclick="openSection('search', this)">The Wright of Way Search</button></li>
-        <li><button class="menu-btn" data-sec="wow" onclick="openSection('wow', this)">The WOW App</button></li>
-        <li><button class="menu-btn" data-sec="wtube" onclick="openSection('wtube', this)">W-Tube</button></li>
-        <li><button class="menu-btn" data-sec="play" onclick="openSection('play', this)">The Wright of Play Store</button></li>
-        <li><button class="menu-btn" data-sec="finance" onclick="openSection('finance', this)">The 90° Finance</button></li>
-        <li><button class="menu-btn" data-sec="writer" onclick="openSection('writer', this)">The Wright Writer</button></li>
-        <li><button class="menu-btn" data-sec="wrighton" onclick="openSection('wrighton', this)">Wright On</button></li>
-        <li><button class="menu-btn" data-sec="news" onclick="openSection('news', this)">Topp News</button></li>
-        <li><button class="menu-btn" data-sec="signs" onclick="openSection('signs', this)">Wright Signs</button></li>
-      </ul>
-      <button class="whm-btn" onclick="toggleWhm()">♛ Wright Hand Man</button>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#home" aria-label="The Wright of Way home">
+        <span class="brand-mark">W→</span>
+        <span>
+          <span class="brand-name">THE WRIGHT OF WAY</span>
+          <span class="brand-tag">W.O.W. · YOUR WAY FORWARD</span>
+        </span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mainNav">Menu</button>
+      <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+        <a href="#search">W.O.W. Search</a>
+        <a href="#concierge">Concierge</a>
+        <a href="#services">Services</a>
+        <a href="#creative">Creative</a>
+        <a href="#tools">Tools</a>
+      </nav>
     </div>
   </header>
 
-  <div class="homepage-banner">
-    <img
-      src="hero-bg.png"
-      alt="The Wright of Way Homepage"
-      onerror="this.style.display='none'; document.getElementById('missingImgNote').style.display='block';"
-    />
-    <div id="missingImgNote" class="missing-img-note">
-      Upload your template image into the same repository folder as <strong>index.html</strong> with the exact filename <strong>hero-bg.png</strong>.
+  <main id="home">
+    <section class="hero">
+      <div class="hero-content">
+        <div class="eyebrow">The Wright of Way presents</div>
+        <h1>Make your next move<br><span class="gold-text">the Wright move.</span></h1>
+        <p>Research, creative tools, practical services, and a personal middleman concierge — bringing useful options together in one place.</p>
+        <div class="hero-actions">
+          <a class="button" href="#concierge">Get a helping hand</a>
+          <a class="button secondary" href="#services">Explore W.O.W.</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="template-wrap">
+      <img class="template-image" src="images/wow-homepage.png" alt="The Wright of Way homepage artwork" onerror="this.style.display='none'; document.getElementById('templateFallback').style.display='block';">
+      <div class="template-fallback" id="templateFallback">
+        Homepage artwork is not displaying. Confirm that the image is uploaded to the repository at <strong>images/wow-homepage.png</strong>. The rest of the website will continue to work.
+      </div>
     </div>
-  </div>
 
-  <main class="stage">
-
-    <section id="sec-search" class="section active">
-      <div class="section-top">
-        <h2>The Wright of Way Search Engine</h2>
-        <span class="tag">Search</span>
-      </div>
-      <form class="row" onsubmit="doSearch(event)">
-        <input type="text" id="qInput" class="field" placeholder="Search..." required />
-        <button type="submit" class="btn-red">Search</button>
-      </form>
-      <div class="cards">
-        <div class="card">
-          <h3>Web &amp; Media Search</h3>
-          <p>Run direct searches across web results, creators, and topics.</p>
-          <button class="link-action" onclick="quickSearch('The Wright of Way')">Run Search →</button>
+    <section class="intro-band">
+      <div class="section intro-grid">
+        <div>
+          <div class="eyebrow">A better way to get things done</div>
+          <h2>Less running around. <span class="gold-text">More moving forward.</span></h2>
+          <p class="muted">W.O.W. is being built around a straightforward idea: tell us what you need, get useful research and options, then make the decision that works for you.</p>
         </div>
-        <div class="card">
-          <h3>Concierge Lookup</h3>
-          <p>Search local services, vendors, and bookings.</p>
-          <button class="link-action" onclick="quickSearch('Concierge Services')">Search Services →</button>
+        <div class="principle">
+          We do the legwork. You stay in control. <strong>Your decision always comes first.</strong>
         </div>
       </div>
     </section>
 
-    <section id="sec-wow" class="section">
-      <div class="section-top">
-        <h2>The WOW App</h2>
-        <span class="tag">Social &amp; Audio</span>
+    <section class="section" id="search">
+      <div class="section-heading">
+        <div class="eyebrow">Start here</div>
+        <h2>W.O.W. Search</h2>
+        <p>Describe what you are looking for. This starter search helps you navigate the services currently listed on this page. Live web research and external service integrations can be connected as the platform develops.</p>
       </div>
-      <div class="cards">
-        <div class="card">
-          <h3>WOW Audio &amp; Tracks</h3>
-          <p>Play and organize music tracks and releases.</p>
-          <button class="link-action" onclick="openSection('wtube', document.querySelector('[data-sec=wtube]'))">Go to Media →</button>
-        </div>
-        <div class="card">
-          <h3>WOW Community</h3>
-          <p>Connect with members and post updates.</p>
-          <button class="link-action" onclick="openSection('wrighton', document.querySelector('[data-sec=wrighton]'))">Draft a Post →</button>
-        </div>
+      <div class="search-panel">
+        <input id="wowSearch" type="search" placeholder="What are you looking for?" aria-label="Search W.O.W. services">
+        <button class="button" id="searchButton" type="button">Search W.O.W.</button>
       </div>
+      <div class="search-results" id="searchResults" aria-live="polite">Try a search such as music, website, design, video, finance, or concierge.</div>
     </section>
 
-    <section id="sec-wtube" class="section">
-      <div class="section-top">
-        <h2>W-Tube</h2>
-        <span class="tag">Video Player</span>
+    <section class="section" id="concierge">
+      <div class="section-heading">
+        <div class="eyebrow">Your personal middleman</div>
+        <h2>W.O.W. Middleman Concierge</h2>
+        <p>Put the task into plain language. The goal is to help organize the research and legwork so you can compare your options without having to chase every detail yourself.</p>
       </div>
-      <div class="row">
-        <input type="text" id="vidTitle" class="field" placeholder="Video title" />
-        <input type="url" id="vidUrl" class="field" placeholder="Paste MP4 or YouTube URL" />
-        <button type="button" class="btn-red" onclick="loadUrlVideo()">Play Link</button>
-        <label class="btn-gold" style="cursor:pointer;">
-          Upload Video
-          <input type="file" accept="video/*" style="display:none;" onchange="loadFileVideo(event)" />
-        </label>
-      </div>
-      <div class="wtube-grid">
-        <div class="player-box">
-          <div id="playerHost">
-            <video class="player-media" controls poster="hero-bg.png"></video>
+      <div class="concierge">
+        <div class="concierge-copy">
+          <h3>Tell us what needs doing.</h3>
+          <p class="muted">A useful request can be as simple as “find me a dependable used laptop near me” or “compare affordable options for a family weekend.”</p>
+          <ul>
+            <li>Clarify the goal and important requirements.</li>
+            <li>Compare relevant options and trade-offs.</li>
+            <li>Present findings so you can choose what happens next.</li>
+          </ul>
+          <p class="notice">This demonstration form does not send or store requests. A secure request and response service must be connected before accepting customer submissions.</p>
+        </div>
+        <form class="concierge-form" id="requestForm">
+          <div class="field">
+            <label for="requestName">Name (optional)</label>
+            <input id="requestName" name="name" autocomplete="name" placeholder="Your name">
           </div>
-          <div class="player-info">
-            <h3 id="nowPlaying">W-Tube Player Ready</h3>
+          <div class="field">
+            <label for="requestEmail">Email (optional)</label>
+            <input id="requestEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com">
           </div>
-        </div>
-        <div class="queue-box">
-          <strong style="color:var(--gold); font-size:0.8rem;">QUEUE</strong>
-          <div class="queue-item active" onclick="playSample('Sample Stream 1', 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4', this)">
-            <strong>Sample Stream 1</strong>
+          <div class="field">
+            <label for="requestDetails">What do you need help with?</label>
+            <textarea id="requestDetails" name="details" required placeholder="Describe what you are trying to accomplish..."></textarea>
           </div>
-          <div class="queue-item" onclick="playSample('Sample Stream 2', 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4', this)">
-            <strong>Sample Stream 2</strong>
+          <button class="button red" type="submit">Prepare my request</button>
+          <div class="status-message" id="requestStatus" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="section-heading">
+        <div class="eyebrow">The W.O.W. network</div>
+        <h2>One place. Many ways forward.</h2>
+        <p>Explore the departments and services planned for The Wright of Way. Items marked as planned are starting points, not claims that a finished service is already operating.</p>
+      </div>
+      <div class="card-grid">
+        <a class="service-card" href="#concierge"><span class="card-icon">01</span><h3>Middleman Concierge</h3><p>Research, compare, organize, and help move everyday tasks forward.</p><span class="card-link">Explore concierge →</span></a>
+        <a class="service-card" href="#creative"><span class="card-icon">02</span><h3>Marketing Tools</h3><p>Ideas and practical tools for promoting a business, product, or project.</p><span class="card-link">Explore creative →</span></a>
+        <a class="service-card" href="#creative"><span class="card-icon">03</span><h3>Website Design</h3><p>Website planning and design services for individuals and businesses.</p><span class="card-link">Explore creative →</span></a>
+        <a class="service-card" href="#creative"><span class="card-icon">04</span><h3>Music Maker</h3><p>Tools and workflows for developing original musical ideas.</p><span class="card-link">Explore creative →</span></a>
+        <a class="service-card" href="#creative"><span class="card-icon">05</span><h3>Beat Maker</h3><p>A planned space for rhythm, production, and beat creation.</p><span class="card-link">Explore creative →</span></a>
+        <a class="service-card" href="#creative"><span class="card-icon">06</span><h3>Photo & Video Studio</h3><p>Planned editing and creation tools for images and video.</p><span class="card-link">Explore creative →</span></a>
+        <a class="service-card" href="#creative"><span class="card-icon">07</span><h3>W.O.W. Play</h3><p>A planned video-watching and entertainment destination.</p><span class="card-link">Explore creative →</span></a>
+        <a class="service-card" href="#more"><span class="card-icon">08</span><h3>Logo & Graphic Arts</h3><p>Brand identity, logos, graphics, and visual communication.</p><span class="card-link">See planned departments →</span></a>
+        <a class="service-card" href="#more"><span class="card-icon">09</span><h3>Storefront</h3><p>A planned place to present products and services.</p><span class="card-link">See planned departments →</span></a>
+      </div>
+    </section>
+
+    <section class="section" id="creative">
+      <div class="section-heading">
+        <div class="eyebrow">Create and build</div>
+        <h2>Creative services</h2>
+        <p>Creative departments are organized here as a starting framework. Individual editors, music tools, video features, and publishing workflows will require their own development and integrations.</p>
+      </div>
+      <div class="card-grid">
+        <article class="service-card"><span class="card-icon">M</span><h3>Music Maker</h3><p>Develop song concepts, lyrics, arrangements, and production plans.</p></article>
+        <article class="service-card"><span class="card-icon">B</span><h3>Beat Maker</h3><p>Build beat concepts, drum patterns, bass ideas, and production directions.</p></article>
+        <article class="service-card"><span class="card-icon">P</span><h3>Photo Editor</h3><p>A planned image workspace for editing and visual enhancements.</p></article>
+        <article class="service-card"><span class="card-icon">V</span><h3>Video Maker</h3><p>A planned workspace for assembling and editing video projects.</p></article>
+        <article class="service-card"><span class="card-icon">G</span><h3>Logo & Graphic Arts</h3><p>Develop visual identities, graphics, promotional artwork, and layouts.</p></article>
+        <article class="service-card"><span class="card-icon">W</span><h3>Website Design</h3><p>Plan, design, and build responsive websites with clear ownership.</p></article>
+      </div>
+    </section>
+
+    <section class="section" id="tools">
+      <div class="section-heading">
+        <div class="eyebrow">Useful workspace</div>
+        <h2>W.O.W. tools</h2>
+        <p>A basic writing pad is available in this version. Your notes stay in this browser on this device; they are not uploaded to a server.</p>
+      </div>
+      <div class="tool-layout">
+        <div class="tool-box">
+          <h3>W.O.W. Writing Pad</h3>
+          <textarea id="writingPad" placeholder="Write notes, ideas, plans, or a draft here..."></textarea>
+          <div class="tool-actions">
+            <button class="button" type="button" id="saveNotes">Save on this device</button>
+            <button class="button secondary" type="button" id="clearNotes">Clear pad</button>
           </div>
+          <div class="status-message" id="notesStatus" aria-live="polite"></div>
+        </div>
+        <div class="tool-box" id="more">
+          <h3>Planned W.O.W. departments</h3>
+          <p class="muted">The following destinations are part of the broader W.O.W. roadmap. They are not active financial, betting, email, hosting, or app-store services in this starter website.</p>
+          <ul class="muted">
+            <li>W.O.W. Mail — planned email service</li>
+            <li>Finance page and market ticker — planned information service</li>
+            <li>News — planned news and information hub</li>
+            <li>Sports platform — planned sports information and features</li>
+            <li>Gaming Center — planned gaming destination</li>
+            <li>W.O.W. Play Store — planned app directory</li>
+            <li>Hosting — planned website hosting option</li>
+            <li>W.O.W. app — planned mobile experience</li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <section id="sec-play" class="section">
-      <div class="section-top">
-        <h2>The Wright of Play Store</h2>
-        <span class="tag">Apps &amp; Tools</span>
-      </div>
-      <div class="cards">
-        <div class="card">
-          <h3>WOW App Suite</h3>
-          <p>Access core platform tools and updates.</p>
-          <button class="link-action" onclick="openSection('wow', document.querySelector('[data-sec=wow]'))">Open WOW App →</button>
-        </div>
-        <div class="card">
-          <h3>Wright Signs Studio</h3>
-          <p>Create custom signs and logos.</p>
-          <button class="link-action" onclick="openSection('signs', document.querySelector('[data-sec=signs]'))">Open Wright Signs →</button>
-        </div>
-      </div>
-    </section>
-
-    <section id="sec-finance" class="section">
-      <div class="section-top">
-        <h2>The 90° Finance</h2>
-        <span class="tag">Finance</span>
-      </div>
-      <div class="cards">
-        <div class="card">
-          <h3>Growth &amp; Revenue</h3>
-          <p>Track business numbers, payouts, and targets.</p>
-          <button class="link-action" onclick="openSection('writer', document.querySelector('[data-sec=writer]'))">Log Notes →</button>
-        </div>
-        <div class="card">
-          <h3>Market Watch</h3>
-          <p>Look up current market tickers and financial news.</p>
-          <button class="link-action" onclick="quickSearch('Stock Market & Finance News')">Check Markets →</button>
-        </div>
-      </div>
-    </section>
-
-    <section id="sec-writer" class="section">
-      <div class="section-top">
-        <h2>The Wright Writer</h2>
-        <span class="tag">Writing Pad</span>
-      </div>
-      <textarea id="writerBox" class="pad" placeholder="Write lyrics, notes, scripts, or plans..."></textarea>
-      <div class="row">
-        <button type="button" class="btn-red" onclick="saveWriter()">Save</button>
-        <button type="button" class="btn-gold" onclick="exportWriter()">Download .TXT</button>
-      </div>
-    </section>
-
-    <section id="sec-wrighton" class="section">
-      <div class="section-top">
-        <h2>Wright On</h2>
-        <span class="tag">Marketing</span>
-      </div>
-      <div class="row">
-        <input type="text" id="mktTopic" class="field" placeholder="Campaign topic or offer" />
-        <select id="mktType" class="pick">
-          <option value="post">Social Post</option>
-          <option value="promo">Promo Copy</option>
-        </select>
-        <button type="button" class="btn-red" onclick="makeCopy()">Generate</button>
-      </div>
-      <textarea id="mktResult" class="pad" placeholder="Generated marketing copy appears here..."></textarea>
-    </section>
-
-    <section id="sec-news" class="section">
-      <div class="section-top">
-        <h2>Topp News</h2>
-        <span class="tag">News</span>
-      </div>
-      <div class="cards">
-        <div class="card">
-          <h3>Topp News Headlines</h3>
-          <p>Search breaking stories across business, music, tech, and sports.</p>
-          <button class="link-action" onclick="quickSearch('Top Headlines Today')">View Headlines →</button>
-        </div>
-      </div>
-    </section>
-
-    <section id="sec-signs" class="section">
-      <div class="section-top">
-        <h2>Wright Signs</h2>
-        <span class="tag">Logo &amp; Sign Builder</span>
-      </div>
-      <div class="sign-grid">
-        <div class="sign-controls">
-          <label for="sText">Sign Text</label>
-          <input type="text" id="sText" class="field" value="THE WRIGHT OF WAY" oninput="renderSign()" />
-          <label for="sSub">Subtext</label>
-          <input type="text" id="sSub" class="field" value="PLAN • CREATE • BUILD • GROW" oninput="renderSign()" />
-          <label for="sColors">Colors</label>
-          <select id="sColors" class="pick" onchange="renderSign()">
-            <option value="rgw">Red, Gold &amp; White on Black</option>
-            <option value="gb">Metallic Gold on Black</option>
-            <option value="wrb">White &amp; Red on Black</option>
-          </select>
-          <button type="button" class="btn-gold" onclick="saveSignPng()">Download .PNG</button>
-        </div>
-        <div class="sign-preview">
-          <canvas id="signCanvas" width="800" height="420"></canvas>
-        </div>
-      </div>
-    </section>
-
+    <div class="ticker">THE WRIGHT OF WAY&nbsp;&nbsp; · &nbsp;&nbsp; RESEARCH&nbsp;&nbsp; · &nbsp;&nbsp; CREATE&nbsp;&nbsp; · &nbsp;&nbsp; BUILD&nbsp;&nbsp; · &nbsp;&nbsp; GROW&nbsp;&nbsp; · &nbsp;&nbsp; W.O.W.</div>
   </main>
 
-  <div class="modal" id="whmModal">
-    <div class="modal-card">
-      <div class="modal-head">
-        <strong style="color:var(--gold);">♛ WRIGHT HAND MAN</strong>
-        <button class="modal-close" onclick="toggleWhm()">×</button>
-      </div>
-      <div class="modal-log" id="whmLog">
-        <div><strong>Wright Hand Man:</strong> Tell me which section to open.</div>
-      </div>
-      <form class="row" onsubmit="runWhm(event)">
-        <input type="text" id="whmCmd" class="field" placeholder="e.g. open w-tube, write, signs, news" required />
-        <button type="submit" class="btn-red">Go</button>
-      </form>
+  <footer class="footer">
+    <a class="brand" href="#home">
+      <span class="brand-mark">W→</span>
+      <span>
+        <span class="brand-name">THE WRIGHT OF WAY</span>
+        <span class="brand-tag">W.O.W. · YOUR WAY FORWARD</span>
+      </span>
+    </a>
+    <div class="footer-links">
+      <a href="#home">Home</a>
+      <a href="#search">Search</a>
+      <a href="#concierge">Concierge</a>
+      <a href="#services">Services</a>
+      <a href="#tools">Tools</a>
     </div>
-  </div>
+    <p>© <span id="year"></span> The Wright of Way. All rights reserved.</p>
+  </footer>
 
   <script>
-    function toggleMenu() {
-      document.getElementById('mainMenu').classList.toggle('open');
-    }
+    "use strict";
 
-    function openSection(id, btn) {
-      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-      document.querySelectorAll('.menu-btn').forEach(b => b.classList.remove('active'));
-      const sec = document.getElementById('sec-' + id);
-      if (sec) sec.classList.add('active');
-      if (btn) btn.classList.add('active');
-      if (id === 'signs') renderSign();
-      document.getElementById('mainMenu').classList.remove('open');
-    }
+    const menuToggle = document.getElementById("menuToggle");
+    const mainNav = document.getElementById("mainNav");
 
-    function doSearch(e) {
-      e.preventDefault();
-      quickSearch(document.getElementById('qInput').value.trim());
-    }
+    menuToggle.addEventListener("click", () => {
+      const isOpen = mainNav.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
 
-    function quickSearch(term) {
-      if (!term) return;
-      window.open('https://www.google.com/search?q=' + encodeURIComponent(term), '_blank', 'noopener');
-    }
+    mainNav.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        mainNav.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
 
-    function playSample(title, url, el) {
-      document.querySelectorAll('.queue-item').forEach(q => q.classList.remove('active'));
-      if (el) el.classList.add('active');
-      document.getElementById('playerHost').innerHTML = `<video class="player-media" controls autoplay src="${url}"></video>`;
-      document.getElementById('nowPlaying').textContent = title;
-    }
+    const searchItems = [
+      { terms: ["concierge", "middleman", "research", "compare", "help"], title: "Middleman Concierge", target: "#concierge", description: "Get help organizing research and comparing options." },
+      { terms: ["marketing", "business", "promote"], title: "Marketing Tools", target: "#creative", description: "Explore planned marketing and promotion tools." },
+      { terms: ["website", "web design", "site"], title: "Website Design", target: "#creative", description: "Explore website planning and design." },
+      { terms: ["music", "song", "lyrics"], title: "Music Maker", target: "#creative", description: "Explore music creation workflows." },
+      { terms: ["beat", "drums", "production"], title: "Beat Maker", target: "#creative", description: "Explore beat and production workflows." },
+      { terms: ["photo", "picture", "image"], title: "Photo Editor", target: "#creative", description: "Explore planned image editing tools." },
+      { terms: ["video", "watch", "tube"], title: "Video Maker & W.O.W. Play", target: "#creative", description: "Explore planned video creation and viewing services." },
+      { terms: ["logo", "graphic", "art"], title: "Logo & Graphic Arts", target: "#creative", description: "Explore branding and graphic design." },
+      { terms: ["finance", "stocks", "market", "ticker", "news", "mail", "email", "store", "gaming", "hosting", "app", "sports"], title: "Planned W.O.W. Departments", target: "#more", description: "See departments in the W.O.W. development roadmap." },
+      { terms: ["notes", "writing", "pad"], title: "W.O.W. Writing Pad", target: "#tools", description: "Open the local writing pad." }
+    ];
 
-    function loadUrlVideo() {
-      const url = document.getElementById('vidUrl').value.trim();
-      const title = document.getElementById('vidTitle').value.trim() || 'W-Tube Video';
-      if (!url) return;
-      const yt = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
-      if (yt && yt[1]) {
-        document.getElementById('playerHost').innerHTML = `<iframe class="player-media" src="https://www.youtube.com/embed/${yt[1]}?autoplay=1" frameborder="0" allowfullscreen></iframe>`;
-      } else {
-        document.getElementById('playerHost').innerHTML = `<video class="player-media" controls autoplay src="${url}"></video>`;
+    function runSearch() {
+      const query = document.getElementById("wowSearch").value.trim().toLowerCase();
+      const results = document.getElementById("searchResults");
+      if (!query) {
+        results.textContent = "Enter a search term to find a W.O.W. department.";
+        return;
       }
-      document.getElementById('nowPlaying').textContent = title;
-    }
-
-    function loadFileVideo(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const title = document.getElementById('vidTitle').value.trim() || file.name;
-      document.getElementById('playerHost').innerHTML = `<video class="player-media" controls autoplay src="${URL.createObjectURL(file)}"></video>`;
-      document.getElementById('nowPlaying').textContent = title;
-    }
-
-    const writerBox = document.getElementById('writerBox');
-    const savedDraft = localStorage.getItem('wow_writer_v1');
-    if (savedDraft) writerBox.value = savedDraft;
-
-    function saveWriter() {
-      localStorage.setItem('wow_writer_v1', writerBox.value);
-      alert('Saved.');
-    }
-
-    function exportWriter() {
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([writerBox.value], { type: 'text/plain' }));
-      a.download = 'wright-writer.txt';
-      a.click();
-    }
-
-    function makeCopy() {
-      const topic = document.getElementById('mktTopic').value.trim() || 'The Wright of Way';
-      const type = document.getElementById('mktType').value;
-      document.getElementById('mktResult').value = type === 'post'
-        ? `${topic} — Plan. Create. Build. Grow. #TheWrightOfWay`
-        : `Check out ${topic} now on The Wright of Way.`;
-    }
-
-    function renderSign() {
-      const canvas = document.getElementById('signCanvas');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      const main = (document.getElementById('sText').value || 'THE WRIGHT OF WAY').toUpperCase();
-      const sub = (document.getElementById('sSub').value || '').toUpperCase();
-      const colors = document.getElementById('sColors').value;
-
-      const gold = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-      gold.addColorStop(0, '#8a6209');
-      gold.addColorStop(0.5, '#f7e186');
-      gold.addColorStop(1, '#9e7112');
-
-      ctx.fillStyle = '#070709';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      ctx.strokeStyle = gold;
-      ctx.lineWidth = 8;
-      ctx.strokeRect(20, 20, canvas.width - 40, canvas.height - 40);
-
-      ctx.textAlign = 'center';
-      ctx.fillStyle = gold;
-      ctx.font = '34px serif';
-      ctx.fillText('♛', canvas.width / 2, 110);
-
-      ctx.font = '900 48px "Cinzel Decorative", serif';
-      ctx.fillStyle = colors === 'gb' ? gold : colors === 'wrb' ? '#ffffff' : '#d9141e';
-      ctx.fillText(main, canvas.width / 2, 215);
-
-      ctx.font = '700 20px Montserrat, sans-serif';
-      ctx.fillStyle = colors === 'wrb' ? '#d9141e' : '#ffffff';
-      ctx.fillText(sub, canvas.width / 2, 285);
-    }
-
-    function saveSignPng() {
-      const a = document.createElement('a');
-      a.download = 'wright-sign.png';
-      a.href = document.getElementById('signCanvas').toDataURL('image/png');
-      a.click();
-    }
-
-    function toggleWhm() {
-      document.getElementById('whmModal').classList.toggle('open');
-    }
-
-    function runWhm(e) {
-      e.preventDefault();
-      const input = document.getElementById('whmCmd');
-      const log = document.getElementById('whmLog');
-      const cmd = input.value.trim().toLowerCase();
-      if (!cmd) return;
-
-      const map = [
-        ['w-tube', 'wtube'], ['tube', 'wtube'], ['video', 'wtube'],
-        ['wright on', 'wrighton'], ['market', 'wrighton'],
-        ['news', 'news'], ['topp', 'news'],
-        ['sign', 'signs'], ['logo', 'signs'],
-        ['finance', 'finance'], ['90', 'finance'],
-        ['write', 'writer'], ['writer', 'writer'],
-        ['play', 'play'], ['store', 'play'],
-        ['wow', 'wow'],
-        ['search', 'search']
-      ];
-
-      let target = 'search';
-      for (const [key, sec] of map) {
-        if (cmd.includes(key)) { target = sec; break; }
+      const matches = searchItems.filter(item =>
+        item.terms.some(term => term.includes(query) || query.includes(term))
+      );
+      if (!matches.length) {
+        results.textContent = "No matching department was found in this starter page. Try concierge, website, music, beat, photo, video, logo, finance, or notes.";
+        return;
       }
-
-      openSection(target, document.querySelector(`[data-sec=${target}]`));
-      log.innerHTML += `<div style="margin-top:0.4rem;"><strong>You:</strong> ${input.value}</div>`;
-      log.innerHTML += `<div><strong style="color:var(--red);">Wright Hand Man:</strong> Opened ${target}.</div>`;
-      input.value = '';
+      results.innerHTML = matches.map(item =>
+        `<p><a href="${item.target}" style="color:#f2df9d;font-weight:700">${item.title} →</a><br><span>${item.description}</span></p>`
+      ).join("");
     }
 
-    window.addEventListener('load', renderSign);
+    document.getElementById("searchButton").addEventListener("click", runSearch);
+    document.getElementById("wowSearch").addEventListener("keydown", event => {
+      if (event.key === "Enter") runSearch();
+    });
+
+    document.getElementById("requestForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const details = document.getElementById("requestDetails").value.trim();
+      const status = document.getElementById("requestStatus");
+      status.textContent = details
+        ? "Your request is ready to be connected to a secure submission service. This demo has not sent or stored it."
+        : "Please describe what you need help with.";
+    });
+
+    const writingPad = document.getElementById("writingPad");
+    const notesStatus = document.getElementById("notesStatus");
+    try {
+      writingPad.value = localStorage.getItem("wow-writing-pad") || "";
+    } catch (error) {
+      notesStatus.textContent = "Browser storage is unavailable. You can still use the writing pad during this visit.";
+    }
+
+    document.getElementById("saveNotes").addEventListener("click", () => {
+      try {
+        localStorage.setItem("wow-writing-pad", writingPad.value);
+        notesStatus.textContent = "Saved in this browser on this device.";
+      } catch (error) {
+        notesStatus.textContent = "Could not save in this browser. Copy your notes somewhere safe.";
+      }
+    });
+
+    document.getElementById("clearNotes").addEventListener("click", () => {
+      if (!window.confirm("Clear the writing pad and its locally saved copy on this device?")) return;
+      writingPad.value = "";
+      try { localStorage.removeItem("wow-writing-pad"); } catch (error) {}
+      notesStatus.textContent = "The writing pad has been cleared.";
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
   </script>
 </body>
 </html>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>THE WRIGHT OF WAY</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #070709;
-      --panel: #111116;
-      --card: #18181f;
-      --red: #d9141e;
-      --red-dark: #990c13;
-      --gold: #f5d76e;
-      --gold-grad: linear-gradient(135deg, #8a6209 0%, #f7e186 25%, #b88a1e 50%, #fff3b0 75%, #9e7112 100%);
-      --white: #ffffff;
-      --muted: #b4b4be;
-      --border: rgba(245, 215, 110, 0.35);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: 'Montserrat', sans-serif;
-      background: var(--bg);
-      color: var(--white);
-      min-height: 100vh;
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(7, 7, 9, 0.96);
-      border-bottom: 2px solid var(--gold);
-    }
-
-    .nav-wrap {
-      max-width: 1400px;
-      margin: 0 auto;
-      padding: 0.7rem 1rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-    }
-
-    .brand {
-      font-family: 'Cinzel Decorative', serif;
-      font-weight: 900;
-      font-size: 0.98rem;
-      color: var(--white);
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .menu-toggle {
-      display: none;
-      background: #14141a;
-      color: var(--gold);
-      border: 1px solid var(--border);
-      padding: 0.35rem 0.65rem;
-      border-radius: 6px;
-      font-size: 1.3rem;
-      cursor: pointer;
-    }
-
-    .menu {
-      list-style: none;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.35rem;
-    }
-
-    .menu-btn {
-      background: #14141a;
-      color: var(--white);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      padding: 0.48rem 0.68rem;
-      border-radius: 6px;
-      font-family: inherit;
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .menu-btn.active, .menu-btn:hover {
-      background: var(--red);
-      border-color: var(--gold);
-    }
-
-    .whm-btn {
-      background: var(--gold-grad);
-      color: #070709;
-      border: 1px solid #fff3b0;
-      padding: 0.5rem 0.8rem;
-      border-radius: 6px;
-      font-family: inherit;
-      font-size: 0.75rem;
-      font-weight: 800;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .homepage-banner {
-      max-width: 1220px;
-      margin: 1rem auto 1.25rem;
-      padding: 0 1rem;
-    }
-
-    .homepage-banner img {
-      display: block;
-      width: 100%;
-      height: auto;
-      border-radius: 12px;
-      border: 2px solid var(--gold);
-    }
-
-    .missing-img-note {
-      display: none;
-      padding: 2rem 1rem;
-      text-align: center;
-      background: var(--panel);
-      border: 1px dashed var(--gold);
-      border-radius: 12px;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .stage {
-      max-width: 1220px;
-      margin: 0 auto 3.5rem;
-      padding: 0 1rem;
-    }
-
-    .section {
-      display: none;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-top: 3px solid var(--red);
-      border-radius: 12px;
-      padding: 1.5rem;
-    }
-
-    .section.active { display: block; }
-
-    .section-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.75rem;
-      margin-bottom: 1.25rem;
-      padding-bottom: 0.75rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .section-top h2 {
-      font-family: 'Cinzel Decorative', serif;
-      font-size: 1.4rem;
-    }
-
-    .tag {
-      font-size: 0.72rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      color: var(--gold);
-      border: 1px solid var(--border);
-      padding: 0.3rem 0.65rem;
-      border-radius: 6px;
-    }
-
-    .row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.65rem;
-      margin-bottom: 1rem;
-    }
-
-    .field, .pick {
-      flex: 1 1 200px;
-      background: #09090c;
-      color: var(--white);
-      border: 1px solid var(--border);
-      padding: 0.8rem 0.95rem;
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 0.92rem;
-    }
-
-    .btn-red {
-      background: linear-gradient(180deg, var(--red), var(--red-dark));
-      color: var(--white);
-      border: 1px solid var(--gold);
-      padding: 0.8rem 1.25rem;
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 0.8rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      cursor: pointer;
-    }
-
-    .btn-gold {
-      background: var(--gold-grad);
-      color: #070709;
-      border: 1px solid #fff3b0;
-      padding: 0.8rem 1.25rem;
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 0.8rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      cursor: pointer;
-    }
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1rem;
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid rgba(245, 215, 110, 0.22);
-      border-radius: 10px;
-      padding: 1.15rem;
-    }
-
-    .card h3 { font-size: 1.02rem; margin-bottom: 0.45rem; }
-    .card p { font-size: 0.86rem; color: var(--muted); line-height: 1.45; margin-bottom: 0.8rem; }
-
-    .link-action {
-      background: none;
-      border: none;
-      color: var(--gold);
-      font-family: inherit;
-      font-size: 0.78rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      cursor: pointer;
-    }
-
-    .wtube-grid {
-      display: grid;
-      grid-template-columns: 2fr 1fr;
-      gap: 1.25rem;
-    }
-
-    .player-box {
-      background: #09090c;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-    }
-
-    .player-media {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: #000;
-      display: block;
-    }
-
-    .player-info { padding: 1rem; }
-
-    .queue-box {
-      background: #09090c;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.9rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.6rem;
-    }
-
-    .queue-item {
-      background: var(--card);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 8px;
-      padding: 0.7rem;
-      cursor: pointer;
-    }
-
-    .queue-item.active { border-color: var(--gold); }
-
-    .pad {
-      width: 100%;
-      min-height: 180px;
-      background: #09090c;
-      color: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.9rem;
-      font-family: inherit;
-      font-size: 0.92rem;
-      line-height: 1.5;
-      margin-bottom: 0.9rem;
-    }
-
-    .sign-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.3fr;
-      gap: 1.25rem;
-      align-items: start;
-    }
-
-    .sign-controls {
-      background: #09090c;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.7rem;
-    }
-
-    .sign-controls label {
-      font-size: 0.74rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--gold);
-    }
-
-    .sign-preview {
-      background: #09090c;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1rem;
-      text-align: center;
-    }
-
-    #signCanvas {
-      width: 100%;
-      max-width: 640px;
-      height: auto;
-      border-radius: 8px;
-    }
-
-    .modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.85);
-      z-index: 200;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
-    }
-
-    .modal.open { display: flex; }
-
-    .modal-card {
-      width: 100%;
-      max-width: 480px;
-      background: var(--panel);
-      border: 2px solid var(--gold);
-      border-radius: 12px;
-      padding: 1.25rem;
-    }
-
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 0.85rem;
-      padding-bottom: 0.6rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .modal-close {
-      background: none;
-      border: none;
-      color: var(--white);
-      font-size: 1.4rem;
-      cursor: pointer;
-    }
-
-    .modal-log {
-      background: #09090c;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      height: 180px;
-      overflow-y: auto;
-      padding: 0.8rem;
-      margin-bottom: 0.8rem;
-      font-size: 0.86rem;
-    }
-
-    @media (max-width: 1050px) {
-      .menu-toggle { display: block; }
-      .menu {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        background: #070709;
-        flex-direction: column;
-        padding: 0.85rem;
-        border-bottom: 2px solid var(--gold);
-      }
-      .menu.open { display: flex; }
-      .wtube-grid, .sign-grid { grid-template-columns: 1fr; }
-    }
-/* W.O.W. HOMEPAGE TEMPLATE */
-
-.wow-home-template {
-    width: 100%;
-    min-height: 100vh;
-    margin: 0;
-    padding: 0;
-    background-color: #101010;
-    overflow: hidden;
-}
-
-.wow-home-template img {
-    display: block;
-    width: 100%;
-    height: auto;
-    max-width: 100%;
-    margin: 0 auto;
-    object-fit: contain;
-}
-
-/* Mobile compatibility */
-
-@media screen and (max-width: 768px) {
-    .wow-home-template {
-        min-height: auto;
-    }
-
-    .wow-home-template img {
-        width: 100%;
-        height: auto;
-    }
-}
-
-  </style>
-</head>
-
-<!-- W.O.W. HOMEPAGE TEMPLATE -->
-
-<section class="wow-home-template">
-    <img
-        src="images/wow-homepage.png"
-        alt="The Wright of Way - Plan, Create, Build, Grow"
-    >
-</section>
-
-<!-- END W.O.W. HOMEPAGE TEMPLATE -->
-<body>
-
-  <header>
-    <div class="nav-wrap">
-      <div class="brand" onclick="openSection('search', document.querySelector('[data-sec=search]'))">♛ THE WRIGHT OF WAY</div>
-      <button class="menu-toggle" onclick="toggleMenu()">☰</button>
-      <ul class="menu" id="mainMenu">
-        <li><button class="menu-btn active" data-sec="search" onclick="openSection('search', this)">The Wright of Way Search</button></li>
-        <li><button class="menu-btn" data-sec="wow" onclick="openSection('wow', this)">The WOW App</button></li>
-        <li><button class="menu-btn" data-sec="wtube" onclick="openSection('wtube', this)">W-Tube</button></li>
-        <li><button class="menu-btn" data-sec="play" onclick="openSection('play', this)">The Wright of Play Store</button></li>
-        <li><button class="menu-btn" data-sec="finance" onclick="openSection('finance', this)">The 90° Finance</button></li>
-        <li><button class="menu-btn" data-sec="writer" onclick="openSection('writer', this)">The Wright Writer</button></li>
-        <li><button class="menu-btn" data-sec="wrighton" onclick="openSection('wrighton', this)">Wright On</button></li>
-        <li><button class="menu-btn" data-sec="news" onclick="openSection('news', this)">Topp News</button></li>
-        <li><button class="menu-btn" data-sec="signs" onclick="openSection('signs', this)">Wright Signs</button></li>
-      </ul>
-      <button class="whm-btn" onclick="toggleWhm()">♛ Wright Hand Man</button>
-    </div>
-  </header>
-
-  <div class="homepage-banner">
-    <img
-      src="hero-bg.png"
-      alt="The Wright of Way Homepage"
-      onerror="this.style.display='none'; document.getElementById('missingImgNote').style.display='block';"
-    />
-    <div id="missingImgNote" class="missing-img-note">
-      Upload your template image into the same repository folder as <strong>index.html</strong> with the exact filename <strong>hero-bg.png</strong>.
-    </div>
-  </div>
-
-  <main class="stage">
-
-    <section id="sec-search" class="section active">
-      <div class="section-top">
-        <h2>The Wright of Way Search Engine</h2>
-        <span class="tag">Search</span>
-      </div>
-      <form class="row" onsubmit="doSearch(event)">
-        <input type="text" id="qInput" class="field" placeholder="Search..." required />
-        <button type="submit" class="btn-red">Search</button>
-      </form>
-      <div class="cards">
-        <div class="card">
-          <h3>Web &amp; Media Search</h3>
-          <p>Run direct searches across web results, creators, and topics.</p>
-          <button class="link-action" onclick="quickSearch('The Wright of Way')">Run Search →</button>
-        </div>
-        <div class="card">
-          <h3>Concierge Lookup</h3>
-          <p>Search local services, vendors, and bookings.</p>
-          <button class="link-action" onclick="quickSearch('Concierge Services')">Search Services →</button>
-        </div>
-      </div>
-    </section>
-
-    <section id="sec-wow" class="section">
-      <div class="section-top">
-        <h2>The WOW App</h2>
-        <span class="tag">Social &amp; Audio</span>
-      </div>
-      <div class="cards">
-        <div class="card">
-          <h3>WOW Audio &amp; Tracks</h3>
-          <p>Play and organize music tracks and releases.</p>
-          <button class="link-action" onclick="openSection('wtube', document.querySelector('[data-sec=wtube]'))">Go to Media →</button>
-        </div>
-        <div class="card">
-          <h3>WOW Community</h3>
-          <p>Connect with members and post updates.</p>
-          <button class="link-action" onclick="openSection('wrighton', document.querySelector('[data-sec=wrighton]'))">Draft a Post →</button>
-        </div>
-      </div>
-    </section>
-
-    <section id="sec-wtube" class="section">
-      <div class="section-top">
-        <h2>W-Tube</h2>
-        <span class="tag">Video Player</span>
-      </div>
-      <div class="row">
-        <input type="text" id="vidTitle" class="field" placeholder="Video title" />
-        <input type="url" id="vidUrl" class="field" placeholder="Paste MP4 or YouTube URL" />
-        <button type="button" class="btn-red" onclick="loadUrlVideo()">Play Link</button>
-        <label class="btn-gold" style="cursor:pointer;">
-          Upload Video
-          <input type="file" accept="video/*" style="display:none;" onchange="loadFileVideo(event)" />
-        </label>
-      </div>
-      <div class="wtube-grid">
-        <div class="player-box">
-          <div id="playerHost">
-            <video class="player-media" controls poster="hero-bg.png"></video>
-          </div>
-          <div class="player-info">
-            <h3 id="nowPlaying">W-Tube Player Ready</h3>
-          </div>
-        </div>
-        <div class="queue-box">
-          <strong style="color:var(--gold); font-size:0.8rem;">QUEUE</strong>
-          <div class="queue-item active" onclick="playSample('Sample Stream 1', 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4', this)">
-            <strong>Sample Stream 1</strong>
-          </div>
-          <div class="queue-item" onclick="playSample('Sample Stream 2', 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4', this)">
-            <strong>Sample Stream 2</strong>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="sec-play" class="section">
-      <div class="section-top">
-        <h2>The Wright of Play Store</h2>
-        <span class="tag">Apps &amp; Tools</span>
-      </div>
-      <div class="cards">
-        <div class="card">
-          <h3>WOW App Suite</h3>
-          <p>Access core platform tools and updates.</p>
-          <button class="link-action" onclick="openSection('wow', document.querySelector('[data-sec=wow]'))">Open WOW App →</button>
-        </div>
-        <div class="card">
-          <h3>Wright Signs Studio</h3>
-          <p>Create custom signs and logos.</p>
-          <button class="link-action" onclick="openSection('signs', document.querySelector('[data-sec=signs]'))">Open Wright Signs →</button>
-        </div>
-      </div>
-    </section>
-
-    <section id="sec-finance" class="section">
-      <div class="section-top">
-        <h2>The 90° Finance</h2>
-        <span class="tag">Finance</span>
-      </div>
-      <div class="cards">
-        <div class="card">
-          <h3>Growth &amp; Revenue</h3>
-          <p>Track business numbers, payouts, and targets.</p>
-          <button class="link-action" onclick="openSection('writer', document.querySelector('[data-sec=writer]'))">Log Notes →</button>
-        </div>
-        <div class="card">
-          <h3>Market Watch</h3>
-          <p>Look up current market tickers and financial news.</p>
-          <button class="link-action" onclick="quickSearch('Stock Market & Finance News')">Check Markets →</button>
-        </div>
-      </div>
-    </section>
-
-    <section id="sec-writer" class="section">
-      <div class="section-top">
-        <h2>The Wright Writer</h2>
-        <span class="tag">Writing Pad</span>
-      </div>
-      <textarea id="writerBox" class="pad" placeholder="Write lyrics, notes, scripts, or plans..."></textarea>
-      <div class="row">
-        <button type="button" class="btn-red" onclick="saveWriter()">Save</button>
-        <button type="button" class="btn-gold" onclick="exportWriter()">Download .TXT</button>
-      </div>
-    </section>
-
-    <section id="sec-wrighton" class="section">
-      <div class="section-top">
-        <h2>Wright On</h2>
-        <span class="tag">Marketing</span>
-      </div>
-      <div class="row">
-        <input type="text" id="mktTopic" class="field" placeholder="Campaign topic or offer" />
-        <select id="mktType" class="pick">
-          <option value="post">Social Post</option>
-          <option value="promo">Promo Copy</option>
-        </select>
-        <button type="button" class="btn-red" onclick="makeCopy()">Generate</button>
-      </div>
-      <textarea id="mktResult" class="pad" placeholder="Generated marketing copy appears here..."></textarea>
-    </section>
-
-    <section id="sec-news" class="section">
-      <div class="section-top">
-        <h2>Topp News</h2>
-        <span class="tag">News</span>
-      </div>
-      <div class="cards">
-        <div class="card">
-          <h3>Topp News Headlines</h3>
-          <p>Search breaking stories across business, music, tech, and sports.</p>
-          <button class="link-action" onclick="quickSearch('Top Headlines Today')">View Headlines →</button>
-        </div>
-      </div>
-    </section>
-
-    <section id="sec-signs" class="section">
-      <div class="section-top">
-        <h2>Wright Signs</h2>
-        <span class="tag">Logo &amp; Sign Builder</span>
-      </div>
-      <div class="sign-grid">
-        <div class="sign-controls">
-          <label for="sText">Sign Text</label>
-          <input type="text" id="sText" class="field" value="THE WRIGHT OF WAY" oninput="renderSign()" />
-          <label for="sSub">Subtext</label>
-          <input type="text" id="sSub" class="field" value="PLAN • CREATE • BUILD • GROW" oninput="renderSign()" />
-          <label for="sColors">Colors</label>
-          <select id="sColors" class="pick" onchange="renderSign()">
-            <option value="rgw">Red, Gold &amp; White on Black</option>
-            <option value="gb">Metallic Gold on Black</option>
-            <option value="wrb">White &amp; Red on Black</option>
-          </select>
-          <button type="button" class="btn-gold" onclick="saveSignPng()">Download .PNG</button>
-        </div>
-        <div class="sign-preview">
-          <canvas id="signCanvas" width="800" height="420"></canvas>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <div class="modal" id="whmModal">
-    <div class="modal-card">
-      <div class="modal-head">
-        <strong style="color:var(--gold);">♛ WRIGHT HAND MAN</strong>
-        <button class="modal-close" onclick="toggleWhm()">×</button>
-      </div>
-      <div class="modal-log" id="whmLog">
-        <div><strong>Wright Hand Man:</strong> Tell me which section to open.</div>
-      </div>
-      <form class="row" onsubmit="runWhm(event)">
-        <input type="text" id="whmCmd" class="field" placeholder="e.g. open w-tube, write, signs, news" required />
-        <button type="submit" class="btn-red">Go</button>
-      </form>
-    </div>
-  </div>
-
-  <script>
-    function toggleMenu() {
-      document.getElementById('mainMenu').classList.toggle('open');
-    }
-
-    function openSection(id, btn) {
-      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-      document.querySelectorAll('.menu-btn').forEach(b => b.classList.remove('active'));
-      const sec = document.getElementById('sec-' + id);
-      if (sec) sec.classList.add('active');
-      if (btn) btn.classList.add('active');
-      if (id === 'signs') renderSign();
-      document.getElementById('mainMenu').classList.remove('open');
-    }
-
-    function doSearch(e) {
-      e.preventDefault();
-      quickSearch(document.getElementById('qInput').value.trim());
-    }
-
-    function quickSearch(term) {
-      if (!term) return;
-      window.open('https://www.google.com/search?q=' + encodeURIComponent(term), '_blank', 'noopener');
-    }
-
-    function playSample(title, url, el) {
-      document.querySelectorAll('.queue-item').forEach(q => q.classList.remove('active'));
-      if (el) el.classList.add('active');
-      document.getElementById('playerHost').innerHTML = `<video class="player-media" controls autoplay src="${url}"></video>`;
-      document.getElementById('nowPlaying').textContent = title;
-    }
-
-    function loadUrlVideo() {
-      const url = document.getElementById('vidUrl').value.trim();
-      const title = document.getElementById('vidTitle').value.trim() || 'W-Tube Video';
-      if (!url) return;
-      const yt = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
-      if (yt && yt[1]) {
-        document.getElementById('playerHost').innerHTML = `<iframe class="player-media" src="https://www.youtube.com/embed/${yt[1]}?autoplay=1" frameborder="0" allowfullscreen></iframe>`;
-      } else {
-        document.getElementById('playerHost').innerHTML = `<video class="player-media" controls autoplay src="${url}"></video>`;
-      }
-      document.getElementById('nowPlaying').textContent = title;
-    }
-
-    function loadFileVideo(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const title = document.getElementById('vidTitle').value.trim() || file.name;
-      document.getElementById('playerHost').innerHTML = `<video class="player-media" controls autoplay src="${URL.createObjectURL(file)}"></video>`;
-      document.getElementById('nowPlaying').textContent = title;
-    }
-
-    const writerBox = document.getElementById('writerBox');
-    const savedDraft = localStorage.getItem('wow_writer_v1');
-    if (savedDraft) writerBox.value = savedDraft;
-
-    function saveWriter() {
-      localStorage.setItem('wow_writer_v1', writerBox.value);
-      alert('Saved.');
-    }
-
-    function exportWriter() {
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([writerBox.value], { type: 'text/plain' }));
-      a.download = 'wright-writer.txt';
-      a.click();
-    }
-
-    function makeCopy() {
-      const topic = document.getElementById('mktTopic').value.trim() || 'The Wright of Way';
-      const type = document.getElementById('mktType').value;
-      document.getElementById('mktResult').value = type === 'post'
-        ? `${topic} — Plan. Create. Build. Grow. #TheWrightOfWay`
-        : `Check out ${topic} now on The Wright of Way.`;
-    }
-
-    function renderSign() {
-      const canvas = document.getElementById('signCanvas');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      const main = (document.getElementById('sText').value || 'THE WRIGHT OF WAY').toUpperCase();
-      const sub = (document.getElementById('sSub').value || '').toUpperCase();
-      const colors = document.getElementById('sColors').value;
-
-      const gold = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-      gold.addColorStop(0, '#8a6209');
-      gold.addColorStop(0.5, '#f7e186');
-      gold.addColorStop(1, '#9e7112');
-
-      ctx.fillStyle = '#070709';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      ctx.strokeStyle = gold;
-      ctx.lineWidth = 8;
-      ctx.strokeRect(20, 20, canvas.width - 40, canvas.height - 40);
-
-      ctx.textAlign = 'center';
-      ctx.fillStyle = gold;
-      ctx.font = '34px serif';
-      ctx.fillText('♛', canvas.width / 2, 110);
-
-      ctx.font = '900 48px "Cinzel Decorative", serif';
-      ctx.fillStyle = colors === 'gb' ? gold : colors === 'wrb' ? '#ffffff' : '#d9141e';
-      ctx.fillText(main, canvas.width / 2, 215);
-
-      ctx.font = '700 20px Montserrat, sans-serif';
-      ctx.fillStyle = colors === 'wrb' ? '#d9141e' : '#ffffff';
-      ctx.fillText(sub, canvas.width / 2, 285);
-    }
-
-    function saveSignPng() {
-      const a = document.createElement('a');
-      a.download = 'wright-sign.png';
-      a.href = document.getElementById('signCanvas').toDataURL('image/png');
-      a.click();
-    }
-
-    function toggleWhm() {
-      document.getElementById('whmModal').classList.toggle('open');
-    }
-
-    function runWhm(e) {
-      e.preventDefault();
-      const input = document.getElementById('whmCmd');
-      const log = document.getElementById('whmLog');
-      const cmd = input.value.trim().toLowerCase();
-      if (!cmd) return;
-
-      const map = [
-        ['w-tube', 'wtube'], ['tube', 'wtube'], ['video', 'wtube'],
-        ['wright on', 'wrighton'], ['market', 'wrighton'],
-        ['news', 'news'], ['topp', 'news'],
-        ['sign', 'signs'], ['logo', 'signs'],
-        ['finance', 'finance'], ['90', 'finance'],
-        ['write', 'writer'], ['writer', 'writer'],
-        ['play', 'play'], ['store', 'play'],
-        ['wow', 'wow'],
-        ['search', 'search']
-      ];
-
-      let target = 'search';
-      for (const [key, sec] of map) {
-        if (cmd.includes(key)) { target = sec; break; }
-      }
-
-      openSection(target, document.querySelector(`[data-sec=${target}]`));
-      log.innerHTML += `<div style="margin-top:0.4rem;"><strong>You:</strong> ${input.value}</div>`;
-      log.innerHTML += `<div><strong style="color:var(--red);">Wright Hand Man:</strong> Opened ${target}.</div>`;
-      input.value = '';
-    }
-
-    window.addEventListener('load', renderSign);
-  </script>
-</body>
-</html>
+8
